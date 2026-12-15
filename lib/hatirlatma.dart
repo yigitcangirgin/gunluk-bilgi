@@ -22,12 +22,19 @@ Future<void> izinIste() async {
       ?.requestNotificationsPermission();
 }
 
-/// Bekleyen hatırlatmaları silip önümüzdeki 7 günü yeniden kurar.
-/// Her açılışta ve her oyun sonunda çağrılır; böylece seri mesajı hep güncel kalır.
-Future<void> hatirlatmalariKur({required bool bugunOynadi, required int seri}) async {
+/// Bekleyen hatırlatmaları silip önümüzdeki 7 günü yeniden kurar; [acik] false ise
+/// yalnızca siler. Her açılışta, her oyun sonunda ve ayar değişince çağrılır.
+Future<void> hatirlatmalariKur({
+  required bool bugunOynadi,
+  required int seri,
+  required bool acik,
+  required int saat,
+  required int dakika,
+}) async {
   await _baslat();
   await _eklenti.cancelAll();
-  final liste = hatirlatmalar(DateTime.now(), bugunOynadi: bugunOynadi, seri: seri);
+  if (!acik) return;
+  final liste = hatirlatmalar(DateTime.now(), bugunOynadi: bugunOynadi, seri: seri, saat: saat, dakika: dakika);
   for (final (i, (zaman, mesaj)) in liste.indexed) {
     await _eklenti.zonedSchedule(
       id: i,

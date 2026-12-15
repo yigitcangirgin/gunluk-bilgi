@@ -1,0 +1,309 @@
+part of 'main.dart';
+
+/// Kullanıcı ayarları. Değerler cihazda; varsayılanlar ilk açılışta geçerli.
+extension Ayarlar on SharedPreferences {
+  bool get hatirlatmaAcik => getBool('hatirlatma') ?? true;
+  int get hatirlatmaDakikasi => getInt('hatirlatmaDakikasi') ?? hatirlatmaSaati * 60;
+  bool get titresim => getBool('titresim') ?? true;
+  Istatistik get istatistik => Istatistik.fromJson(getString('istatistik'));
+}
+
+/// Ayarlar ve istatistik ekranlarının ortak iskeleti: zemin, geri tuşu, başlık.
+class _AltSayfa extends StatelessWidget {
+  const _AltSayfa({required this.baslik, required this.children});
+  final String baslik;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        body: Zemin(
+          child: SafeArea(
+            child: Column(children: [
+              Row(children: [
+                const BackButton(color: _beyaz),
+                Text(baslik,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(color: _beyaz, fontWeight: FontWeight.w700)),
+              ]),
+              Expanded(
+                child: ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 24), children: children),
+              ),
+            ]),
+          ),
+        ),
+      );
+}
+
+class _Kart extends StatelessWidget {
+  const _Kart({required this.child, this.baslik});
+  final Widget child;
+  final String? baslik;
+
+  @override
+  Widget build(BuildContext context) => Card(
+        margin: const EdgeInsets.only(bottom: 12),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        clipBehavior: Clip.antiAlias,
+        child: Padding(
+          padding: EdgeInsets.fromLTRB(0, baslik == null ? 4 : 16, 0, 4),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            if (baslik != null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                child: Text(baslik!, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
+              ),
+            child,
+          ]),
+        ),
+      );
+}
+
+class AyarlarEkrani extends StatefulWidget {
+  const AyarlarEkrani({super.key, required this.kayit});
+  final SharedPreferences kayit;
+
+  @override
+  State<AyarlarEkrani> createState() => _AyarlarEkraniState();
+}
+
+class _AyarlarEkraniState extends State<AyarlarEkrani> {
+  SharedPreferences get _k => widget.kayit;
+
+  Future<void> _hatirlatmaDegisti(bool acik) async {
+    await _k.setBool('hatirlatma', acik);
+    setState(() {});
+    if (acik) await izinIste().catchError((Object e) => debugPrint('izin: $e'));
+  }
+
+  Future<void> _saatSec() async {
+    final d = _k.hatirlatmaDakikasi;
+    final secilen = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: d ~/ 60, minute: d % 60),
+      helpText: 'Hatırlatma saati',
+    );
+    if (secilen == null) return;
+    await _k.setInt('hatirlatmaDakikasi', secilen.hour * 60 + secilen.minute);
+    setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final d = _k.hatirlatmaDakikasi;
+    final saat = '${(d ~/ 60).toString().padLeft(2, '0')}:${(d % 60).toString().padLeft(2, '0')}';
+    return _AltSayfa(baslik: 'Ayarlar', children: [
+      _Kart(
+        child: Column(children: [
+          SwitchListTile(
+            secondary: const Icon(Icons.notifications_rounded),
+            title: const Text('Günlük hatırlatma'),
+            subtitle: const Text('O gün oynamadıysan bir kez hatırlatır'),
+            value: _k.hatirlatmaAcik,
+            onChanged: _hatirlatmaDegisti,
+          ),
+          ListTile(
+            enabled: _k.hatirlatmaAcik,
+            leading: const Icon(Icons.schedule_rounded),
+            title: const Text('Hatırlatma saati'),
+            trailing: Text(saat, style: Theme.of(context).textTheme.titleMedium),
+            onTap: _saatSec,
+          ),
+          SwitchListTile(
+            secondary: const Icon(Icons.vibration_rounded),
+            title: const Text('Titreşim'),
+            subtitle: const Text('Cevaplarda ve son saniyelerde'),
+            value: _k.titresim,
+            onChanged: (v) async {
+              await _k.setBool('titresim', v);
+              setState(() {});
+            },
+          ),
+        ]),
+      ),
+      _Kart(
+        child: Column(children: [
+          ListTile(
+            leading: const Icon(Icons.help_outline_rounded),
+            title: const Text('Nasıl oynanır'),
+            onTap: () => nasilOynanir(context),
+          ),
+          ListTile(
+            leading: const Icon(Icons.privacy_tip_outlined),
+            title: const Text('Gizlilik'),
+            onTap: () => showDialog<void>(
+              context: context,
+              builder: (context) => AlertDialog(
+                title: const Text('Gizlilik'),
+                content: const Text(
+                  'Günlük Bilgi hesap istemez ve kişisel veri toplamaz. Serin, sonuçların, '
+                  'istatistiklerin ve ayarların yalnızca bu telefonda saklanır; hiçbir sunucuya '
+                  'gönderilmez. Uygulamayı silince hepsi silinir.',
+                ),
+                actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Tamam'))],
+              ),
+            ),
+          ),
+        ]),
+      ),
+    ]);
+  }
+}
+
+/// Kuralları anlatan pencere. İlk açılışta kendiliğinden, sonra ayarlardan açılır.
+Future<void> nasilOynanir(BuildContext context) => showDialog<void>(
+      context: context,
+      builder: (context) {
+        Widget satir(IconData ikon, String metin) => Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Icon(ikon, color: _koyu),
+                const SizedBox(width: 12),
+                Expanded(child: Text(metin, style: const TextStyle(fontSize: 16, height: 1.35))),
+              ]),
+            );
+        return AlertDialog(
+          title: const Text('Nasıl oynanır'),
+          content: Column(mainAxisSize: MainAxisSize.min, children: [
+            satir(Icons.today_rounded, 'Her gün $soruSayisi yeni soru. Yeni sorular gece yarısı gelir.'),
+            satir(Icons.timer_rounded, 'Her soruya $soruSuresi saniye. Süre dolarsa soru boş geçer.'),
+            satir(Icons.local_fire_department_rounded, 'Her gün oyna, serin büyüsün. Bir gün kaçırırsan seri sıfırlanır.'),
+            satir(Icons.share_rounded, 'Bitirince sonucunu paylaş, cevapları ve kaynaklarını gör.'),
+          ]),
+          actions: [FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Anladım'))],
+        );
+      },
+    );
+
+class IstatistikEkrani extends StatelessWidget {
+  const IstatistikEkrani({super.key, required this.istatistik, required this.seri, this.bugunkuPuan});
+  final Istatistik istatistik;
+  final int seri;
+  final int? bugunkuPuan; // dağılımda bugünün çubuğu vurgulanır
+
+  @override
+  Widget build(BuildContext context) {
+    final ist = istatistik;
+    final t = Theme.of(context).textTheme;
+    if (ist.oyun == 0) {
+      return _AltSayfa(baslik: 'İstatistikler', children: [
+        _Kart(
+          child: Padding(
+            padding: const EdgeInsets.all(20),
+            child: Text('İlk oyununu bitirince istatistiklerin burada görünecek.',
+                textAlign: TextAlign.center, style: t.titleMedium),
+          ),
+        ),
+      ]);
+    }
+    final enCok = ist.dagilim.reduce(max);
+    final kategoriler = ist.kategoriler.entries.toList()..sort((a, b) => a.key.compareTo(b.key));
+    return _AltSayfa(baslik: 'İstatistikler', children: [
+      _Kart(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          child: Row(children: [
+            _Sayi(deger: '${ist.oyun}', etiket: 'Oyun'),
+            _Sayi(deger: '%${ist.basariYuzde}', etiket: 'Doğru'),
+            _Sayi(deger: '$seri', etiket: 'Seri'),
+            _Sayi(deger: '${max(ist.enUzunSeri, seri)}', etiket: 'En uzun seri'),
+          ]),
+        ),
+      ),
+      _Kart(
+        baslik: 'Doğru sayısı dağılımı',
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+          child: Column(children: [
+            for (var n = ist.dagilim.length - 1; n >= 0; n--)
+              _Cubuk(
+                etiket: '$n',
+                oran: enCok == 0 ? 0 : ist.dagilim[n] / enCok,
+                deger: '${ist.dagilim[n]}',
+                renk: n == bugunkuPuan ? _yesil : _acik,
+              ),
+          ]),
+        ),
+      ),
+      _Kart(
+        baslik: 'Kategoriler',
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+          child: Column(children: [
+            for (final e in kategoriler)
+              _Cubuk(
+                etiket: e.key,
+                ikon: _kategoriIkonu[e.key],
+                etiketGenislik: 120,
+                oran: e.value.$1 / e.value.$2,
+                deger: '%${(e.value.$1 * 100 / e.value.$2).round()}',
+                renk: _acik,
+              ),
+          ]),
+        ),
+      ),
+    ]);
+  }
+}
+
+class _Sayi extends StatelessWidget {
+  const _Sayi({required this.deger, required this.etiket});
+  final String deger;
+  final String etiket;
+
+  @override
+  Widget build(BuildContext context) => Expanded(
+        child: Column(children: [
+          Text(deger, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: _koyu)),
+          Text(etiket, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
+        ]),
+      );
+}
+
+/// Yatay çubuk: solda etiket, çubuğun ucunda değer. Değer yazısı hep koyu mürekkep.
+class _Cubuk extends StatelessWidget {
+  const _Cubuk({
+    required this.etiket,
+    required this.oran,
+    required this.deger,
+    required this.renk,
+    this.ikon,
+    this.etiketGenislik = 24,
+  });
+  final String etiket;
+  final double oran;
+  final String deger;
+  final Color renk;
+  final IconData? ikon;
+  final double etiketGenislik;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 3),
+        child: Row(children: [
+          SizedBox(
+            width: etiketGenislik,
+            child: Row(children: [
+              if (ikon != null) ...[Icon(ikon, size: 18, color: _koyu), const SizedBox(width: 6)],
+              Flexible(child: Text(etiket, overflow: TextOverflow.ellipsis)),
+            ]),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, c) => Row(children: [
+                Container(
+                  // Sıfır olan çubuk da ince bir çizgi olarak görünsün.
+                  width: max(4, (c.maxWidth - 44) * oran),
+                  height: 18,
+                  decoration: BoxDecoration(
+                    color: renk,
+                    borderRadius: const BorderRadius.horizontal(right: Radius.circular(4)),
+                  ),
+                ),
+                const SizedBox(width: 6),
+                Text(deger, style: const TextStyle(fontWeight: FontWeight.w700)),
+              ]),
+            ),
+          ),
+        ]),
+      );
+}

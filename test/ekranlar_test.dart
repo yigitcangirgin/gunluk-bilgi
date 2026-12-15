@@ -125,4 +125,41 @@ void main() {
     await _cek(tester, anahtar, 'cevaplar');
     await tester.pumpWidget(const SizedBox());
   }, skip: !fontVar);
+  testWidgets('ayarlar, istatistikler ve ilk açılış tanıtımı', (tester) async {
+    await _hazirla(tester);
+    SharedPreferences.setMockInitialValues({'tohum': _tohum});
+    final anahtar = GlobalKey();
+    await _anaSayfayiAc(tester, anahtar);
+    await tester.pump(const Duration(milliseconds: 400)); // pencere açılış animasyonu
+    expect(find.text('Anladım'), findsOneWidget); // ilk açılışta kendiliğinden
+    await _cek(tester, anahtar, 'tanitim');
+    await tester.tap(find.text('Anladım'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Ayarlar'));
+    await tester.pumpAndSettle();
+    expect(find.text('Hatırlatma saati'), findsOneWidget);
+    expect(find.text('10:00'), findsOneWidget);
+    await _cek(tester, anahtar, 'ayarlar');
+    await tester.tap(find.text('Titreşim'));
+    await tester.pumpAndSettle();
+    final kayit = await tester.runAsync(SharedPreferences.getInstance);
+    expect(kayit!.titresim, isFalse);
+
+    final banka = await _banka(tester);
+    final sorular = gununSorulari(banka, bugun, tohum: _tohum);
+    var ist = const Istatistik();
+    for (final (i, seri) in [(0, 1), (1, 2), (2, 3), (3, 1), (4, 2)]) {
+      final s = gununSorulari(banka, bugun - 10 + i, tohum: _tohum);
+      ist = ist.ekle(sorular: s, secimler: [for (var j = 0; j < s.length; j++) j < 5 + i ? s[j].dogru : null], seri: seri);
+    }
+    ist = ist.ekle(sorular: sorular, secimler: _secimler(sorular), seri: 3);
+    // Yeni anahtar: aynı MaterialApp yerinde kalırsa açık Ayarlar sayfası üstte kalır.
+    final anahtar2 = GlobalKey();
+    await tester.pumpWidget(_uygulama(anahtar2, IstatistikEkrani(istatistik: ist, seri: 3, bugunkuPuan: 7)));
+    await tester.pump();
+    await _cek(tester, anahtar2, 'istatistik');
+    expect(find.text('6'), findsWidgets); // oyun sayısı
+    await tester.pumpWidget(const SizedBox());
+  }, skip: !fontVar);
 }

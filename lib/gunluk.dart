@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math';
 
 /// Günün sorusu sayısı.
@@ -64,18 +65,22 @@ int yeniSeri({required int? sonGun, required int seri, required int bugun}) {
   return 1;
 }
 
-/// Hatırlatma saati, Türkiye saatiyle.
+/// Varsayılan hatırlatma saati, Türkiye saatiyle. Kullanıcı ayarlardan değiştirebilir.
 const hatirlatmaSaati = 10;
 
-/// Önümüzdeki [gunSayisi] günün hatırlatmaları: (UTC zaman, mesaj).
-/// Bugün oynandıysa ya da saat geçtiyse bugünkü atlanır. Seri mesajı yalnızca
-/// ilk hatırlatmada: ondan sonrası zaten seri bozulmuş demektir.
+/// Önümüzdeki [gunSayisi] günün hatırlatmaları: (UTC zaman, mesaj). [saat] ve
+/// [dakika] Türkiye saatidir. Bugün oynandıysa ya da saat geçtiyse bugünkü atlanır.
+/// Seri mesajı yalnızca ilk hatırlatmada: ondan sonrası zaten seri bozulmuş demektir.
 List<(DateTime, String)> hatirlatmalar(DateTime simdi,
-    {required bool bugunOynadi, required int seri, int gunSayisi = 7}) {
+    {required bool bugunOynadi,
+    required int seri,
+    int saat = hatirlatmaSaati,
+    int dakika = 0,
+    int gunSayisi = 7}) {
   final utc = simdi.toUtc();
   final tr = utc.add(const Duration(hours: 3));
-  // TR 10:00 = UTC 07:00 (Türkiye'de yaz saati yok).
-  final bugunUtc = DateTime.utc(tr.year, tr.month, tr.day, hatirlatmaSaati - 3);
+  // TR saati - 3 = UTC (Türkiye'de yaz saati yok). 02:00 TR önceki günün UTC 23:00'ıdır.
+  final bugunUtc = DateTime.utc(tr.year, tr.month, tr.day, saat, dakika).subtract(const Duration(hours: 3));
   final sonuc = <(DateTime, String)>[];
   for (var i = 0; sonuc.length < gunSayisi; i++) {
     final z = bugunUtc.add(Duration(days: i));
@@ -95,6 +100,74 @@ Duration yeniSorulara(DateTime simdi) {
   // TR 00:00 = önceki günün UTC 21:00'ı.
   final yarin = DateTime.utc(tr.year, tr.month, tr.day + 1).subtract(const Duration(hours: 3));
   return yarin.difference(utc);
+}
+
+/// Tüm oyunların özeti. Cihazda JSON olarak tutulur, her oyun sonunda güncellenir.
+class Istatistik {
+  const Istatistik({
+    this.oyun = 0,
+    this.enUzunSeri = 0,
+    this.dagilim = const [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    this.kategoriler = const {},
+  });
+
+  final int oyun;
+  final int enUzunSeri;
+
+  /// dagilim[n]: n doğruyla biten oyun sayısı (0..10).
+  final List<int> dagilim;
+
+  /// Kategori adı -> (doğru, toplam).
+  final Map<String, (int, int)> kategoriler;
+
+  int get dogru => kategoriler.values.fold(0, (a, k) => a + k.$1);
+  int get toplam => kategoriler.values.fold(0, (a, k) => a + k.$2);
+
+  /// Doğru oranı yüzde olarak; hiç soru yoksa 0.
+  int get basariYuzde => toplam == 0 ? 0 : (dogru * 100 / toplam).round();
+
+  Istatistik ekle({required List<Soru> sorular, required List<int?> secimler, required int seri}) {
+    final yeniKat = {...kategoriler};
+    var puan = 0;
+    for (var i = 0; i < sorular.length; i++) {
+      final dogruMu = secimler[i] == sorular[i].dogru;
+      if (dogruMu) puan++;
+      final (d, t) = yeniKat[sorular[i].kategori] ?? (0, 0);
+      yeniKat[sorular[i].kategori] = (d + (dogruMu ? 1 : 0), t + 1);
+    }
+    return Istatistik(
+      oyun: oyun + 1,
+      enUzunSeri: max(enUzunSeri, seri),
+      dagilim: [for (var n = 0; n < dagilim.length; n++) dagilim[n] + (n == puan ? 1 : 0)],
+      kategoriler: yeniKat,
+    );
+  }
+
+  String toJson() => jsonEncode({
+        'oyun': oyun,
+        'enUzunSeri': enUzunSeri,
+        'dagilim': dagilim,
+        'kategoriler': {for (final e in kategoriler.entries) e.key: [e.value.$1, e.value.$2]},
+      });
+
+  /// Bozuk ya da eski biçimli kayıt istatistikleri sıfırlar; oyunu durdurmaz.
+  factory Istatistik.fromJson(String? s) {
+    if (s == null) return const Istatistik();
+    try {
+      final j = jsonDecode(s) as Map<String, dynamic>;
+      return Istatistik(
+        oyun: j['oyun'] as int,
+        enUzunSeri: j['enUzunSeri'] as int,
+        dagilim: List<int>.from(j['dagilim'] as List),
+        kategoriler: {
+          for (final e in (j['kategoriler'] as Map<String, dynamic>).entries)
+            e.key: ((e.value as List)[0] as int, (e.value as List)[1] as int),
+        },
+      );
+    } on Object {
+      return const Istatistik();
+    }
+  }
 }
 
 /// WhatsApp'ta paylaşılacak sonuç kartı. Cevap vermeden doğru/yanlış dizisi.

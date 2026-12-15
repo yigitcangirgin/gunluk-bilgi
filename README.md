@@ -9,7 +9,7 @@ Her gün 10 soruluk bir Türkçe bilgi yarışması. Her soruya 15 saniye var, s
 ![Flutter](https://img.shields.io/badge/Flutter-3.50-02569B?logo=flutter&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-3.14-0175C2?logo=dart&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)
-![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-0.4.0-283593)
+![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-0.5.0-283593)
 
 ## Ekran görüntüleri
 
@@ -28,6 +28,8 @@ Her gün 10 soruluk bir Türkçe bilgi yarışması. Her soruya 15 saniye var, s
 - **Resimli paylaşım kartı:** 1080×1920 boyutunda, Instagram hikâyesine ve WhatsApp'a uygun bir sonuç görseli.
 - **Cevaplar ve kaynaklar:** Oyun bitince her sorunun doğru cevabı ve Vikipedi kaynağı gösterilir.
 - **Günlük hatırlatma:** Saat 10:00'da bildirim gelir. O gün oynandıysa gelmez, seri varsa mesajda yazar.
+- **İstatistikler:** Oyun sayısı, doğru oranı, en uzun seri, 0–10 doğru dağılımı ve kategori başarısı.
+- **Ayarlar:** Hatırlatmayı açıp kapatma, hatırlatma saati, titreşim, gizlilik bilgisi. Kurallar ilk açılışta bir kez gösterilir.
 - **Soruyu bildir:** Hatalı görünen bir soru, oyun sırasında bayrak simgesiyle işaretlenir.
 
 ## Nasıl çalışır

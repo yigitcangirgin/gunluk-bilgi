@@ -53,6 +53,13 @@ void main() {
       expect(h[1].$2, isNot(contains('Serin')));
     });
 
+    test('ayarlanan saat Türkiye saatidir; gece yarısından sonrası önceki günün UTC akşamıdır', () {
+      final h = hatirlatmalar(sabah, bugunOynadi: false, seri: 0, saat: 20, dakika: 30);
+      expect(h.first.$1, DateTime.utc(2026, 12, 15, 17, 30));
+      final gece = hatirlatmalar(sabah, bugunOynadi: true, seri: 0, saat: 1);
+      expect(gece.first.$1, DateTime.utc(2026, 12, 15, 22)); // 16 Aralık 01:00 TR
+    });
+
     test('bugün oynandıysa yarından başlar', () {
       final h = hatirlatmalar(sabah, bugunOynadi: true, seri: 4);
       expect(h.first.$1, DateTime.utc(2026, 12, 16, 7));
@@ -81,5 +88,29 @@ void main() {
       sonucKarti(gun: 7, cevaplar: [true, false, true], seri: 2),
       'Günlük Bilgi #7  2/3\n🟩🟥🟩\n🔥 2 günlük seri',
     );
+  });
+
+  test('istatistik: dağılım, kategori, en uzun seri ve JSON gidiş-dönüş', () {
+    Soru s(String id, String kat) =>
+        Soru(id: id, metin: id, secenekler: const ['a', 'b', 'c', 'd'], dogru: 0, kategori: kat, kaynak: '');
+    final sorular = [s('1', 'Tarih'), s('2', 'Tarih'), s('3', 'Spor')];
+    var ist = const Istatistik();
+    expect(ist.basariYuzde, 0);
+    ist = ist.ekle(sorular: sorular, secimler: [0, 1, null], seri: 3);
+    ist = ist.ekle(sorular: sorular, secimler: [0, 0, 0], seri: 1);
+    expect(ist.oyun, 2);
+    expect(ist.enUzunSeri, 3);
+    expect(ist.dagilim[1], 1);
+    expect(ist.dagilim[3], 1);
+    expect(ist.dogru, 4);
+    expect(ist.basariYuzde, 67); // 4/6
+    expect(ist.kategoriler['Tarih'], (3, 4));
+    expect(ist.kategoriler['Spor'], (1, 2));
+    final geri = Istatistik.fromJson(ist.toJson());
+    expect(geri.oyun, 2);
+    expect(geri.dagilim, ist.dagilim);
+    expect(geri.kategoriler, ist.kategoriler);
+    expect(Istatistik.fromJson('bozuk').oyun, 0);
+    expect(Istatistik.fromJson(null).oyun, 0);
   });
 }

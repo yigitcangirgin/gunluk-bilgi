@@ -12,6 +12,8 @@ import 'gunluk.dart';
 import 'hatirlatma.dart';
 import 'paylasim_karti.dart';
 
+part 'ek_ekranlar.dart';
+
 // Marka renkleri: simge, paylaşım kartı ve tanıtım videosuyla aynı.
 const _koyu = Color(0xFF283593);
 const _acik = Color(0xFF5C6BC0);
@@ -92,12 +94,23 @@ class _AnaSayfaState extends State<AnaSayfa> {
       _kayit = kayit;
     });
     _hatirlat();
+    // Kurallar ilk açılışta bir kez gösterilir; önceki sürümde oynamış olana gösterilmez.
+    if (kayit.getBool('tanitim') != true && kayit.getInt('sonGun') == null && mounted) {
+      await kayit.setBool('tanitim', true);
+      if (mounted) await nasilOynanir(context);
+    }
   }
 
   void _hatirlat() {
     // Bildirim kurulamazsa oyun etkilenmesin; hata yalnızca hatırlatmayı kaçırır.
-    hatirlatmalariKur(bugunOynadi: _kayit?.getInt('sonGun') == _bugun, seri: _seri)
-        .catchError((Object e) => debugPrint('hatırlatma kurulamadı: $e'));
+    final k = _kayit!;
+    hatirlatmalariKur(
+      bugunOynadi: k.getInt('sonGun') == _bugun,
+      seri: _seri,
+      acik: k.hatirlatmaAcik,
+      saat: k.hatirlatmaDakikasi ~/ 60,
+      dakika: k.hatirlatmaDakikasi % 60,
+    ).catchError((Object e) => debugPrint('hatırlatma kurulamadı: $e'));
   }
 
   List<Soru> get _bugununSorulari => gununSorulari(_banka!, _bugun, tohum: _kayit!.getInt('tohum')!);
@@ -141,7 +154,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
   Future<void> _basla() async {
     final sorular = _bugununSorulari;
     final secimler = await Navigator.of(context).push<List<int?>>(
-      MaterialPageRoute(builder: (_) => OyunEkrani(sorular: sorular)),
+      MaterialPageRoute(builder: (_) => OyunEkrani(sorular: sorular, titresim: _kayit!.titresim)),
     );
     if (secimler == null) return;
     final k = _kayit!;
@@ -153,11 +166,29 @@ class _AnaSayfaState extends State<AnaSayfa> {
     await k.setInt('sonGun', _bugun);
     await k.setString('kart', kart);
     await k.setStringList('secimler', [for (final s in secimler) '${s ?? -1}']);
+    await k.setString('istatistik', k.istatistik.ekle(sorular: sorular, secimler: secimler, seri: seri).toJson());
     setState(() {});
     // İzin, oyunu bitirmiş birine sorulur: "yarın hatırlatalım mı" o an anlamlı.
     if (ilkOyun) await izinIste().catchError((Object e) => debugPrint('izin: $e'));
     _hatirlat();
     if (mounted) _cevaplariGoster(secimler);
+  }
+
+  Future<void> _ayarlar() async {
+    await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => AyarlarEkrani(kayit: _kayit!)));
+    _hatirlat(); // hatırlatma açılıp kapanmış ya da saati değişmiş olabilir
+  }
+
+  void _istatistikler() {
+    final secimler = _bugununSecimleri;
+    final sorular = _bugununSorulari;
+    Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => IstatistikEkrani(
+        istatistik: _kayit!.istatistik,
+        seri: _seri,
+        bugunkuPuan: secimler == null ? null : [for (var i = 0; i < sorular.length; i++) secimler[i] == sorular[i].dogru].where((d) => d).length,
+      ),
+    ));
   }
 
   @override
@@ -175,6 +206,26 @@ class _AnaSayfaState extends State<AnaSayfa> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+                        IconButton(
+                          tooltip: 'Nasıl oynanır',
+                          color: _beyaz,
+                          icon: const Icon(Icons.help_outline_rounded),
+                          onPressed: () => nasilOynanir(context),
+                        ),
+                        IconButton(
+                          tooltip: 'İstatistikler',
+                          color: _beyaz,
+                          icon: const Icon(Icons.bar_chart_rounded),
+                          onPressed: _istatistikler,
+                        ),
+                        IconButton(
+                          tooltip: 'Ayarlar',
+                          color: _beyaz,
+                          icon: const Icon(Icons.settings_rounded),
+                          onPressed: _ayarlar,
+                        ),
+                      ]),
                       const Spacer(),
                       Center(
                         child: ClipRRect(
@@ -341,8 +392,9 @@ const _kategoriIkonu = {
 };
 
 class OyunEkrani extends StatefulWidget {
-  const OyunEkrani({super.key, required this.sorular});
+  const OyunEkrani({super.key, required this.sorular, this.titresim = true});
   final List<Soru> sorular;
+  final bool titresim;
 
   @override
   State<OyunEkrani> createState() => _OyunEkraniState();
@@ -383,7 +435,7 @@ class _OyunEkraniState extends State<OyunEkrani> with SingleTickerProviderStateM
   void _tik() {
     if (_kritik && _kalan < _sonTik) {
       _sonTik = _kalan;
-      HapticFeedback.selectionClick();
+      if (widget.titresim) HapticFeedback.selectionClick();
     }
   }
 
@@ -396,10 +448,12 @@ class _OyunEkraniState extends State<OyunEkrani> with SingleTickerProviderStateM
       _secilen = secim;
     });
     final soru = widget.sorular[_cevaplar.length];
-    if (secim == soru.dogru) {
-      HapticFeedback.lightImpact();
-    } else {
-      HapticFeedback.heavyImpact();
+    if (widget.titresim) {
+      if (secim == soru.dogru) {
+        HapticFeedback.lightImpact();
+      } else {
+        HapticFeedback.heavyImpact();
+      }
     }
     await Future<void>.delayed(Duration(milliseconds: secim == null ? 1400 : 900));
     if (!mounted) return;
