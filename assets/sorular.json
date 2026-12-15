@@ -1,102 +1,3902 @@
 [
-  {"id": "b001", "kategori": "Bilim", "metin": "Güneş Sistemi'ndeki en büyük gezegen hangisidir?", "secenekler": ["Satürn", "Jüpiter", "Neptün", "Dünya"], "dogru": 1, "kaynak": "https://tr.wikipedia.org/wiki/J%C3%BCpiter"},
-  {"id": "b002", "kategori": "Bilim", "metin": "Deniz seviyesinde saf su kaç °C'de kaynar?", "secenekler": ["90", "120", "100", "80"], "dogru": 2, "kaynak": "https://tr.wikipedia.org/wiki/Kaynama_noktas%C4%B1"},
-  {"id": "b003", "kategori": "Bilim", "metin": "Kimyasal sembolü \"Fe\" olan element hangisidir?", "secenekler": ["Demir", "Flor", "Fosfor", "Kurşun"], "dogru": 0, "kaynak": "https://tr.wikipedia.org/wiki/Demir"},
-  {"id": "b004", "kategori": "Bilim", "metin": "Işığın boşluktaki hızı yaklaşık saniyede kaç kilometredir?", "secenekler": ["30.000", "3.000", "3.000.000", "300.000"], "dogru": 3, "kaynak": "https://tr.wikipedia.org/wiki/I%C5%9F%C4%B1k_h%C4%B1z%C4%B1"},
-  {"id": "b005", "kategori": "Bilim", "metin": "İnsan vücudunun en büyük organı hangisidir?", "secenekler": ["Karaciğer", "Deri", "Akciğer", "Beyin"], "dogru": 1, "kaynak": "https://tr.wikipedia.org/wiki/Deri"},
-  {"id": "b006", "kategori": "Bilim", "metin": "\"Kızıl gezegen\" olarak bilinen gezegen hangisidir?", "secenekler": ["Venüs", "Merkür", "Mars", "Uranüs"], "dogru": 2, "kaynak": "https://tr.wikipedia.org/wiki/Mars"},
-  {"id": "b007", "kategori": "Bilim", "metin": "Bitkiler fotosentez için havadan hangi gazı alır?", "secenekler": ["Karbondioksit", "Oksijen", "Azot", "Helyum"], "dogru": 0, "kaynak": "https://tr.wikipedia.org/wiki/Fotosentez"},
-  {"id": "b008", "kategori": "Bilim", "metin": "Periyodik tablodaki 1 numaralı element hangisidir?", "secenekler": ["Helyum", "Oksijen", "Karbon", "Hidrojen"], "dogru": 3, "kaynak": "https://tr.wikipedia.org/wiki/Hidrojen"},
-  {"id": "b009", "kategori": "Bilim", "metin": "DNA'nın çift sarmal yapısını 1953'te açıklayan bilim insanları kimlerdir?", "secenekler": ["Curie ve Bohr", "Watson ve Crick", "Darwin ve Mendel", "Newton ve Hooke"], "dogru": 1, "kaynak": "https://tr.wikipedia.org/wiki/DNA"},
-  {"id": "b010", "kategori": "Bilim", "metin": "Ses, 20 °C'deki havada saniyede yaklaşık kaç metre yol alır?", "secenekler": ["34", "3.430", "343", "34.300"], "dogru": 2, "kaynak": "https://tr.wikipedia.org/wiki/Ses_h%C4%B1z%C4%B1"},
-  {"id": "m001", "kategori": "Matematik", "metin": "En küçük asal sayı kaçtır?", "secenekler": ["2", "1", "3", "0"], "dogru": 0, "kaynak": "https://tr.wikipedia.org/wiki/Asal_say%C4%B1"},
-  {"id": "m002", "kategori": "Matematik", "metin": "Pi sayısı, virgülden sonra iki basamakla yaklaşık kaçtır?", "secenekler": ["3,41", "3,12", "3,16", "3,14"], "dogru": 3, "kaynak": "https://tr.wikipedia.org/wiki/Pi_say%C4%B1s%C4%B1"},
-  {"id": "t001", "kategori": "Tarih", "metin": "Türkiye Büyük Millet Meclisi hangi yıl açıldı?", "secenekler": ["1919", "1920", "1923", "1921"], "dogru": 1, "kaynak": "https://tr.wikipedia.org/wiki/T%C3%BCrkiye_B%C3%BCy%C3%BCk_Millet_Meclisi"},
-  {"id": "t002", "kategori": "Tarih", "metin": "Cumhuriyet hangi tarihte ilan edildi?", "secenekler": ["23 Nisan 1920", "30 Ağustos 1922", "29 Ekim 1923", "19 Mayıs 1919"], "dogru": 2, "kaynak": "https://tr.wikipedia.org/wiki/Cumhuriyetin_ilan%C4%B1"},
-  {"id": "t003", "kategori": "Tarih", "metin": "İstanbul hangi yıl fethedildi?", "secenekler": ["1453", "1071", "1299", "1517"], "dogru": 0, "kaynak": "https://tr.wikipedia.org/wiki/%C4%B0stanbul%27un_fethi"},
-  {"id": "t004", "kategori": "Tarih", "metin": "Malazgirt Meydan Muharebesi hangi yıl yapıldı?", "secenekler": ["1176", "1299", "1453", "1071"], "dogru": 3, "kaynak": "https://tr.wikipedia.org/wiki/Malazgirt_Meydan_Muharebesi"},
-  {"id": "t005", "kategori": "Tarih", "metin": "Lale Devri hangi padişahın döneminde yaşandı?", "secenekler": ["II. Mahmud", "III. Ahmed", "I. Abdülhamid", "III. Selim"], "dogru": 1, "kaynak": "https://tr.wikipedia.org/wiki/Lale_Devri"},
-  {"id": "t006", "kategori": "Tarih", "metin": "\"Nutuk\" adlı eserin yazarı kimdir?", "secenekler": ["İsmet İnönü", "Ziya Gökalp", "Mustafa Kemal Atatürk", "Kâzım Karabekir"], "dogru": 2, "kaynak": "https://tr.wikipedia.org/wiki/Nutuk"},
-  {"id": "c001", "kategori": "Coğrafya", "metin": "Türkiye'nin en yüksek dağı hangisidir?", "secenekler": ["Ağrı Dağı", "Erciyes Dağı", "Uludağ", "Süphan Dağı"], "dogru": 0, "kaynak": "https://tr.wikipedia.org/wiki/A%C4%9Fr%C4%B1_Da%C4%9F%C4%B1"},
-  {"id": "c002", "kategori": "Coğrafya", "metin": "Tamamı Türkiye sınırları içinde kalan en uzun nehir hangisidir?", "secenekler": ["Fırat", "Sakarya", "Yeşilırmak", "Kızılırmak"], "dogru": 3, "kaynak": "https://tr.wikipedia.org/wiki/K%C4%B1z%C4%B1l%C4%B1rmak"},
-  {"id": "c003", "kategori": "Coğrafya", "metin": "Türkiye'nin yüzölçümü en büyük gölü hangisidir?", "secenekler": ["Tuz Gölü", "Van Gölü", "Beyşehir Gölü", "Eğirdir Gölü"], "dogru": 1, "kaynak": "https://tr.wikipedia.org/wiki/Van_G%C3%B6l%C3%BC"},
-  {"id": "c004", "kategori": "Coğrafya", "metin": "Türkiye kaç coğrafi bölgeye ayrılır?", "secenekler": ["5", "6", "7", "8"], "dogru": 2, "kaynak": "https://tr.wikipedia.org/wiki/T%C3%BCrkiye%27nin_co%C4%9Frafi_b%C3%B6lgeleri"},
-  {"id": "c005", "kategori": "Coğrafya", "metin": "Ekvator kaç derece enlemindedir?", "secenekler": ["0°", "23,5°", "45°", "90°"], "dogru": 0, "kaynak": "https://tr.wikipedia.org/wiki/Ekvator"},
-  {"id": "c006", "kategori": "Coğrafya", "metin": "Everest Dağı hangi sıradağlar üzerindedir?", "secenekler": ["And Dağları", "Alpler", "Kafkaslar", "Himalayalar"], "dogru": 3, "kaynak": "https://tr.wikipedia.org/wiki/Everest_Da%C4%9F%C4%B1"},
-  {"id": "c007", "kategori": "Coğrafya", "metin": "Dünya'nın kaç doğal uydusu vardır?", "secenekler": ["1", "2", "0", "3"], "dogru": 0, "kaynak": "https://tr.wikipedia.org/wiki/Ay"},
-  {"id": "e001", "kategori": "Edebiyat", "metin": "İstiklal Marşı'nın şairi kimdir?", "secenekler": ["Namık Kemal", "Mehmet Akif Ersoy", "Tevfik Fikret", "Yahya Kemal Beyatlı"], "dogru": 1, "kaynak": "https://tr.wikipedia.org/wiki/%C4%B0stiklal_Mar%C5%9F%C4%B1"},
-  {"id": "e002", "kategori": "Edebiyat", "metin": "\"Çalıkuşu\" romanının yazarı kimdir?", "secenekler": ["Halide Edib Adıvar", "Yakup Kadri Karaosmanoğlu", "Reşat Nuri Güntekin", "Peyami Safa"], "dogru": 2, "kaynak": "https://tr.wikipedia.org/wiki/%C3%87al%C4%B1ku%C5%9Fu"},
-  {"id": "s001", "kategori": "Sanat", "metin": "Mona Lisa tablosunun ressamı kimdir?", "secenekler": ["Michelangelo", "Raffaello", "Vincent van Gogh", "Leonardo da Vinci"], "dogru": 3, "kaynak": "https://tr.wikipedia.org/wiki/Mona_Lisa"},
-  {"id": "g001", "kategori": "Spor", "metin": "Bir futbol maçında sahada her takımdan aynı anda kaç oyuncu bulunur?", "secenekler": ["9", "11", "10", "12"], "dogru": 1, "kaynak": "https://tr.wikipedia.org/wiki/Futbol"},
-  {"id": "g002", "kategori": "Spor", "metin": "Basketbolda sahada her takımdan aynı anda kaç oyuncu bulunur?", "secenekler": ["6", "7", "5", "4"], "dogru": 2, "kaynak": "https://tr.wikipedia.org/wiki/Basketbol"},
-  {"id": "b011", "kategori": "Bilim", "metin": "Suyun kimyasal formülü nedir?", "secenekler": ["CO₂", "O₂", "H₂O₂", "H₂O"], "dogru": 3, "kaynak": "https://tr.wikipedia.org/wiki/Su"},
-  {"id": "b012", "kategori": "Bilim", "metin": "Güneş'e en yakın gezegen hangisidir?", "secenekler": ["Venüs", "Mars", "Merkür", "Dünya"], "dogru": 2, "kaynak": "https://tr.wikipedia.org/wiki/Merk%C3%BCr_%28gezegen%29"},
-  {"id": "b013", "kategori": "Bilim", "metin": "İnsan kanına kırmızı rengini veren protein hangisidir?", "secenekler": ["Keratin", "Hemoglobin", "İnsülin", "Kolajen"], "dogru": 1, "kaynak": "https://tr.wikipedia.org/wiki/Hemoglobin"},
-  {"id": "b014", "kategori": "Bilim", "metin": "Yetişkin bir insanda normalde kaç diş bulunur?", "secenekler": ["32", "28", "30", "36"], "dogru": 0, "kaynak": "https://tr.wikipedia.org/wiki/Di%C5%9F"},
-  {"id": "b015", "kategori": "Bilim", "metin": "Elektrik direncinin birimi nedir?", "secenekler": ["Volt", "Amper", "Watt", "Ohm"], "dogru": 3, "kaynak": "https://tr.wikipedia.org/wiki/Ohm"},
-  {"id": "b016", "kategori": "Bilim", "metin": "Atom çekirdeğinde bulunan yüksüz parçacık hangisidir?", "secenekler": ["Proton", "Elektron", "Nötron", "Foton"], "dogru": 2, "kaynak": "https://tr.wikipedia.org/wiki/N%C3%B6tron"},
-  {"id": "b017", "kategori": "Bilim", "metin": "Halkalarıyla en çok bilinen gezegen hangisidir?", "secenekler": ["Jüpiter", "Satürn", "Mars", "Merkür"], "dogru": 1, "kaynak": "https://tr.wikipedia.org/wiki/Sat%C3%BCrn"},
-  {"id": "b018", "kategori": "Bilim", "metin": "Penisilini 1928'de keşfeden bilim insanı kimdir?", "secenekler": ["Alexander Fleming", "Louis Pasteur", "Robert Koch", "Edward Jenner"], "dogru": 0, "kaynak": "https://tr.wikipedia.org/wiki/Alexander_Fleming"},
-  {"id": "b019", "kategori": "Bilim", "metin": "Dünya atmosferinde en çok bulunan gaz hangisidir?", "secenekler": ["Oksijen", "Karbondioksit", "Argon", "Azot"], "dogru": 3, "kaynak": "https://tr.wikipedia.org/wiki/D%C3%BCnya_atmosferi"},
-  {"id": "b020", "kategori": "Bilim", "metin": "Görelilik kuramıyla tanınan fizikçi kimdir?", "secenekler": ["Isaac Newton", "Niels Bohr", "Albert Einstein", "Galileo Galilei"], "dogru": 2, "kaynak": "https://tr.wikipedia.org/wiki/Albert_Einstein"},
-  {"id": "b021", "kategori": "Bilim", "metin": "Kimyasal sembolü \"Au\" olan element hangisidir?", "secenekler": ["Gümüş", "Altın", "Alüminyum", "Argon"], "dogru": 1, "kaynak": "https://tr.wikipedia.org/wiki/Alt%C4%B1n"},
-  {"id": "b022", "kategori": "Bilim", "metin": "Kimyasal sembolü \"Na\" olan element hangisidir?", "secenekler": ["Sodyum", "Azot", "Neon", "Nikel"], "dogru": 0, "kaynak": "https://tr.wikipedia.org/wiki/Sodyum"},
-  {"id": "b023", "kategori": "Bilim", "metin": "İnsan vücudundaki en uzun kemik hangisidir?", "secenekler": ["Kaval kemiği", "Kol kemiği", "Omurga", "Uyluk kemiği"], "dogru": 3, "kaynak": "https://tr.wikipedia.org/wiki/Uyluk_kemi%C4%9Fi"},
-  {"id": "b024", "kategori": "Bilim", "metin": "Kalbin pompaladığı kanı vücuttan kalbe geri taşıyan damarlara ne denir?", "secenekler": ["Atardamar", "Kılcal damar", "Toplardamar", "Lenf damarı"], "dogru": 2, "kaynak": "https://tr.wikipedia.org/wiki/Toplardamar"},
-  {"id": "b025", "kategori": "Bilim", "metin": "Gökkuşağında kaç ana renk sayılır?", "secenekler": ["5", "7", "6", "8"], "dogru": 1, "kaynak": "https://tr.wikipedia.org/wiki/G%C3%B6kku%C5%9Fa%C4%9F%C4%B1"},
-  {"id": "b026", "kategori": "Bilim", "metin": "Mutlak sıfır kaç kelvindir?", "secenekler": ["0 K", "-273 K", "100 K", "273 K"], "dogru": 0, "kaynak": "https://tr.wikipedia.org/wiki/Mutlak_s%C4%B1f%C4%B1r"},
-  {"id": "b027", "kategori": "Bilim", "metin": "Kuvvetin SI birimi nedir?", "secenekler": ["Joule", "Pascal", "Watt", "Newton"], "dogru": 3, "kaynak": "https://tr.wikipedia.org/wiki/Newton_%28birim%29"},
-  {"id": "b028", "kategori": "Bilim", "metin": "Bir yıl ışık neyin ölçüsüdür?", "secenekler": ["Zaman", "Hız", "Uzaklık", "Parlaklık"], "dogru": 2, "kaynak": "https://tr.wikipedia.org/wiki/I%C5%9F%C4%B1k_y%C4%B1l%C4%B1"},
-  {"id": "b029", "kategori": "Bilim", "metin": "Bal arılarının yaptığı peteklerin gözleri hangi biçimdedir?", "secenekler": ["Kare", "Altıgen", "Beşgen", "Üçgen"], "dogru": 1, "kaynak": "https://tr.wikipedia.org/wiki/Bal_pete%C4%9Fi"},
-  {"id": "b030", "kategori": "Bilim", "metin": "Fotosentez bitki hücresinin hangi organelinde gerçekleşir?", "secenekler": ["Kloroplast", "Mitokondri", "Ribozom", "Çekirdek"], "dogru": 0, "kaynak": "https://tr.wikipedia.org/wiki/Kloroplast"},
-  {"id": "m003", "kategori": "Matematik", "metin": "Bir üçgenin iç açılarının toplamı kaç derecedir?", "secenekler": ["90", "270", "360", "180"], "dogru": 3, "kaynak": "https://tr.wikipedia.org/wiki/%C3%9C%C3%A7gen"},
-  {"id": "m004", "kategori": "Matematik", "metin": "12'nin karesi kaçtır?", "secenekler": ["124", "132", "144", "156"], "dogru": 2, "kaynak": "https://tr.wikipedia.org/wiki/Kare_%28cebir%29"},
-  {"id": "m005", "kategori": "Matematik", "metin": "Bir altıgenin kaç kenarı vardır?", "secenekler": ["5", "6", "7", "8"], "dogru": 1, "kaynak": "https://tr.wikipedia.org/wiki/Alt%C4%B1gen"},
-  {"id": "m006", "kategori": "Matematik", "metin": "100'ün karekökü kaçtır?", "secenekler": ["10", "50", "20", "25"], "dogru": 0, "kaynak": "https://tr.wikipedia.org/wiki/Karek%C3%B6k"},
-  {"id": "m007", "kategori": "Matematik", "metin": "Roma rakamıyla \"X\" kaçı gösterir?", "secenekler": ["5", "50", "100", "10"], "dogru": 3, "kaynak": "https://tr.wikipedia.org/wiki/Roma_rakamlar%C4%B1"},
-  {"id": "m008", "kategori": "Matematik", "metin": "Bir dik açı kaç derecedir?", "secenekler": ["45", "180", "90", "60"], "dogru": 2, "kaynak": "https://tr.wikipedia.org/wiki/Dik_a%C3%A7%C4%B1"},
-  {"id": "m009", "kategori": "Matematik", "metin": "Bir düzine kaç tanedir?", "secenekler": ["10", "12", "20", "24"], "dogru": 1, "kaynak": "https://tr.wikipedia.org/wiki/D%C3%BCzine"},
-  {"id": "m010", "kategori": "Matematik", "metin": "1 kilometre kaç metredir?", "secenekler": ["1.000", "100", "10.000", "10"], "dogru": 0, "kaynak": "https://tr.wikipedia.org/wiki/Kilometre"},
-  {"id": "t007", "kategori": "Tarih", "metin": "Osmanlı Devleti hangi yıl kuruldu?", "secenekler": ["1071", "1326", "1453", "1299"], "dogru": 3, "kaynak": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_%C4%B0mparatorlu%C4%9Fu"},
-  {"id": "t008", "kategori": "Tarih", "metin": "Mustafa Kemal Samsun'a hangi tarihte çıktı?", "secenekler": ["23 Nisan 1920", "30 Ağustos 1922", "19 Mayıs 1919", "29 Ekim 1923"], "dogru": 2, "kaynak": "https://tr.wikipedia.org/wiki/Atat%C3%BCrk%27%C3%BCn_Samsun%27a_%C3%A7%C4%B1k%C4%B1%C5%9F%C4%B1"},
-  {"id": "t009", "kategori": "Tarih", "metin": "Büyük Taarruz'un zaferle sonuçlandığı Başkomutanlık Meydan Muharebesi hangi tarihtedir?", "secenekler": ["9 Eylül 1922", "30 Ağustos 1922", "19 Mayıs 1919", "24 Temmuz 1923"], "dogru": 1, "kaynak": "https://tr.wikipedia.org/wiki/Ba%C5%9Fkomutanl%C4%B1k_Meydan_Muharebesi"},
-  {"id": "t010", "kategori": "Tarih", "metin": "Lozan Antlaşması hangi yıl imzalandı?", "secenekler": ["1923", "1920", "1921", "1925"], "dogru": 0, "kaynak": "https://tr.wikipedia.org/wiki/Lozan_Antla%C5%9Fmas%C4%B1"},
-  {"id": "t011", "kategori": "Tarih", "metin": "Türkiye Cumhuriyeti'nin ilk cumhurbaşkanı kimdir?", "secenekler": ["İsmet İnönü", "Celâl Bayar", "Fevzi Çakmak", "Mustafa Kemal Atatürk"], "dogru": 3, "kaynak": "https://tr.wikipedia.org/wiki/Mustafa_Kemal_Atat%C3%BCrk"},
-  {"id": "t012", "kategori": "Tarih", "metin": "Harf Devrimi ile Latin alfabesine geçiş hangi yıl oldu?", "secenekler": ["1923", "1934", "1928", "1925"], "dogru": 2, "kaynak": "https://tr.wikipedia.org/wiki/Harf_Devrimi"},
-  {"id": "t013", "kategori": "Tarih", "metin": "Türk kadınlarına milletvekili seçme ve seçilme hakkı hangi yıl verildi?", "secenekler": ["1923", "1934", "1930", "1946"], "dogru": 1, "kaynak": "https://tr.wikipedia.org/wiki/T%C3%BCrkiye%27de_kad%C4%B1nlara_se%C3%A7me_ve_se%C3%A7ilme_hakk%C4%B1"},
-  {"id": "t014", "kategori": "Tarih", "metin": "İstanbul'u fetheden Osmanlı padişahı kimdir?", "secenekler": ["II. Mehmed", "I. Selim", "I. Süleyman", "II. Bayezid"], "dogru": 0, "kaynak": "https://tr.wikipedia.org/wiki/II._Mehmed"},
-  {"id": "t015", "kategori": "Tarih", "metin": "Kanuni lakabıyla bilinen padişah kimdir?", "secenekler": ["I. Selim", "II. Mehmed", "IV. Murad", "I. Süleyman"], "dogru": 3, "kaynak": "https://tr.wikipedia.org/wiki/I._S%C3%BCleyman"},
-  {"id": "t016", "kategori": "Tarih", "metin": "Çanakkale Kara Savaşları hangi yıl yapıldı?", "secenekler": ["1912", "1918", "1915", "1922"], "dogru": 2, "kaynak": "https://tr.wikipedia.org/wiki/%C3%87anakkale_Kara_Muharebeleri"},
-  {"id": "t017", "kategori": "Tarih", "metin": "Birinci Dünya Savaşı hangi yıl başladı?", "secenekler": ["1912", "1914", "1918", "1939"], "dogru": 1, "kaynak": "https://tr.wikipedia.org/wiki/Birinci_D%C3%BCnya_Sava%C5%9F%C4%B1"},
-  {"id": "t018", "kategori": "Tarih", "metin": "İkinci Dünya Savaşı hangi yıl sona erdi?", "secenekler": ["1945", "1939", "1944", "1950"], "dogru": 0, "kaynak": "https://tr.wikipedia.org/wiki/%C4%B0kinci_D%C3%BCnya_Sava%C5%9F%C4%B1"},
-  {"id": "t019", "kategori": "Tarih", "metin": "Ay'a ayak basan ilk insan kimdir?", "secenekler": ["Yuri Gagarin", "Buzz Aldrin", "Michael Collins", "Neil Armstrong"], "dogru": 3, "kaynak": "https://tr.wikipedia.org/wiki/Neil_Armstrong"},
-  {"id": "t020", "kategori": "Tarih", "metin": "Uzaya çıkan ilk insan kimdir?", "secenekler": ["Neil Armstrong", "Valentina Tereşkova", "Yuri Gagarin", "Alan Shepard"], "dogru": 2, "kaynak": "https://tr.wikipedia.org/wiki/Yuri_Gagarin"},
-  {"id": "c008", "kategori": "Coğrafya", "metin": "Türkiye'nin başkenti neresidir?", "secenekler": ["İstanbul", "Ankara", "İzmir", "Bursa"], "dogru": 1, "kaynak": "https://tr.wikipedia.org/wiki/Ankara"},
-  {"id": "c009", "kategori": "Coğrafya", "metin": "Dünyanın en büyük okyanusu hangisidir?", "secenekler": ["Büyük Okyanus", "Atlas Okyanusu", "Hint Okyanusu", "Arktik Okyanusu"], "dogru": 0, "kaynak": "https://tr.wikipedia.org/wiki/B%C3%BCy%C3%BCk_Okyanus"},
-  {"id": "c010", "kategori": "Coğrafya", "metin": "Japonya'nın başkenti neresidir?", "secenekler": ["Kyoto", "Osaka", "Seul", "Tokyo"], "dogru": 3, "kaynak": "https://tr.wikipedia.org/wiki/Tokyo"},
-  {"id": "c011", "kategori": "Coğrafya", "metin": "Avustralya'nın başkenti neresidir?", "secenekler": ["Sidney", "Melbourne", "Canberra", "Perth"], "dogru": 2, "kaynak": "https://tr.wikipedia.org/wiki/Canberra"},
-  {"id": "c012", "kategori": "Coğrafya", "metin": "Kanada'nın başkenti neresidir?", "secenekler": ["Toronto", "Ottawa", "Vancouver", "Montreal"], "dogru": 1, "kaynak": "https://tr.wikipedia.org/wiki/Ottawa"},
-  {"id": "c013", "kategori": "Coğrafya", "metin": "Dünyanın yüzölçümü en büyük ülkesi hangisidir?", "secenekler": ["Rusya", "Kanada", "Çin", "ABD"], "dogru": 0, "kaynak": "https://tr.wikipedia.org/wiki/Rusya"},
-  {"id": "c014", "kategori": "Coğrafya", "metin": "Nil Nehri hangi denize dökülür?", "secenekler": ["Kızıldeniz", "Karadeniz", "Hint Okyanusu", "Akdeniz"], "dogru": 3, "kaynak": "https://tr.wikipedia.org/wiki/Nil"},
-  {"id": "c015", "kategori": "Coğrafya", "metin": "İstanbul Boğazı hangi iki denizi birbirine bağlar?", "secenekler": ["Ege ve Marmara", "Akdeniz ve Ege", "Karadeniz ve Marmara", "Karadeniz ve Ege"], "dogru": 2, "kaynak": "https://tr.wikipedia.org/wiki/%C4%B0stanbul_Bo%C4%9Faz%C4%B1"},
-  {"id": "c016", "kategori": "Coğrafya", "metin": "Türkiye'nin yüzölçümü en büyük ili hangisidir?", "secenekler": ["Sivas", "Konya", "Ankara", "Erzurum"], "dogru": 1, "kaynak": "https://tr.wikipedia.org/wiki/Konya_ili"},
-  {"id": "c017", "kategori": "Coğrafya", "metin": "Kapadokya'nın peribacalarıyla ünlü bölümü büyük ölçüde hangi ildedir?", "secenekler": ["Nevşehir", "Kayseri", "Aksaray", "Niğde"], "dogru": 0, "kaynak": "https://tr.wikipedia.org/wiki/Kapadokya"},
-  {"id": "c018", "kategori": "Coğrafya", "metin": "Pamukkale travertenleri hangi ildedir?", "secenekler": ["Muğla", "Aydın", "Afyonkarahisar", "Denizli"], "dogru": 3, "kaynak": "https://tr.wikipedia.org/wiki/Pamukkale"},
-  {"id": "c019", "kategori": "Coğrafya", "metin": "Dünyanın en büyük çölü (sıcak çöller arasında) hangisidir?", "secenekler": ["Gobi", "Kalahari", "Sahra", "Atacama"], "dogru": 2, "kaynak": "https://tr.wikipedia.org/wiki/Sahra_%C3%87%C3%B6l%C3%BC"},
-  {"id": "c020", "kategori": "Coğrafya", "metin": "Mısır'ın başkenti neresidir?", "secenekler": ["İskenderiye", "Kahire", "Giza", "Luksor"], "dogru": 1, "kaynak": "https://tr.wikipedia.org/wiki/Kahire"},
-  {"id": "e003", "kategori": "Edebiyat", "metin": "\"Sefiller\" romanının yazarı kimdir?", "secenekler": ["Victor Hugo", "Émile Zola", "Honoré de Balzac", "Alexandre Dumas"], "dogru": 0, "kaynak": "https://tr.wikipedia.org/wiki/Victor_Hugo"},
-  {"id": "e004", "kategori": "Edebiyat", "metin": "\"Suç ve Ceza\" romanının yazarı kimdir?", "secenekler": ["Lev Tolstoy", "Anton Çehov", "Ivan Turgenyev", "Fyodor Dostoyevski"], "dogru": 3, "kaynak": "https://tr.wikipedia.org/wiki/Fyodor_Dostoyevski"},
-  {"id": "e005", "kategori": "Edebiyat", "metin": "\"İnce Memed\" romanının yazarı kimdir?", "secenekler": ["Orhan Kemal", "Kemal Tahir", "Yaşar Kemal", "Sabahattin Ali"], "dogru": 2, "kaynak": "https://tr.wikipedia.org/wiki/Ya%C5%9Far_Kemal"},
-  {"id": "e006", "kategori": "Edebiyat", "metin": "\"Kürk Mantolu Madonna\" kimin eseridir?", "secenekler": ["Peyami Safa", "Sabahattin Ali", "Ahmet Hamdi Tanpınar", "Oğuz Atay"], "dogru": 1, "kaynak": "https://tr.wikipedia.org/wiki/Sabahattin_Ali"},
-  {"id": "e007", "kategori": "Edebiyat", "metin": "2006 Nobel Edebiyat Ödülü'nü kazanan Türk yazar kimdir?", "secenekler": ["Orhan Pamuk", "Yaşar Kemal", "Elif Şafak", "Nazım Hikmet"], "dogru": 0, "kaynak": "https://tr.wikipedia.org/wiki/Orhan_Pamuk"},
-  {"id": "e008", "kategori": "Edebiyat", "metin": "\"Saatleri Ayarlama Enstitüsü\" romanının yazarı kimdir?", "secenekler": ["Oğuz Atay", "Halit Ziya Uşaklıgil", "Yusuf Atılgan", "Ahmet Hamdi Tanpınar"], "dogru": 3, "kaynak": "https://tr.wikipedia.org/wiki/Ahmet_Hamdi_Tanp%C4%B1nar"},
-  {"id": "e009", "kategori": "Edebiyat", "metin": "\"Romeo ve Juliet\" oyununun yazarı kimdir?", "secenekler": ["Charles Dickens", "Molière", "William Shakespeare", "Goethe"], "dogru": 2, "kaynak": "https://tr.wikipedia.org/wiki/William_Shakespeare"},
-  {"id": "e010", "kategori": "Edebiyat", "metin": "\"Don Kişot\" romanının yazarı kimdir?", "secenekler": ["Dante Alighieri", "Miguel de Cervantes", "Gabriel García Márquez", "Victor Hugo"], "dogru": 1, "kaynak": "https://tr.wikipedia.org/wiki/Miguel_de_Cervantes"},
-  {"id": "s002", "kategori": "Sanat", "metin": "\"Yıldızlı Gece\" tablosunun ressamı kimdir?", "secenekler": ["Vincent van Gogh", "Claude Monet", "Pablo Picasso", "Salvador Dalí"], "dogru": 0, "kaynak": "https://tr.wikipedia.org/wiki/Vincent_van_Gogh"},
-  {"id": "s003", "kategori": "Sanat", "metin": "\"Kaplumbağa Terbiyecisi\" tablosunun ressamı kimdir?", "secenekler": ["Şeker Ahmed Paşa", "İbrahim Çallı", "Hoca Ali Rıza", "Osman Hamdi Bey"], "dogru": 3, "kaynak": "https://tr.wikipedia.org/wiki/Osman_Hamdi_Bey"},
-  {"id": "s004", "kategori": "Sanat", "metin": "Süleymaniye Camii'nin mimarı kimdir?", "secenekler": ["Mimar Kemaleddin", "Sedefkâr Mehmed Ağa", "Mimar Sinan", "Davud Ağa"], "dogru": 2, "kaynak": "https://tr.wikipedia.org/wiki/Mimar_Sinan"},
-  {"id": "s005", "kategori": "Sanat", "metin": "Bir senfoni orkestrasını yöneten kişiye ne denir?", "secenekler": ["Solist", "Şef", "Besteci", "Konsertmaster"], "dogru": 1, "kaynak": "https://tr.wikipedia.org/wiki/Orkestra_%C5%9Fefi"},
-  {"id": "g003", "kategori": "Spor", "metin": "Olimpiyat bayrağında kaç halka vardır?", "secenekler": ["5", "4", "6", "7"], "dogru": 0, "kaynak": "https://tr.wikipedia.org/wiki/Olimpiyat_halkalar%C4%B1"},
-  {"id": "g004", "kategori": "Spor", "metin": "Bir voleybol takımında sahada aynı anda kaç oyuncu bulunur?", "secenekler": ["5", "7", "11", "6"], "dogru": 3, "kaynak": "https://tr.wikipedia.org/wiki/Voleybol"},
-  {"id": "g005", "kategori": "Spor", "metin": "Tenis'te sıfır puana ne denir?", "secenekler": ["Deuce", "Ace", "Love", "Set"], "dogru": 2, "kaynak": "https://tr.wikipedia.org/wiki/Tenis"}
+  {
+    "id": "b001",
+    "kategori": "Bilim",
+    "metin": "Güneş Sistemi'ndeki en büyük gezegen hangisidir?",
+    "secenekler": [
+      "Satürn",
+      "Jüpiter",
+      "Neptün",
+      "Dünya"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/J%C3%BCpiter"
+  },
+  {
+    "id": "b002",
+    "kategori": "Bilim",
+    "metin": "Deniz seviyesinde saf su kaç °C'de kaynar?",
+    "secenekler": [
+      "90",
+      "120",
+      "100",
+      "80"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Kaynama_noktas%C4%B1"
+  },
+  {
+    "id": "b003",
+    "kategori": "Bilim",
+    "metin": "Kimyasal sembolü \"Fe\" olan element hangisidir?",
+    "secenekler": [
+      "Demir",
+      "Flor",
+      "Fosfor",
+      "Kurşun"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Demir"
+  },
+  {
+    "id": "b004",
+    "kategori": "Bilim",
+    "metin": "Işığın boşluktaki hızı yaklaşık saniyede kaç kilometredir?",
+    "secenekler": [
+      "30.000",
+      "3.000",
+      "3.000.000",
+      "300.000"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/I%C5%9F%C4%B1k_h%C4%B1z%C4%B1"
+  },
+  {
+    "id": "b005",
+    "kategori": "Bilim",
+    "metin": "İnsan vücudunun en büyük organı hangisidir?",
+    "secenekler": [
+      "Karaciğer",
+      "Deri",
+      "Akciğer",
+      "Beyin"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Deri"
+  },
+  {
+    "id": "b006",
+    "kategori": "Bilim",
+    "metin": "\"Kızıl gezegen\" olarak bilinen gezegen hangisidir?",
+    "secenekler": [
+      "Venüs",
+      "Merkür",
+      "Mars",
+      "Uranüs"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Mars"
+  },
+  {
+    "id": "b007",
+    "kategori": "Bilim",
+    "metin": "Bitkiler fotosentez için havadan hangi gazı alır?",
+    "secenekler": [
+      "Karbondioksit",
+      "Oksijen",
+      "Azot",
+      "Helyum"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Fotosentez"
+  },
+  {
+    "id": "b008",
+    "kategori": "Bilim",
+    "metin": "Periyodik tablodaki 1 numaralı element hangisidir?",
+    "secenekler": [
+      "Helyum",
+      "Oksijen",
+      "Karbon",
+      "Hidrojen"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Hidrojen"
+  },
+  {
+    "id": "b009",
+    "kategori": "Bilim",
+    "metin": "DNA'nın çift sarmal yapısını 1953'te açıklayan bilim insanları kimlerdir?",
+    "secenekler": [
+      "Curie ve Bohr",
+      "Watson ve Crick",
+      "Darwin ve Mendel",
+      "Newton ve Hooke"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/DNA"
+  },
+  {
+    "id": "b010",
+    "kategori": "Bilim",
+    "metin": "Ses, 20 °C'deki havada saniyede yaklaşık kaç metre yol alır?",
+    "secenekler": [
+      "34",
+      "3.430",
+      "343",
+      "34.300"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Ses_h%C4%B1z%C4%B1"
+  },
+  {
+    "id": "b011",
+    "kategori": "Bilim",
+    "metin": "Suyun kimyasal formülü nedir?",
+    "secenekler": [
+      "CO₂",
+      "O₂",
+      "H₂O₂",
+      "H₂O"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Su"
+  },
+  {
+    "id": "b012",
+    "kategori": "Bilim",
+    "metin": "Güneş'e en yakın gezegen hangisidir?",
+    "secenekler": [
+      "Venüs",
+      "Mars",
+      "Merkür",
+      "Dünya"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Merk%C3%BCr_%28gezegen%29"
+  },
+  {
+    "id": "b013",
+    "kategori": "Bilim",
+    "metin": "İnsan kanına kırmızı rengini veren protein hangisidir?",
+    "secenekler": [
+      "Keratin",
+      "Hemoglobin",
+      "İnsülin",
+      "Kolajen"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Hemoglobin"
+  },
+  {
+    "id": "b014",
+    "kategori": "Bilim",
+    "metin": "Yetişkin bir insanda normalde kaç diş bulunur?",
+    "secenekler": [
+      "32",
+      "28",
+      "30",
+      "36"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Di%C5%9F"
+  },
+  {
+    "id": "b015",
+    "kategori": "Bilim",
+    "metin": "Elektrik direncinin birimi nedir?",
+    "secenekler": [
+      "Volt",
+      "Amper",
+      "Watt",
+      "Ohm"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Ohm"
+  },
+  {
+    "id": "b016",
+    "kategori": "Bilim",
+    "metin": "Atom çekirdeğinde bulunan yüksüz parçacık hangisidir?",
+    "secenekler": [
+      "Proton",
+      "Elektron",
+      "Nötron",
+      "Foton"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/N%C3%B6tron"
+  },
+  {
+    "id": "b017",
+    "kategori": "Bilim",
+    "metin": "Halkalarıyla en çok bilinen gezegen hangisidir?",
+    "secenekler": [
+      "Jüpiter",
+      "Satürn",
+      "Mars",
+      "Merkür"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Sat%C3%BCrn"
+  },
+  {
+    "id": "b018",
+    "kategori": "Bilim",
+    "metin": "Penisilini 1928'de keşfeden bilim insanı kimdir?",
+    "secenekler": [
+      "Alexander Fleming",
+      "Louis Pasteur",
+      "Robert Koch",
+      "Edward Jenner"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Alexander_Fleming"
+  },
+  {
+    "id": "b019",
+    "kategori": "Bilim",
+    "metin": "Dünya atmosferinde en çok bulunan gaz hangisidir?",
+    "secenekler": [
+      "Oksijen",
+      "Karbondioksit",
+      "Argon",
+      "Azot"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/D%C3%BCnya_atmosferi"
+  },
+  {
+    "id": "b020",
+    "kategori": "Bilim",
+    "metin": "Görelilik kuramıyla tanınan fizikçi kimdir?",
+    "secenekler": [
+      "Isaac Newton",
+      "Niels Bohr",
+      "Albert Einstein",
+      "Galileo Galilei"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Albert_Einstein"
+  },
+  {
+    "id": "b021",
+    "kategori": "Bilim",
+    "metin": "Kimyasal sembolü \"Au\" olan element hangisidir?",
+    "secenekler": [
+      "Gümüş",
+      "Altın",
+      "Alüminyum",
+      "Argon"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Alt%C4%B1n"
+  },
+  {
+    "id": "b022",
+    "kategori": "Bilim",
+    "metin": "Kimyasal sembolü \"Na\" olan element hangisidir?",
+    "secenekler": [
+      "Sodyum",
+      "Azot",
+      "Neon",
+      "Nikel"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Sodyum"
+  },
+  {
+    "id": "b023",
+    "kategori": "Bilim",
+    "metin": "İnsan vücudundaki en uzun kemik hangisidir?",
+    "secenekler": [
+      "Kaval kemiği",
+      "Kol kemiği",
+      "Omurga",
+      "Uyluk kemiği"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Uyluk_kemi%C4%9Fi"
+  },
+  {
+    "id": "b024",
+    "kategori": "Bilim",
+    "metin": "Kalbin pompaladığı kanı vücuttan kalbe geri taşıyan damarlara ne denir?",
+    "secenekler": [
+      "Atardamar",
+      "Kılcal damar",
+      "Toplardamar",
+      "Lenf damarı"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Toplardamar"
+  },
+  {
+    "id": "b025",
+    "kategori": "Bilim",
+    "metin": "Gökkuşağında kaç ana renk sayılır?",
+    "secenekler": [
+      "5",
+      "7",
+      "6",
+      "8"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/G%C3%B6kku%C5%9Fa%C4%9F%C4%B1"
+  },
+  {
+    "id": "b026",
+    "kategori": "Bilim",
+    "metin": "Mutlak sıfır kaç kelvindir?",
+    "secenekler": [
+      "0 K",
+      "-273 K",
+      "100 K",
+      "273 K"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Mutlak_s%C4%B1f%C4%B1r"
+  },
+  {
+    "id": "b027",
+    "kategori": "Bilim",
+    "metin": "Kuvvetin SI birimi nedir?",
+    "secenekler": [
+      "Joule",
+      "Pascal",
+      "Watt",
+      "Newton"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Newton_%28birim%29"
+  },
+  {
+    "id": "b028",
+    "kategori": "Bilim",
+    "metin": "Bir yıl ışık neyin ölçüsüdür?",
+    "secenekler": [
+      "Zaman",
+      "Hız",
+      "Uzaklık",
+      "Parlaklık"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/I%C5%9F%C4%B1k_y%C4%B1l%C4%B1"
+  },
+  {
+    "id": "b029",
+    "kategori": "Bilim",
+    "metin": "Bal arılarının yaptığı peteklerin gözleri hangi biçimdedir?",
+    "secenekler": [
+      "Kare",
+      "Altıgen",
+      "Beşgen",
+      "Üçgen"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Bal_pete%C4%9Fi"
+  },
+  {
+    "id": "b030",
+    "kategori": "Bilim",
+    "metin": "Fotosentez bitki hücresinin hangi organelinde gerçekleşir?",
+    "secenekler": [
+      "Kloroplast",
+      "Mitokondri",
+      "Ribozom",
+      "Çekirdek"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Kloroplast"
+  },
+  {
+    "id": "b031",
+    "kategori": "Bilim",
+    "metin": "Bir maddenin katı hâlden doğrudan gaz hâline geçmesine ne denir?",
+    "secenekler": [
+      "Süblimleşme",
+      "Buharlaşma",
+      "Yoğuşma",
+      "Erime"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/S%C3%BCblimle%C5%9Fme"
+  },
+  {
+    "id": "b032",
+    "kategori": "Bilim",
+    "metin": "Yetişkin bir insanın iskeletinde yaklaşık kaç kemik bulunur?",
+    "secenekler": [
+      "186",
+      "206",
+      "226",
+      "256"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/%C4%B0nsan_iskeleti"
+  },
+  {
+    "id": "b033",
+    "kategori": "Bilim",
+    "metin": "Elementleri periyodik tabloda düzenleyen Rus kimyager kimdir?",
+    "secenekler": [
+      "Antoine Lavoisier",
+      "John Dalton",
+      "Dmitri Mendeleyev",
+      "Niels Bohr"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Dmitri_Mendeleyev"
+  },
+  {
+    "id": "b034",
+    "kategori": "Bilim",
+    "metin": "Güneş Sistemi'nin yüzeyi en sıcak gezegeni hangisidir?",
+    "secenekler": [
+      "Merkür",
+      "Mars",
+      "Jüpiter",
+      "Venüs"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Ven%C3%BCs"
+  },
+  {
+    "id": "b035",
+    "kategori": "Bilim",
+    "metin": "Mohs sertlik ölçeğinde en sert mineral hangisidir?",
+    "secenekler": [
+      "Kuvars",
+      "Elmas",
+      "Korindon",
+      "Topaz"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Elmas"
+  },
+  {
+    "id": "b036",
+    "kategori": "Bilim",
+    "metin": "İnsan vücudundaki en küçük kemik hangisidir?",
+    "secenekler": [
+      "Çekiç kemiği",
+      "Örs kemiği",
+      "Üzengi kemiği",
+      "Köprücük kemiği"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/%C3%9Czengi_kemi%C4%9Fi"
+  },
+  {
+    "id": "b037",
+    "kategori": "Bilim",
+    "metin": "İnsan kalbi kaç odacıktan oluşur?",
+    "secenekler": [
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Kalp"
+  },
+  {
+    "id": "b038",
+    "kategori": "Bilim",
+    "metin": "pH değeri 7 olan bir çözelti nasıl nitelendirilir?",
+    "secenekler": [
+      "Asidik",
+      "Bazik",
+      "Doymuş",
+      "Nötr"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/PH"
+  },
+  {
+    "id": "b039",
+    "kategori": "Bilim",
+    "metin": "Elektrik akımının SI birimi nedir?",
+    "secenekler": [
+      "Amper",
+      "Volt",
+      "Watt",
+      "Joule"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Amper"
+  },
+  {
+    "id": "b040",
+    "kategori": "Bilim",
+    "metin": "Frekansın SI birimi nedir?",
+    "secenekler": [
+      "Pascal",
+      "Hertz",
+      "Tesla",
+      "Kelvin"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Hertz"
+  },
+  {
+    "id": "b041",
+    "kategori": "Bilim",
+    "metin": "Evrensel kütle çekim yasasını ortaya koyan bilim insanı kimdir?",
+    "secenekler": [
+      "Galileo Galilei",
+      "Johannes Kepler",
+      "Isaac Newton",
+      "Albert Einstein"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Isaac_Newton"
+  },
+  {
+    "id": "b042",
+    "kategori": "Bilim",
+    "metin": "Radyoaktivite çalışmalarıyla iki Nobel Ödülü kazanan kadın bilim insanı kimdir?",
+    "secenekler": [
+      "Lise Meitner",
+      "Rosalind Franklin",
+      "Ada Lovelace",
+      "Marie Curie"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Marie_Curie"
+  },
+  {
+    "id": "b043",
+    "kategori": "Bilim",
+    "metin": "Işık boşlukta saniyede yaklaşık kaç kilometre yol alır?",
+    "secenekler": [
+      "3.000",
+      "30.000",
+      "150.000",
+      "300.000"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/I%C5%9F%C4%B1k_h%C4%B1z%C4%B1"
+  },
+  {
+    "id": "b044",
+    "kategori": "Bilim",
+    "metin": "Dinamiti icat eden ve adını taşıyan ödülü kuran kişi kimdir?",
+    "secenekler": [
+      "Thomas Edison",
+      "Alfred Nobel",
+      "Nikola Tesla",
+      "Werner von Siemens"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Alfred_Nobel"
+  },
+  {
+    "id": "b045",
+    "kategori": "Bilim",
+    "metin": "Elmas hangi elementin bir biçimidir?",
+    "secenekler": [
+      "Silisyum",
+      "Bor",
+      "Karbon",
+      "Kükürt"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Elmas"
+  },
+  {
+    "id": "b046",
+    "kategori": "Bilim",
+    "metin": "Oda sıcaklığında sıvı hâlde bulunan metal hangisidir?",
+    "secenekler": [
+      "Kurşun",
+      "Kalay",
+      "Çinko",
+      "Cıva"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/C%C4%B1va"
+  },
+  {
+    "id": "b047",
+    "kategori": "Bilim",
+    "metin": "Kimyasal sembolü \"Ag\" olan element hangisidir?",
+    "secenekler": [
+      "Gümüş",
+      "Altın",
+      "Alüminyum",
+      "Argon"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/G%C3%BCm%C3%BC%C5%9F"
+  },
+  {
+    "id": "b048",
+    "kategori": "Bilim",
+    "metin": "Atom numarası 2 olan soy gaz hangisidir?",
+    "secenekler": [
+      "Neon",
+      "Helyum",
+      "Argon",
+      "Kripton"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Helyum"
+  },
+  {
+    "id": "b049",
+    "kategori": "Bilim",
+    "metin": "Kanın pıhtılaşmasında görev alan kan hücreleri hangileridir?",
+    "secenekler": [
+      "Alyuvarlar",
+      "Akyuvarlar",
+      "Trombositler",
+      "Lenfositler"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Trombosit"
+  },
+  {
+    "id": "b050",
+    "kategori": "Bilim",
+    "metin": "İnsülin hormonunu salgılayan organ hangisidir?",
+    "secenekler": [
+      "Karaciğer",
+      "Böbrek",
+      "Dalak",
+      "Pankreas"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Pankreas"
+  },
+  {
+    "id": "b051",
+    "kategori": "Bilim",
+    "metin": "Hücrenin \"enerji santrali\" olarak bilinen organeli hangisidir?",
+    "secenekler": [
+      "Mitokondri",
+      "Ribozom",
+      "Golgi aygıtı",
+      "Lizozom"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Mitokondri"
+  },
+  {
+    "id": "b052",
+    "kategori": "Bilim",
+    "metin": "Normal bir insan vücut hücresinde kaç kromozom bulunur?",
+    "secenekler": [
+      "23",
+      "46",
+      "44",
+      "48"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Kromozom"
+  },
+  {
+    "id": "b053",
+    "kategori": "Bilim",
+    "metin": "\"Türlerin Kökeni\" kitabıyla evrim kuramını ortaya koyan bilim insanı kimdir?",
+    "secenekler": [
+      "Gregor Mendel",
+      "Jean-Baptiste Lamarck",
+      "Charles Darwin",
+      "Louis Pasteur"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Charles_Darwin"
+  },
+  {
+    "id": "b054",
+    "kategori": "Bilim",
+    "metin": "Kalıtım yasalarını bezelyelerle yaptığı deneylerle bulan bilim insanı kimdir?",
+    "secenekler": [
+      "Charles Darwin",
+      "Robert Hooke",
+      "Carl Linnaeus",
+      "Gregor Mendel"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Gregor_Mendel"
+  },
+  {
+    "id": "b055",
+    "kategori": "Bilim",
+    "metin": "Yeryüzünde yaşamış en büyük hayvan olarak bilinen tür hangisidir?",
+    "secenekler": [
+      "Mavi balina",
+      "Afrika fili",
+      "Kambur balina",
+      "Balina köpekbalığı"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Mavi_balina"
+  },
+  {
+    "id": "b056",
+    "kategori": "Bilim",
+    "metin": "Örümceklerin kaç bacağı vardır?",
+    "secenekler": [
+      "6",
+      "8",
+      "10",
+      "12"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/%C3%96r%C3%BCmcek"
+  },
+  {
+    "id": "b057",
+    "kategori": "Bilim",
+    "metin": "Güneş Sistemi'nde Güneş'e en uzak gezegen hangisidir?",
+    "secenekler": [
+      "Uranüs",
+      "Satürn",
+      "Neptün",
+      "Jüpiter"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Nept%C3%BCn"
+  },
+  {
+    "id": "b058",
+    "kategori": "Bilim",
+    "metin": "Güneş'ten sonra Dünya'ya en yakın yıldız hangisidir?",
+    "secenekler": [
+      "Sirius",
+      "Vega",
+      "Betelgeuse",
+      "Proxima Centauri"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Proxima_Centauri"
+  },
+  {
+    "id": "b059",
+    "kategori": "Bilim",
+    "metin": "Dünya'nın en dıştaki katı katmanına ne ad verilir?",
+    "secenekler": [
+      "Yer kabuğu",
+      "Manto",
+      "Dış çekirdek",
+      "İç çekirdek"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Yer_kabu%C4%9Fu"
+  },
+  {
+    "id": "b060",
+    "kategori": "Bilim",
+    "metin": "Depremlerin büyüklüğünü ölçmek için geliştirilen klasik ölçek hangisidir?",
+    "secenekler": [
+      "Beaufort ölçeği",
+      "Richter ölçeği",
+      "Mohs ölçeği",
+      "Kelvin ölçeği"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Richter_%C3%B6l%C3%A7e%C4%9Fi"
+  },
+  {
+    "id": "b061",
+    "kategori": "Bilim",
+    "metin": "Jüpiter'in dört büyük uydusunu 1610'da keşfeden bilim insanı kimdir?",
+    "secenekler": [
+      "Johannes Kepler",
+      "Nikolaus Kopernik",
+      "Galileo Galilei",
+      "Tycho Brahe"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Galileo_Galilei"
+  },
+  {
+    "id": "b062",
+    "kategori": "Bilim",
+    "metin": "Rüzgâr hızını ölçmek için kullanılan alet hangisidir?",
+    "secenekler": [
+      "Barometre",
+      "Higrometre",
+      "Termometre",
+      "Anemometre"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Anemometre"
+  },
+  {
+    "id": "b063",
+    "kategori": "Bilim",
+    "metin": "Yanardağdan yeryüzüne akan erimiş kayaya ne ad verilir?",
+    "secenekler": [
+      "Lav",
+      "Magma",
+      "Tüf",
+      "Bazalt"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Lav"
+  },
+  {
+    "id": "b064",
+    "kategori": "Bilim",
+    "metin": "Kendi yaptığı mikroskopla bakterileri ilk gözlemleyen Hollandalı kimdir?",
+    "secenekler": [
+      "Robert Hooke",
+      "Antonie van Leeuwenhoek",
+      "Louis Pasteur",
+      "Christiaan Huygens"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Antonie_van_Leeuwenhoek"
+  },
+  {
+    "id": "b065",
+    "kategori": "Bilim",
+    "metin": "Kuduz aşısını geliştiren Fransız bilim insanı kimdir?",
+    "secenekler": [
+      "Robert Koch",
+      "Edward Jenner",
+      "Louis Pasteur",
+      "Alexander Fleming"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Louis_Pasteur"
+  },
+  {
+    "id": "b066",
+    "kategori": "Bilim",
+    "metin": "Sofra tuzunun kimyasal adı nedir?",
+    "secenekler": [
+      "Kalsiyum karbonat",
+      "Sodyum bikarbonat",
+      "Potasyum nitrat",
+      "Sodyum klorür"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Sodyum_kl%C3%B6r%C3%BCr"
+  },
+  {
+    "id": "b067",
+    "kategori": "Bilim",
+    "metin": "Bir ozon molekülü kaç oksijen atomundan oluşur?",
+    "secenekler": [
+      "3",
+      "1",
+      "2",
+      "4"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Ozon"
+  },
+  {
+    "id": "b068",
+    "kategori": "Bilim",
+    "metin": "Pusula iğnesinin kuzeyi göstermesini sağlayan nedir?",
+    "secenekler": [
+      "Yerçekimi",
+      "Dünya'nın manyetik alanı",
+      "Rüzgâr yönü",
+      "Statik elektrik"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Pusula"
+  },
+  {
+    "id": "b069",
+    "kategori": "Bilim",
+    "metin": "Sıvıların cisimlere uyguladığı kaldırma kuvvetini açıklayan antik bilgin kimdir?",
+    "secenekler": [
+      "Öklid",
+      "Pisagor",
+      "Arşimet",
+      "Aristoteles"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Ar%C5%9Fimet"
+  },
+  {
+    "id": "b070",
+    "kategori": "Bilim",
+    "metin": "Dünya kendi ekseni etrafındaki bir dönüşünü yaklaşık kaç saatte tamamlar?",
+    "secenekler": [
+      "12",
+      "36",
+      "48",
+      "24"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/D%C3%BCnya"
+  },
+  {
+    "id": "b071",
+    "kategori": "Bilim",
+    "metin": "Gözün renkli bölümüne ne ad verilir?",
+    "secenekler": [
+      "İris",
+      "Retina",
+      "Kornea",
+      "Göz merceği"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/G%C3%B6z"
+  },
+  {
+    "id": "b072",
+    "kategori": "Bilim",
+    "metin": "İnsan vücudunda safra üreten organ hangisidir?",
+    "secenekler": [
+      "Pankreas",
+      "Karaciğer",
+      "Mide",
+      "Dalak"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Karaci%C4%9Fer"
+  },
+  {
+    "id": "b073",
+    "kategori": "Bilim",
+    "metin": "Eksikliğinde iskorbüt hastalığı görülen vitamin hangisidir?",
+    "secenekler": [
+      "A vitamini",
+      "B12 vitamini",
+      "C vitamini",
+      "D vitamini"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/C_vitamini"
+  },
+  {
+    "id": "b074",
+    "kategori": "Bilim",
+    "metin": "Suyun donma noktası Fahrenheit ölçeğinde kaç derecedir?",
+    "secenekler": [
+      "0 °F",
+      "100 °F",
+      "212 °F",
+      "32 °F"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Fahrenheit"
+  },
+  {
+    "id": "b075",
+    "kategori": "Bilim",
+    "metin": "İlk elektrik pilini icat eden İtalyan fizikçi kimdir?",
+    "secenekler": [
+      "Alessandro Volta",
+      "Luigi Galvani",
+      "Enrico Fermi",
+      "Guglielmo Marconi"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Alessandro_Volta"
+  },
+  {
+    "id": "c001",
+    "kategori": "Coğrafya",
+    "metin": "Türkiye'nin en yüksek dağı hangisidir?",
+    "secenekler": [
+      "Ağrı Dağı",
+      "Erciyes Dağı",
+      "Uludağ",
+      "Süphan Dağı"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/A%C4%9Fr%C4%B1_Da%C4%9F%C4%B1"
+  },
+  {
+    "id": "c002",
+    "kategori": "Coğrafya",
+    "metin": "Tamamı Türkiye sınırları içinde kalan en uzun nehir hangisidir?",
+    "secenekler": [
+      "Fırat",
+      "Sakarya",
+      "Yeşilırmak",
+      "Kızılırmak"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/K%C4%B1z%C4%B1l%C4%B1rmak"
+  },
+  {
+    "id": "c003",
+    "kategori": "Coğrafya",
+    "metin": "Türkiye'nin yüzölçümü en büyük gölü hangisidir?",
+    "secenekler": [
+      "Tuz Gölü",
+      "Van Gölü",
+      "Beyşehir Gölü",
+      "Eğirdir Gölü"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Van_G%C3%B6l%C3%BC"
+  },
+  {
+    "id": "c004",
+    "kategori": "Coğrafya",
+    "metin": "Türkiye kaç coğrafi bölgeye ayrılır?",
+    "secenekler": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/T%C3%BCrkiye%27nin_co%C4%9Frafi_b%C3%B6lgeleri"
+  },
+  {
+    "id": "c005",
+    "kategori": "Coğrafya",
+    "metin": "Ekvator kaç derece enlemindedir?",
+    "secenekler": [
+      "0°",
+      "23,5°",
+      "45°",
+      "90°"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Ekvator"
+  },
+  {
+    "id": "c006",
+    "kategori": "Coğrafya",
+    "metin": "Everest Dağı hangi sıradağlar üzerindedir?",
+    "secenekler": [
+      "And Dağları",
+      "Alpler",
+      "Kafkaslar",
+      "Himalayalar"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Everest_Da%C4%9F%C4%B1"
+  },
+  {
+    "id": "c007",
+    "kategori": "Coğrafya",
+    "metin": "Dünya'nın kaç doğal uydusu vardır?",
+    "secenekler": [
+      "1",
+      "2",
+      "0",
+      "3"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Ay"
+  },
+  {
+    "id": "c008",
+    "kategori": "Coğrafya",
+    "metin": "Türkiye'nin başkenti neresidir?",
+    "secenekler": [
+      "İstanbul",
+      "Ankara",
+      "İzmir",
+      "Bursa"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Ankara"
+  },
+  {
+    "id": "c009",
+    "kategori": "Coğrafya",
+    "metin": "Dünyanın en büyük okyanusu hangisidir?",
+    "secenekler": [
+      "Büyük Okyanus",
+      "Atlas Okyanusu",
+      "Hint Okyanusu",
+      "Arktik Okyanusu"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/B%C3%BCy%C3%BCk_Okyanus"
+  },
+  {
+    "id": "c010",
+    "kategori": "Coğrafya",
+    "metin": "Japonya'nın başkenti neresidir?",
+    "secenekler": [
+      "Kyoto",
+      "Osaka",
+      "Seul",
+      "Tokyo"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Tokyo"
+  },
+  {
+    "id": "c011",
+    "kategori": "Coğrafya",
+    "metin": "Avustralya'nın başkenti neresidir?",
+    "secenekler": [
+      "Sidney",
+      "Melbourne",
+      "Canberra",
+      "Perth"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Canberra"
+  },
+  {
+    "id": "c012",
+    "kategori": "Coğrafya",
+    "metin": "Kanada'nın başkenti neresidir?",
+    "secenekler": [
+      "Toronto",
+      "Ottawa",
+      "Vancouver",
+      "Montreal"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Ottawa"
+  },
+  {
+    "id": "c013",
+    "kategori": "Coğrafya",
+    "metin": "Dünyanın yüzölçümü en büyük ülkesi hangisidir?",
+    "secenekler": [
+      "Rusya",
+      "Kanada",
+      "Çin",
+      "ABD"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Rusya"
+  },
+  {
+    "id": "c014",
+    "kategori": "Coğrafya",
+    "metin": "Nil Nehri hangi denize dökülür?",
+    "secenekler": [
+      "Kızıldeniz",
+      "Karadeniz",
+      "Hint Okyanusu",
+      "Akdeniz"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Nil"
+  },
+  {
+    "id": "c015",
+    "kategori": "Coğrafya",
+    "metin": "İstanbul Boğazı hangi iki denizi birbirine bağlar?",
+    "secenekler": [
+      "Ege ve Marmara",
+      "Akdeniz ve Ege",
+      "Karadeniz ve Marmara",
+      "Karadeniz ve Ege"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/%C4%B0stanbul_Bo%C4%9Faz%C4%B1"
+  },
+  {
+    "id": "c016",
+    "kategori": "Coğrafya",
+    "metin": "Türkiye'nin yüzölçümü en büyük ili hangisidir?",
+    "secenekler": [
+      "Sivas",
+      "Konya",
+      "Ankara",
+      "Erzurum"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Konya_ili"
+  },
+  {
+    "id": "c017",
+    "kategori": "Coğrafya",
+    "metin": "Kapadokya'nın peribacalarıyla ünlü bölümü büyük ölçüde hangi ildedir?",
+    "secenekler": [
+      "Nevşehir",
+      "Kayseri",
+      "Aksaray",
+      "Niğde"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Kapadokya"
+  },
+  {
+    "id": "c018",
+    "kategori": "Coğrafya",
+    "metin": "Pamukkale travertenleri hangi ildedir?",
+    "secenekler": [
+      "Muğla",
+      "Aydın",
+      "Afyonkarahisar",
+      "Denizli"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Pamukkale"
+  },
+  {
+    "id": "c019",
+    "kategori": "Coğrafya",
+    "metin": "Dünyanın en büyük çölü (sıcak çöller arasında) hangisidir?",
+    "secenekler": [
+      "Gobi",
+      "Kalahari",
+      "Sahra",
+      "Atacama"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Sahra_%C3%87%C3%B6l%C3%BC"
+  },
+  {
+    "id": "c020",
+    "kategori": "Coğrafya",
+    "metin": "Mısır'ın başkenti neresidir?",
+    "secenekler": [
+      "İskenderiye",
+      "Kahire",
+      "Giza",
+      "Luksor"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Kahire"
+  },
+  {
+    "id": "c021",
+    "kategori": "Coğrafya",
+    "metin": "Brezilya'nın başkenti neresidir?",
+    "secenekler": [
+      "Brasília",
+      "Rio de Janeiro",
+      "São Paulo",
+      "Salvador"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Bras%C3%ADlia"
+  },
+  {
+    "id": "c022",
+    "kategori": "Coğrafya",
+    "metin": "Yüzölçümü bakımından dünyanın en büyük kıtası hangisidir?",
+    "secenekler": [
+      "Afrika",
+      "Asya",
+      "Kuzey Amerika",
+      "Avrupa"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Asya"
+  },
+  {
+    "id": "c023",
+    "kategori": "Coğrafya",
+    "metin": "Türkiye'de kaç il vardır?",
+    "secenekler": [
+      "79",
+      "80",
+      "81",
+      "82"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/T%C3%BCrkiye'nin_illeri"
+  },
+  {
+    "id": "c024",
+    "kategori": "Coğrafya",
+    "metin": "Tuz Gölü hangi coğrafi bölgede yer alır?",
+    "secenekler": [
+      "Ege Bölgesi",
+      "Akdeniz Bölgesi",
+      "Doğu Anadolu Bölgesi",
+      "İç Anadolu Bölgesi"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Tuz_G%C3%B6l%C3%BC"
+  },
+  {
+    "id": "c025",
+    "kategori": "Coğrafya",
+    "metin": "Çanakkale Boğazı hangi iki denizi birbirine bağlar?",
+    "secenekler": [
+      "Marmara ve Ege",
+      "Karadeniz ve Marmara",
+      "Ege ve Akdeniz",
+      "Karadeniz ve Ege"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/%C3%87anakkale_Bo%C4%9Faz%C4%B1"
+  },
+  {
+    "id": "c026",
+    "kategori": "Coğrafya",
+    "metin": "Fırat ve Dicle nehirleri birleşerek hangi körfeze dökülür?",
+    "secenekler": [
+      "Aden Körfezi",
+      "Basra Körfezi",
+      "Umman Körfezi",
+      "İskenderun Körfezi"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Basra_K%C3%B6rfezi"
+  },
+  {
+    "id": "c027",
+    "kategori": "Coğrafya",
+    "metin": "Sümela Manastırı hangi ildedir?",
+    "secenekler": [
+      "Rize",
+      "Artvin",
+      "Trabzon",
+      "Giresun"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/S%C3%BCmela_Manast%C4%B1r%C4%B1"
+  },
+  {
+    "id": "c028",
+    "kategori": "Coğrafya",
+    "metin": "Dev heykelleriyle ünlü Nemrut Dağı hangi ildedir?",
+    "secenekler": [
+      "Malatya",
+      "Kahramanmaraş",
+      "Gaziantep",
+      "Adıyaman"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Nemrut_Da%C4%9F%C4%B1"
+  },
+  {
+    "id": "c029",
+    "kategori": "Coğrafya",
+    "metin": "Erciyes Dağı hangi ilin sınırları içindedir?",
+    "secenekler": [
+      "Kayseri",
+      "Sivas",
+      "Niğde",
+      "Aksaray"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Erciyes_Da%C4%9F%C4%B1"
+  },
+  {
+    "id": "c030",
+    "kategori": "Coğrafya",
+    "metin": "Uludağ hangi ildedir?",
+    "secenekler": [
+      "Bolu",
+      "Bursa",
+      "Balıkesir",
+      "Kocaeli"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Uluda%C4%9F"
+  },
+  {
+    "id": "c031",
+    "kategori": "Coğrafya",
+    "metin": "Efes Antik Kenti hangi ildedir?",
+    "secenekler": [
+      "Aydın",
+      "Muğla",
+      "İzmir",
+      "Manisa"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Efes"
+  },
+  {
+    "id": "c032",
+    "kategori": "Coğrafya",
+    "metin": "Arjantin'in başkenti neresidir?",
+    "secenekler": [
+      "Santiago",
+      "Montevideo",
+      "Lima",
+      "Buenos Aires"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Buenos_Aires"
+  },
+  {
+    "id": "c033",
+    "kategori": "Coğrafya",
+    "metin": "Eyfel Kulesi hangi şehirdedir?",
+    "secenekler": [
+      "Paris",
+      "Londra",
+      "Roma",
+      "Brüksel"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Eyfel_Kulesi"
+  },
+  {
+    "id": "c034",
+    "kategori": "Coğrafya",
+    "metin": "İnka kenti Machu Picchu hangi ülkededir?",
+    "secenekler": [
+      "Meksika",
+      "Peru",
+      "Şili",
+      "Bolivya"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Machu_Picchu"
+  },
+  {
+    "id": "c035",
+    "kategori": "Coğrafya",
+    "metin": "Afrika kıtasının en yüksek dağı hangisidir?",
+    "secenekler": [
+      "Kenya Dağı",
+      "Toubkal",
+      "Kilimanjaro",
+      "Ras Daşan"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Kilimanjaro"
+  },
+  {
+    "id": "c036",
+    "kategori": "Coğrafya",
+    "metin": "Dünyanın en derin gölü hangisidir?",
+    "secenekler": [
+      "Hazar Denizi",
+      "Tanganika Gölü",
+      "Victoria Gölü",
+      "Baykal Gölü"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Baykal_G%C3%B6l%C3%BC"
+  },
+  {
+    "id": "c037",
+    "kategori": "Coğrafya",
+    "metin": "Akdeniz'i Kızıldeniz'e bağlayan yapay su yolu hangisidir?",
+    "secenekler": [
+      "Süveyş Kanalı",
+      "Panama Kanalı",
+      "Kiel Kanalı",
+      "Korint Kanalı"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/S%C3%BCvey%C5%9F_Kanal%C4%B1"
+  },
+  {
+    "id": "c038",
+    "kategori": "Coğrafya",
+    "metin": "Atlas Okyanusu ile Büyük Okyanus'u Orta Amerika'da birleştiren kanal hangisidir?",
+    "secenekler": [
+      "Süveyş Kanalı",
+      "Panama Kanalı",
+      "Kiel Kanalı",
+      "Korint Kanalı"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Panama_Kanal%C4%B1"
+  },
+  {
+    "id": "c039",
+    "kategori": "Coğrafya",
+    "metin": "Türkiye'nin en kuzey noktası olan İnceburun hangi ildedir?",
+    "secenekler": [
+      "Kastamonu",
+      "Samsun",
+      "Sinop",
+      "Bartın"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/%C4%B0nceburun"
+  },
+  {
+    "id": "c040",
+    "kategori": "Coğrafya",
+    "metin": "Türkiye'nin en büyük adası hangisidir?",
+    "secenekler": [
+      "Bozcaada",
+      "Marmara Adası",
+      "Büyükada",
+      "Gökçeada"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/G%C3%B6k%C3%A7eada"
+  },
+  {
+    "id": "c041",
+    "kategori": "Coğrafya",
+    "metin": "Tarihi evleriyle UNESCO listesindeki Safranbolu hangi ildedir?",
+    "secenekler": [
+      "Karabük",
+      "Bartın",
+      "Kastamonu",
+      "Zonguldak"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Safranbolu"
+  },
+  {
+    "id": "c042",
+    "kategori": "Coğrafya",
+    "metin": "Göbeklitepe hangi ildedir?",
+    "secenekler": [
+      "Mardin",
+      "Şanlıurfa",
+      "Diyarbakır",
+      "Adıyaman"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/G%C3%B6beklitepe"
+  },
+  {
+    "id": "c043",
+    "kategori": "Coğrafya",
+    "metin": "Eğirdir Gölü hangi ildedir?",
+    "secenekler": [
+      "Burdur",
+      "Afyonkarahisar",
+      "Isparta",
+      "Konya"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/E%C4%9Firdir_G%C3%B6l%C3%BC"
+  },
+  {
+    "id": "c044",
+    "kategori": "Coğrafya",
+    "metin": "Aşağıdaki illerden hangisi Karadeniz Bölgesi'nde yer almaz?",
+    "secenekler": [
+      "Rize",
+      "Ordu",
+      "Artvin",
+      "Erzurum"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Karadeniz_B%C3%B6lgesi"
+  },
+  {
+    "id": "c045",
+    "kategori": "Coğrafya",
+    "metin": "Türkiye'nin kaç ülkeyle kara sınırı vardır?",
+    "secenekler": [
+      "8",
+      "6",
+      "7",
+      "9"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/T%C3%BCrkiye"
+  },
+  {
+    "id": "c046",
+    "kategori": "Coğrafya",
+    "metin": "Hindistan'ın başkenti neresidir?",
+    "secenekler": [
+      "Mumbai",
+      "Yeni Delhi",
+      "Kalküta",
+      "Bangalor"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Yeni_Delhi"
+  },
+  {
+    "id": "c047",
+    "kategori": "Coğrafya",
+    "metin": "Fas'ın başkenti neresidir?",
+    "secenekler": [
+      "Kazablanka",
+      "Marakeş",
+      "Rabat",
+      "Fes"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Rabat"
+  },
+  {
+    "id": "c048",
+    "kategori": "Coğrafya",
+    "metin": "İsviçre'nin başkenti neresidir?",
+    "secenekler": [
+      "Zürih",
+      "Cenevre",
+      "Basel",
+      "Bern"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Bern"
+  },
+  {
+    "id": "c049",
+    "kategori": "Coğrafya",
+    "metin": "Yüzölçümü bakımından dünyanın en küçük ülkesi hangisidir?",
+    "secenekler": [
+      "Vatikan",
+      "Monako",
+      "San Marino",
+      "Lihtenştayn"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Vatikan"
+  },
+  {
+    "id": "c050",
+    "kategori": "Coğrafya",
+    "metin": "Dünyanın en büyük adası hangisidir?",
+    "secenekler": [
+      "Madagaskar",
+      "Grönland",
+      "Borneo",
+      "Yeni Gine"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Gr%C3%B6nland"
+  },
+  {
+    "id": "c051",
+    "kategori": "Coğrafya",
+    "metin": "Toros Dağları Türkiye'nin hangi bölgesinde uzanır?",
+    "secenekler": [
+      "Karadeniz Bölgesi",
+      "Marmara Bölgesi",
+      "Akdeniz Bölgesi",
+      "Ege Bölgesi"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Toros_Da%C4%9Flar%C4%B1"
+  },
+  {
+    "id": "c052",
+    "kategori": "Coğrafya",
+    "metin": "Çukurova'yı sulayan nehirlerden biri hangisidir?",
+    "secenekler": [
+      "Sakarya",
+      "Gediz",
+      "Kızılırmak",
+      "Seyhan"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Seyhan_Nehri"
+  },
+  {
+    "id": "c053",
+    "kategori": "Coğrafya",
+    "metin": "Mont Blanc hangi sıradağlar üzerindedir?",
+    "secenekler": [
+      "Alpler",
+      "Pireneler",
+      "Karpatlar",
+      "Apeninler"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Alpler"
+  },
+  {
+    "id": "c054",
+    "kategori": "Coğrafya",
+    "metin": "Ural Dağları geleneksel olarak hangi iki kıtayı ayırır?",
+    "secenekler": [
+      "Asya ve Afrika",
+      "Avrupa ve Asya",
+      "Avrupa ve Afrika",
+      "Asya ve Kuzey Amerika"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Ural_Da%C4%9Flar%C4%B1"
+  },
+  {
+    "id": "c055",
+    "kategori": "Coğrafya",
+    "metin": "Türkiye'nin en büyük baraj gölü hangi barajın gölüdür?",
+    "secenekler": [
+      "Keban Barajı",
+      "Hirfanlı Barajı",
+      "Atatürk Barajı",
+      "Ilısu Barajı"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Atat%C3%BCrk_Baraj%C4%B1"
+  },
+  {
+    "id": "e001",
+    "kategori": "Edebiyat",
+    "metin": "İstiklal Marşı'nın şairi kimdir?",
+    "secenekler": [
+      "Namık Kemal",
+      "Mehmet Akif Ersoy",
+      "Tevfik Fikret",
+      "Yahya Kemal Beyatlı"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/%C4%B0stiklal_Mar%C5%9F%C4%B1"
+  },
+  {
+    "id": "e002",
+    "kategori": "Edebiyat",
+    "metin": "\"Çalıkuşu\" romanının yazarı kimdir?",
+    "secenekler": [
+      "Halide Edib Adıvar",
+      "Yakup Kadri Karaosmanoğlu",
+      "Reşat Nuri Güntekin",
+      "Peyami Safa"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/%C3%87al%C4%B1ku%C5%9Fu"
+  },
+  {
+    "id": "e003",
+    "kategori": "Edebiyat",
+    "metin": "\"Sefiller\" romanının yazarı kimdir?",
+    "secenekler": [
+      "Victor Hugo",
+      "Émile Zola",
+      "Honoré de Balzac",
+      "Alexandre Dumas"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Victor_Hugo"
+  },
+  {
+    "id": "e004",
+    "kategori": "Edebiyat",
+    "metin": "\"Suç ve Ceza\" romanının yazarı kimdir?",
+    "secenekler": [
+      "Lev Tolstoy",
+      "Anton Çehov",
+      "Ivan Turgenyev",
+      "Fyodor Dostoyevski"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Fyodor_Dostoyevski"
+  },
+  {
+    "id": "e005",
+    "kategori": "Edebiyat",
+    "metin": "\"İnce Memed\" romanının yazarı kimdir?",
+    "secenekler": [
+      "Orhan Kemal",
+      "Kemal Tahir",
+      "Yaşar Kemal",
+      "Sabahattin Ali"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Ya%C5%9Far_Kemal"
+  },
+  {
+    "id": "e006",
+    "kategori": "Edebiyat",
+    "metin": "\"Kürk Mantolu Madonna\" kimin eseridir?",
+    "secenekler": [
+      "Peyami Safa",
+      "Sabahattin Ali",
+      "Ahmet Hamdi Tanpınar",
+      "Oğuz Atay"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Sabahattin_Ali"
+  },
+  {
+    "id": "e007",
+    "kategori": "Edebiyat",
+    "metin": "2006 Nobel Edebiyat Ödülü'nü kazanan Türk yazar kimdir?",
+    "secenekler": [
+      "Orhan Pamuk",
+      "Yaşar Kemal",
+      "Elif Şafak",
+      "Nazım Hikmet"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Orhan_Pamuk"
+  },
+  {
+    "id": "e008",
+    "kategori": "Edebiyat",
+    "metin": "\"Saatleri Ayarlama Enstitüsü\" romanının yazarı kimdir?",
+    "secenekler": [
+      "Oğuz Atay",
+      "Halit Ziya Uşaklıgil",
+      "Yusuf Atılgan",
+      "Ahmet Hamdi Tanpınar"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Ahmet_Hamdi_Tanp%C4%B1nar"
+  },
+  {
+    "id": "e009",
+    "kategori": "Edebiyat",
+    "metin": "\"Romeo ve Juliet\" oyununun yazarı kimdir?",
+    "secenekler": [
+      "Charles Dickens",
+      "Molière",
+      "William Shakespeare",
+      "Goethe"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/William_Shakespeare"
+  },
+  {
+    "id": "e010",
+    "kategori": "Edebiyat",
+    "metin": "\"Don Kişot\" romanının yazarı kimdir?",
+    "secenekler": [
+      "Dante Alighieri",
+      "Miguel de Cervantes",
+      "Gabriel García Márquez",
+      "Victor Hugo"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Miguel_de_Cervantes"
+  },
+  {
+    "id": "e011",
+    "kategori": "Edebiyat",
+    "metin": "\"Sinekli Bakkal\" romanının yazarı kimdir?",
+    "secenekler": [
+      "Halide Edib Adıvar",
+      "Refik Halit Karay",
+      "Peyami Safa",
+      "Yakup Kadri Karaosmanoğlu"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Halide_Edib_Ad%C4%B1var"
+  },
+  {
+    "id": "e012",
+    "kategori": "Edebiyat",
+    "metin": "\"Aşk-ı Memnu\" romanının yazarı kimdir?",
+    "secenekler": [
+      "Mehmet Rauf",
+      "Halit Ziya Uşaklıgil",
+      "Namık Kemal",
+      "Ahmet Mithat Efendi"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Halit_Ziya_U%C5%9Fakl%C4%B1gil"
+  },
+  {
+    "id": "e013",
+    "kategori": "Edebiyat",
+    "metin": "\"Tutunamayanlar\" romanının yazarı kimdir?",
+    "secenekler": [
+      "Yusuf Atılgan",
+      "Bilge Karasu",
+      "Oğuz Atay",
+      "Adalet Ağaoğlu"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/O%C4%9Fuz_Atay"
+  },
+  {
+    "id": "e014",
+    "kategori": "Edebiyat",
+    "metin": "\"Küçük Prens\" kitabının yazarı kimdir?",
+    "secenekler": [
+      "Jules Verne",
+      "Albert Camus",
+      "Victor Hugo",
+      "Antoine de Saint-Exupéry"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Antoine_de_Saint-Exup%C3%A9ry"
+  },
+  {
+    "id": "e015",
+    "kategori": "Edebiyat",
+    "metin": "\"Savaş ve Barış\" romanının yazarı kimdir?",
+    "secenekler": [
+      "Lev Tolstoy",
+      "Anton Çehov",
+      "Ivan Turgenyev",
+      "Maksim Gorki"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Lev_Tolstoy"
+  },
+  {
+    "id": "e016",
+    "kategori": "Edebiyat",
+    "metin": "Gregor Samsa'nın bir böceğe dönüştüğü \"Dönüşüm\" kimin eseridir?",
+    "secenekler": [
+      "Thomas Mann",
+      "Franz Kafka",
+      "Hermann Hesse",
+      "Stefan Zweig"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Franz_Kafka"
+  },
+  {
+    "id": "e017",
+    "kategori": "Edebiyat",
+    "metin": "\"Yaban\" romanının yazarı kimdir?",
+    "secenekler": [
+      "Reşat Nuri Güntekin",
+      "Halide Edib Adıvar",
+      "Yakup Kadri Karaosmanoğlu",
+      "Kemal Tahir"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Yakup_Kadri_Karaosmano%C4%9Flu"
+  },
+  {
+    "id": "e018",
+    "kategori": "Edebiyat",
+    "metin": "\"Memleketimden İnsan Manzaraları\" kimin eseridir?",
+    "secenekler": [
+      "Attilâ İlhan",
+      "Ahmet Arif",
+      "Can Yücel",
+      "Nazım Hikmet"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Naz%C4%B1m_Hikmet"
+  },
+  {
+    "id": "e019",
+    "kategori": "Edebiyat",
+    "metin": "Garip akımının kurucularından olan şair kimdir?",
+    "secenekler": [
+      "Orhan Veli Kanık",
+      "Necip Fazıl Kısakürek",
+      "Attilâ İlhan",
+      "Ahmet Haşim"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Orhan_Veli_Kan%C4%B1k"
+  },
+  {
+    "id": "e020",
+    "kategori": "Edebiyat",
+    "metin": "\"Divânu Lugâti't-Türk\" adlı eserin yazarı kimdir?",
+    "secenekler": [
+      "Yusuf Has Hacib",
+      "Kaşgarlı Mahmud",
+      "Ali Şir Nevai",
+      "Edip Ahmet Yükneki"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Ka%C5%9Fgarl%C4%B1_Mahmud"
+  },
+  {
+    "id": "e021",
+    "kategori": "Edebiyat",
+    "metin": "\"Kutadgu Bilig\" adlı eserin yazarı kimdir?",
+    "secenekler": [
+      "Kaşgarlı Mahmud",
+      "Ahmed Yesevi",
+      "Yusuf Has Hacib",
+      "Ali Şir Nevai"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Yusuf_Has_Hacib"
+  },
+  {
+    "id": "e022",
+    "kategori": "Edebiyat",
+    "metin": "\"Simyacı\" romanının yazarı kimdir?",
+    "secenekler": [
+      "Jorge Amado",
+      "Isabel Allende",
+      "José Saramago",
+      "Paulo Coelho"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Paulo_Coelho"
+  },
+  {
+    "id": "e023",
+    "kategori": "Edebiyat",
+    "metin": "\"Büyük Birader\" karakterinin yer aldığı \"1984\" romanının yazarı kimdir?",
+    "secenekler": [
+      "George Orwell",
+      "Aldous Huxley",
+      "Ray Bradbury",
+      "H. G. Wells"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/George_Orwell"
+  },
+  {
+    "id": "e024",
+    "kategori": "Edebiyat",
+    "metin": "\"İlahi Komedya\" adlı eserin yazarı kimdir?",
+    "secenekler": [
+      "Giovanni Boccaccio",
+      "Dante Alighieri",
+      "Francesco Petrarca",
+      "Homeros"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Dante_Alighieri"
+  },
+  {
+    "id": "e025",
+    "kategori": "Edebiyat",
+    "metin": "\"Faust\" adlı eserin yazarı kimdir?",
+    "secenekler": [
+      "Friedrich Schiller",
+      "Heinrich Heine",
+      "Johann Wolfgang von Goethe",
+      "Thomas Mann"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Johann_Wolfgang_von_Goethe"
+  },
+  {
+    "id": "e026",
+    "kategori": "Edebiyat",
+    "metin": "\"Şeker Portakalı\" romanının yazarı kimdir?",
+    "secenekler": [
+      "Paulo Coelho",
+      "Jorge Amado",
+      "Gabriel García Márquez",
+      "José Mauro de Vasconcelos"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Jos%C3%A9_Mauro_de_Vasconcelos"
+  },
+  {
+    "id": "e027",
+    "kategori": "Edebiyat",
+    "metin": "Dedektif Sherlock Holmes karakterini yaratan yazar kimdir?",
+    "secenekler": [
+      "Arthur Conan Doyle",
+      "Agatha Christie",
+      "Edgar Allan Poe",
+      "Charles Dickens"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Arthur_Conan_Doyle"
+  },
+  {
+    "id": "e028",
+    "kategori": "Edebiyat",
+    "metin": "\"Yüzyıllık Yalnızlık\" romanının yazarı kimdir?",
+    "secenekler": [
+      "Mario Vargas Llosa",
+      "Gabriel García Márquez",
+      "Jorge Luis Borges",
+      "Julio Cortázar"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Gabriel_Garc%C3%ADa_M%C3%A1rquez"
+  },
+  {
+    "id": "e029",
+    "kategori": "Edebiyat",
+    "metin": "\"Otuz Beş Yaş\" şiirinin şairi kimdir?",
+    "secenekler": [
+      "Ziya Osman Saba",
+      "Ahmet Muhip Dıranas",
+      "Cahit Sıtkı Tarancı",
+      "Orhan Veli Kanık"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Cahit_S%C4%B1tk%C4%B1_Taranc%C4%B1"
+  },
+  {
+    "id": "e030",
+    "kategori": "Edebiyat",
+    "metin": "\"Kendi Gök Kubbemiz\" adlı şiir kitabı hangi şaire aittir?",
+    "secenekler": [
+      "Ahmet Haşim",
+      "Tevfik Fikret",
+      "Mehmet Âkif Ersoy",
+      "Yahya Kemal Beyatlı"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Yahya_Kemal_Beyatl%C4%B1"
+  },
+  {
+    "id": "e031",
+    "kategori": "Edebiyat",
+    "metin": "\"Çile\" adlı şiir kitabı hangi şaire aittir?",
+    "secenekler": [
+      "Necip Fazıl Kısakürek",
+      "Sezai Karakoç",
+      "Arif Nihat Asya",
+      "Faruk Nafiz Çamlıbel"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Necip_Faz%C4%B1l_K%C4%B1sak%C3%BCrek"
+  },
+  {
+    "id": "e032",
+    "kategori": "Edebiyat",
+    "metin": "\"Vatan yahut Silistre\" adlı tiyatro eserinin yazarı kimdir?",
+    "secenekler": [
+      "Ziya Paşa",
+      "Namık Kemal",
+      "İbrahim Şinasi",
+      "Abdülhak Hâmit Tarhan"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Nam%C4%B1k_Kemal"
+  },
+  {
+    "id": "e033",
+    "kategori": "Edebiyat",
+    "metin": "Bihruz Bey karakterinin yer aldığı \"Araba Sevdası\" kimin eseridir?",
+    "secenekler": [
+      "Ahmet Mithat Efendi",
+      "Hüseyin Rahmi Gürpınar",
+      "Recaizade Mahmud Ekrem",
+      "Samipaşazade Sezai"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Recaizade_Mahmud_Ekrem"
+  },
+  {
+    "id": "e034",
+    "kategori": "Edebiyat",
+    "metin": "Basat'ın Tepegöz'ü öldürmesi hangi eserde anlatılır?",
+    "secenekler": [
+      "Kutadgu Bilig",
+      "Manas Destanı",
+      "Oğuz Kağan Destanı",
+      "Dede Korkut Hikâyeleri"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Dede_Korkut"
+  },
+  {
+    "id": "e035",
+    "kategori": "Edebiyat",
+    "metin": "\"Semaver\" adlı öykü kitabının yazarı kimdir?",
+    "secenekler": [
+      "Sait Faik Abasıyanık",
+      "Sabahattin Ali",
+      "Memduh Şevket Esendal",
+      "Haldun Taner"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Sait_Faik_Abas%C4%B1yan%C4%B1k"
+  },
+  {
+    "id": "g001",
+    "kategori": "Spor",
+    "metin": "Bir futbol maçında sahada her takımdan aynı anda kaç oyuncu bulunur?",
+    "secenekler": [
+      "9",
+      "11",
+      "10",
+      "12"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Futbol"
+  },
+  {
+    "id": "g002",
+    "kategori": "Spor",
+    "metin": "Basketbolda sahada her takımdan aynı anda kaç oyuncu bulunur?",
+    "secenekler": [
+      "6",
+      "7",
+      "5",
+      "4"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Basketbol"
+  },
+  {
+    "id": "g003",
+    "kategori": "Spor",
+    "metin": "Olimpiyat bayrağında kaç halka vardır?",
+    "secenekler": [
+      "5",
+      "4",
+      "6",
+      "7"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Olimpiyat_halkalar%C4%B1"
+  },
+  {
+    "id": "g004",
+    "kategori": "Spor",
+    "metin": "Bir voleybol takımında sahada aynı anda kaç oyuncu bulunur?",
+    "secenekler": [
+      "5",
+      "7",
+      "11",
+      "6"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Voleybol"
+  },
+  {
+    "id": "g005",
+    "kategori": "Spor",
+    "metin": "Tenis'te sıfır puana ne denir?",
+    "secenekler": [
+      "Deuce",
+      "Ace",
+      "Love",
+      "Set"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Tenis"
+  },
+  {
+    "id": "g006",
+    "kategori": "Spor",
+    "metin": "Yaz Olimpiyat Oyunları kaç yılda bir düzenlenir?",
+    "secenekler": [
+      "2",
+      "3",
+      "5",
+      "4"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Olimpiyat_Oyunlar%C4%B1"
+  },
+  {
+    "id": "g007",
+    "kategori": "Spor",
+    "metin": "İlk modern Olimpiyat Oyunları 1896'da hangi şehirde yapıldı?",
+    "secenekler": [
+      "Atina",
+      "Paris",
+      "Londra",
+      "Roma"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/1896_Yaz_Olimpiyatlar%C4%B1"
+  },
+  {
+    "id": "g008",
+    "kategori": "Spor",
+    "metin": "Türkiye 2002 FIFA Dünya Kupası'nı kaçıncı sırada tamamladı?",
+    "secenekler": [
+      "Birinci",
+      "Üçüncü",
+      "İkinci",
+      "Dördüncü"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/2002_FIFA_D%C3%BCnya_Kupas%C4%B1"
+  },
+  {
+    "id": "g009",
+    "kategori": "Spor",
+    "metin": "Galatasaray UEFA Kupası'nı hangi yıl kazandı?",
+    "secenekler": [
+      "1999",
+      "2001",
+      "2000",
+      "2002"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/2000_UEFA_Kupas%C4%B1_Finali"
+  },
+  {
+    "id": "g010",
+    "kategori": "Spor",
+    "metin": "Naim Süleymanoğlu hangi spor dalında olimpiyat şampiyonu oldu?",
+    "secenekler": [
+      "Güreş",
+      "Boks",
+      "Judo",
+      "Halter"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Naim_S%C3%BCleymano%C4%9Flu"
+  },
+  {
+    "id": "g011",
+    "kategori": "Spor",
+    "metin": "Hentbolda sahada her takımdan aynı anda kaç oyuncu bulunur?",
+    "secenekler": [
+      "7",
+      "5",
+      "6",
+      "9"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Hentbol"
+  },
+  {
+    "id": "g012",
+    "kategori": "Spor",
+    "metin": "Maraton koşusunun resmi mesafesi kaç kilometredir?",
+    "secenekler": [
+      "40",
+      "42,195",
+      "41,5",
+      "45"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Maraton"
+  },
+  {
+    "id": "g013",
+    "kategori": "Spor",
+    "metin": "Golfte bir deliği par'ın bir vuruş altında tamamlamaya ne denir?",
+    "secenekler": [
+      "Eagle",
+      "Bogey",
+      "Birdie",
+      "Albatros"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Golf"
+  },
+  {
+    "id": "g014",
+    "kategori": "Spor",
+    "metin": "Basketbolda başarılı bir serbest atış kaç sayı değerindedir?",
+    "secenekler": [
+      "2",
+      "3",
+      "4",
+      "1"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Basketbol"
+  },
+  {
+    "id": "g015",
+    "kategori": "Spor",
+    "metin": "Uzatmasız bir futbol maçının normal süresi kaç dakikadır?",
+    "secenekler": [
+      "90",
+      "80",
+      "70",
+      "100"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Futbol"
+  },
+  {
+    "id": "g016",
+    "kategori": "Spor",
+    "metin": "Teniste bir seti kazanmak için en az kaç oyun almak gerekir?",
+    "secenekler": [
+      "4",
+      "6",
+      "5",
+      "7"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Tenis"
+  },
+  {
+    "id": "g017",
+    "kategori": "Spor",
+    "metin": "Kırkpınar Yağlı Güreşleri hangi ilde düzenlenir?",
+    "secenekler": [
+      "Kırklareli",
+      "Tekirdağ",
+      "Edirne",
+      "Bursa"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/K%C4%B1rkp%C4%B1nar"
+  },
+  {
+    "id": "g018",
+    "kategori": "Spor",
+    "metin": "Futbolda bir oyuncunun bir maçta üç gol atmasına ne denir?",
+    "secenekler": [
+      "Ofsayt",
+      "Korner",
+      "Frikik",
+      "Hat-trick"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Hat-trick"
+  },
+  {
+    "id": "g019",
+    "kategori": "Spor",
+    "metin": "Buz hokeyinde oyuncuların sopayla vurduğu siyah diske ne denir?",
+    "secenekler": [
+      "Puck",
+      "Shuttle",
+      "Stick",
+      "Puan"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Buz_hokeyi"
+  },
+  {
+    "id": "g020",
+    "kategori": "Spor",
+    "metin": "Türkiye'nin olimpiyatlardaki ilk altın madalyası (1936) hangi sporda kazanıldı?",
+    "secenekler": [
+      "Halter",
+      "Güreş",
+      "Atletizm",
+      "Boks"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Ya%C5%9Far_Erkan"
+  },
+  {
+    "id": "g021",
+    "kategori": "Spor",
+    "metin": "Türkiye, Euro 2008'de hangi turda elenmiştir?",
+    "secenekler": [
+      "Grup aşaması",
+      "Çeyrek final",
+      "Yarı final",
+      "Final"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/2008_Avrupa_Futbol_%C5%9Eampiyonas%C4%B1"
+  },
+  {
+    "id": "g022",
+    "kategori": "Spor",
+    "metin": "Türkiye'nin ev sahipliği yaptığı 2010 FIBA Dünya Şampiyonası'nda Türkiye kaçıncı oldu?",
+    "secenekler": [
+      "Birinci",
+      "Üçüncü",
+      "Dördüncü",
+      "İkinci"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/2010_FIBA_D%C3%BCnya_%C5%9Eampiyonas%C4%B1"
+  },
+  {
+    "id": "g023",
+    "kategori": "Spor",
+    "metin": "Voleybolda (beşinci set hariç) bir seti kazanmak için kaç sayıya ulaşmak gerekir?",
+    "secenekler": [
+      "25",
+      "15",
+      "21",
+      "30"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Voleybol"
+  },
+  {
+    "id": "g024",
+    "kategori": "Spor",
+    "metin": "Futbolda penaltı noktası kale çizgisinden kaç metre uzaktadır?",
+    "secenekler": [
+      "9",
+      "11",
+      "12",
+      "16"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Futbol"
+  },
+  {
+    "id": "g025",
+    "kategori": "Spor",
+    "metin": "Sumo güreşi geleneksel olarak hangi ülkeyle özdeşleşmiştir?",
+    "secenekler": [
+      "Çin",
+      "Kore",
+      "Japonya",
+      "Moğolistan"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Sumo"
+  },
+  {
+    "id": "m001",
+    "kategori": "Matematik",
+    "metin": "En küçük asal sayı kaçtır?",
+    "secenekler": [
+      "2",
+      "1",
+      "3",
+      "0"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Asal_say%C4%B1"
+  },
+  {
+    "id": "m002",
+    "kategori": "Matematik",
+    "metin": "Pi sayısı, virgülden sonra iki basamakla yaklaşık kaçtır?",
+    "secenekler": [
+      "3,41",
+      "3,12",
+      "3,16",
+      "3,14"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Pi_say%C4%B1s%C4%B1"
+  },
+  {
+    "id": "m003",
+    "kategori": "Matematik",
+    "metin": "Bir üçgenin iç açılarının toplamı kaç derecedir?",
+    "secenekler": [
+      "90",
+      "270",
+      "360",
+      "180"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/%C3%9C%C3%A7gen"
+  },
+  {
+    "id": "m004",
+    "kategori": "Matematik",
+    "metin": "12'nin karesi kaçtır?",
+    "secenekler": [
+      "124",
+      "132",
+      "144",
+      "156"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Kare_%28cebir%29"
+  },
+  {
+    "id": "m005",
+    "kategori": "Matematik",
+    "metin": "Bir altıgenin kaç kenarı vardır?",
+    "secenekler": [
+      "5",
+      "6",
+      "7",
+      "8"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Alt%C4%B1gen"
+  },
+  {
+    "id": "m006",
+    "kategori": "Matematik",
+    "metin": "100'ün karekökü kaçtır?",
+    "secenekler": [
+      "10",
+      "50",
+      "20",
+      "25"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Karek%C3%B6k"
+  },
+  {
+    "id": "m007",
+    "kategori": "Matematik",
+    "metin": "Roma rakamıyla \"X\" kaçı gösterir?",
+    "secenekler": [
+      "5",
+      "50",
+      "100",
+      "10"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Roma_rakamlar%C4%B1"
+  },
+  {
+    "id": "m008",
+    "kategori": "Matematik",
+    "metin": "Bir dik açı kaç derecedir?",
+    "secenekler": [
+      "45",
+      "180",
+      "90",
+      "60"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Dik_a%C3%A7%C4%B1"
+  },
+  {
+    "id": "m009",
+    "kategori": "Matematik",
+    "metin": "Bir düzine kaç tanedir?",
+    "secenekler": [
+      "10",
+      "12",
+      "20",
+      "24"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/D%C3%BCzine"
+  },
+  {
+    "id": "m010",
+    "kategori": "Matematik",
+    "metin": "1 kilometre kaç metredir?",
+    "secenekler": [
+      "1.000",
+      "100",
+      "10.000",
+      "10"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Kilometre"
+  },
+  {
+    "id": "m011",
+    "kategori": "Matematik",
+    "metin": "Dik kenarları 3 ve 4 birim olan dik üçgenin hipotenüsü kaç birimdir?",
+    "secenekler": [
+      "6",
+      "5",
+      "7",
+      "12"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Pisagor_teoremi"
+  },
+  {
+    "id": "m012",
+    "kategori": "Matematik",
+    "metin": "Yarıçapı r olan bir dairenin alanı hangi formülle bulunur?",
+    "secenekler": [
+      "2πr",
+      "πd",
+      "πr²",
+      "2r²"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Daire"
+  },
+  {
+    "id": "m013",
+    "kategori": "Matematik",
+    "metin": "5! (5 faktöriyel) kaçtır?",
+    "secenekler": [
+      "25",
+      "60",
+      "720",
+      "120"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Fakt%C3%B6riyel"
+  },
+  {
+    "id": "m014",
+    "kategori": "Matematik",
+    "metin": "\"Algoritma\" sözcüğü hangi matematikçinin adından gelir?",
+    "secenekler": [
+      "Harezmî",
+      "Ömer Hayyam",
+      "Fibonacci",
+      "Öklid"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Harezm%C3%AE"
+  },
+  {
+    "id": "m015",
+    "kategori": "Matematik",
+    "metin": "Bir saatte kaç saniye vardır?",
+    "secenekler": [
+      "360",
+      "3.600",
+      "6.000",
+      "36.000"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Saniye"
+  },
+  {
+    "id": "m016",
+    "kategori": "Matematik",
+    "metin": "Bir küpün kaç yüzü vardır?",
+    "secenekler": [
+      "4",
+      "8",
+      "6",
+      "12"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/K%C3%BCp"
+  },
+  {
+    "id": "m017",
+    "kategori": "Matematik",
+    "metin": "1 ile 20 arasında kaç tane asal sayı vardır?",
+    "secenekler": [
+      "6",
+      "7",
+      "9",
+      "8"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Asal_say%C4%B1"
+  },
+  {
+    "id": "m018",
+    "kategori": "Matematik",
+    "metin": "Altın oran yaklaşık olarak kaçtır?",
+    "secenekler": [
+      "1,618",
+      "1,414",
+      "2,718",
+      "3,142"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Alt%C4%B1n_oran"
+  },
+  {
+    "id": "m019",
+    "kategori": "Matematik",
+    "metin": "\"Elemanlar\" adlı ünlü geometri eserini yazan matematikçi kimdir?",
+    "secenekler": [
+      "Pisagor",
+      "Öklid",
+      "Arşimet",
+      "Tales"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/%C3%96klid"
+  },
+  {
+    "id": "m020",
+    "kategori": "Matematik",
+    "metin": "Bir beşgenin iç açılarının toplamı kaç derecedir?",
+    "secenekler": [
+      "360",
+      "720",
+      "540",
+      "900"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Be%C5%9Fgen"
+  },
+  {
+    "id": "m021",
+    "kategori": "Matematik",
+    "metin": "Fibonacci dizisinde (1, 1, 2, 3, 5, 8, ...) 8'den sonra gelen sayı kaçtır?",
+    "secenekler": [
+      "11",
+      "12",
+      "16",
+      "13"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Fibonacci_dizisi"
+  },
+  {
+    "id": "m022",
+    "kategori": "Matematik",
+    "metin": "2'nin 10. kuvveti kaçtır?",
+    "secenekler": [
+      "1.024",
+      "512",
+      "1.000",
+      "2.048"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/%C3%9Cs_alma"
+  },
+  {
+    "id": "m023",
+    "kategori": "Matematik",
+    "metin": "Roma rakamlarıyla yazılan \"MCM\" kaçı gösterir?",
+    "secenekler": [
+      "1100",
+      "1900",
+      "1400",
+      "2100"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Roma_rakamlar%C4%B1"
+  },
+  {
+    "id": "m024",
+    "kategori": "Matematik",
+    "metin": "Bir sayının yüzde 25'i 20 ise bu sayı kaçtır?",
+    "secenekler": [
+      "40",
+      "60",
+      "80",
+      "100"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Y%C3%BCzde"
+  },
+  {
+    "id": "m025",
+    "kategori": "Matematik",
+    "metin": "Geometri terimlerini Türkçeleştiren \"Geometri\" kitabını yazan devlet adamı kimdir?",
+    "secenekler": [
+      "İsmet İnönü",
+      "Ziya Gökalp",
+      "Cahit Arf",
+      "Mustafa Kemal Atatürk"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Mustafa_Kemal_Atat%C3%BCrk"
+  },
+  {
+    "id": "s001",
+    "kategori": "Sanat",
+    "metin": "Mona Lisa tablosunun ressamı kimdir?",
+    "secenekler": [
+      "Michelangelo",
+      "Raffaello",
+      "Vincent van Gogh",
+      "Leonardo da Vinci"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Mona_Lisa"
+  },
+  {
+    "id": "s002",
+    "kategori": "Sanat",
+    "metin": "\"Yıldızlı Gece\" tablosunun ressamı kimdir?",
+    "secenekler": [
+      "Vincent van Gogh",
+      "Claude Monet",
+      "Pablo Picasso",
+      "Salvador Dalí"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Vincent_van_Gogh"
+  },
+  {
+    "id": "s003",
+    "kategori": "Sanat",
+    "metin": "\"Kaplumbağa Terbiyecisi\" tablosunun ressamı kimdir?",
+    "secenekler": [
+      "Şeker Ahmed Paşa",
+      "İbrahim Çallı",
+      "Hoca Ali Rıza",
+      "Osman Hamdi Bey"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Osman_Hamdi_Bey"
+  },
+  {
+    "id": "s004",
+    "kategori": "Sanat",
+    "metin": "Süleymaniye Camii'nin mimarı kimdir?",
+    "secenekler": [
+      "Mimar Kemaleddin",
+      "Sedefkâr Mehmed Ağa",
+      "Mimar Sinan",
+      "Davud Ağa"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Mimar_Sinan"
+  },
+  {
+    "id": "s005",
+    "kategori": "Sanat",
+    "metin": "Bir senfoni orkestrasını yöneten kişiye ne denir?",
+    "secenekler": [
+      "Solist",
+      "Şef",
+      "Besteci",
+      "Konsertmaster"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Orkestra_%C5%9Fefi"
+  },
+  {
+    "id": "s006",
+    "kategori": "Sanat",
+    "metin": "Sistina Şapeli'nin tavan fresklerini yapan sanatçı kimdir?",
+    "secenekler": [
+      "Michelangelo",
+      "Rafael",
+      "Leonardo da Vinci",
+      "Botticelli"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Michelangelo"
+  },
+  {
+    "id": "s007",
+    "kategori": "Sanat",
+    "metin": "\"Guernica\" tablosunun ressamı kimdir?",
+    "secenekler": [
+      "Salvador Dalí",
+      "Pablo Picasso",
+      "Joan Miró",
+      "Francisco Goya"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Pablo_Picasso"
+  },
+  {
+    "id": "s008",
+    "kategori": "Sanat",
+    "metin": "Eriyen saatleriyle bilinen \"Belleğin Azmi\" tablosu kimindir?",
+    "secenekler": [
+      "René Magritte",
+      "Pablo Picasso",
+      "Salvador Dalí",
+      "Max Ernst"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Salvador_Dal%C3%AD"
+  },
+  {
+    "id": "s009",
+    "kategori": "Sanat",
+    "metin": "\"Çığlık\" tablosunun ressamı kimdir?",
+    "secenekler": [
+      "Gustav Klimt",
+      "Vincent van Gogh",
+      "Vasili Kandinski",
+      "Edvard Munch"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Edvard_Munch"
+  },
+  {
+    "id": "s010",
+    "kategori": "Sanat",
+    "metin": "\"İnci Küpeli Kız\" tablosunun ressamı kimdir?",
+    "secenekler": [
+      "Johannes Vermeer",
+      "Rembrandt",
+      "Rubens",
+      "Jan van Eyck"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Johannes_Vermeer"
+  },
+  {
+    "id": "s011",
+    "kategori": "Sanat",
+    "metin": "\"Venüs'ün Doğuşu\" tablosunun ressamı kimdir?",
+    "secenekler": [
+      "Tiziano",
+      "Sandro Botticelli",
+      "Rafael",
+      "Caravaggio"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Sandro_Botticelli"
+  },
+  {
+    "id": "s012",
+    "kategori": "Sanat",
+    "metin": "\"Düşünen Adam\" heykelinin yaratıcısı kimdir?",
+    "secenekler": [
+      "Gian Lorenzo Bernini",
+      "Antonio Canova",
+      "Auguste Rodin",
+      "Donatello"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Auguste_Rodin"
+  },
+  {
+    "id": "s013",
+    "kategori": "Sanat",
+    "metin": "Tac Mahal hangi ülkededir?",
+    "secenekler": [
+      "Pakistan",
+      "İran",
+      "Bangladeş",
+      "Hindistan"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Tac_Mahal"
+  },
+  {
+    "id": "s014",
+    "kategori": "Sanat",
+    "metin": "Ayasofya'yı 6. yüzyılda yaptıran Bizans imparatoru kimdir?",
+    "secenekler": [
+      "I. Justinianus",
+      "I. Konstantin",
+      "II. Theodosius",
+      "Herakleios"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Ayasofya"
+  },
+  {
+    "id": "s015",
+    "kategori": "Sanat",
+    "metin": "Mimar Sinan'ın \"ustalık eserim\" dediği Selimiye Camii hangi şehirdedir?",
+    "secenekler": [
+      "Bursa",
+      "Edirne",
+      "İstanbul",
+      "Konya"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Selimiye_Camii"
+  },
+  {
+    "id": "s016",
+    "kategori": "Sanat",
+    "metin": "\"Neşeye Övgü\" bölümüyle bilinen 9. Senfoni'nin bestecisi kimdir?",
+    "secenekler": [
+      "Wolfgang A. Mozart",
+      "Johann S. Bach",
+      "Ludwig van Beethoven",
+      "Johannes Brahms"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Ludwig_van_Beethoven"
+  },
+  {
+    "id": "s017",
+    "kategori": "Sanat",
+    "metin": "\"Dört Mevsim\" adlı keman konçertolarının bestecisi kimdir?",
+    "secenekler": [
+      "Johann S. Bach",
+      "Georg F. Händel",
+      "Joseph Haydn",
+      "Antonio Vivaldi"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Antonio_Vivaldi"
+  },
+  {
+    "id": "s018",
+    "kategori": "Sanat",
+    "metin": "\"Yunus Emre Oratoryosu\"nun bestecisi kimdir?",
+    "secenekler": [
+      "Ahmed Adnan Saygun",
+      "Ulvi Cemal Erkin",
+      "Cemal Reşit Rey",
+      "Necil Kâzım Akses"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Ahmed_Adnan_Saygun"
+  },
+  {
+    "id": "s019",
+    "kategori": "Sanat",
+    "metin": "\"Kuğu Gölü\" balesinin bestecisi kimdir?",
+    "secenekler": [
+      "İgor Stravinski",
+      "Pyotr İlyiç Çaykovski",
+      "Rimski-Korsakov",
+      "Sergey Prokofyev"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Pyotr_%C4%B0lyi%C3%A7_%C3%87aykovski"
+  },
+  {
+    "id": "s020",
+    "kategori": "Sanat",
+    "metin": "2014'te \"Kış Uykusu\" ile Cannes'da Altın Palmiye kazanan yönetmen kimdir?",
+    "secenekler": [
+      "Fatih Akın",
+      "Zeki Demirkubuz",
+      "Nuri Bilge Ceylan",
+      "Semih Kaplanoğlu"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Nuri_Bilge_Ceylan"
+  },
+  {
+    "id": "s021",
+    "kategori": "Sanat",
+    "metin": "1964'te Berlin'de Altın Ayı kazanan \"Susuz Yaz\" filminin yönetmeni kimdir?",
+    "secenekler": [
+      "Lütfi Ömer Akad",
+      "Atıf Yılmaz",
+      "Halit Refiğ",
+      "Metin Erksan"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Metin_Erksan"
+  },
+  {
+    "id": "s022",
+    "kategori": "Sanat",
+    "metin": "Hababam Sınıfı filmlerinde Mahmut Hoca'yı canlandıran oyuncu kimdir?",
+    "secenekler": [
+      "Münir Özkul",
+      "Kemal Sunal",
+      "Şener Şen",
+      "Tarık Akan"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/M%C3%BCnir_%C3%96zkul"
+  },
+  {
+    "id": "s023",
+    "kategori": "Sanat",
+    "metin": "Sessiz sinemanın ünlü \"Şarlo\" karakterini yaratan sanatçı kimdir?",
+    "secenekler": [
+      "Buster Keaton",
+      "Charlie Chaplin",
+      "Harold Lloyd",
+      "Stan Laurel"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Charlie_Chaplin"
+  },
+  {
+    "id": "s024",
+    "kategori": "Sanat",
+    "metin": "Barselona'daki Sagrada Família'nın mimarı kimdir?",
+    "secenekler": [
+      "Le Corbusier",
+      "Frank Gehry",
+      "Antoni Gaudí",
+      "Santiago Calatrava"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Antoni_Gaud%C3%AD"
+  },
+  {
+    "id": "s025",
+    "kategori": "Sanat",
+    "metin": "Ney hangi tür çalgıdır?",
+    "secenekler": [
+      "Telli",
+      "Vurmalı",
+      "Tuşlu",
+      "Üflemeli"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Ney"
+  },
+  {
+    "id": "t001",
+    "kategori": "Tarih",
+    "metin": "Türkiye Büyük Millet Meclisi hangi yıl açıldı?",
+    "secenekler": [
+      "1919",
+      "1920",
+      "1923",
+      "1921"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/T%C3%BCrkiye_B%C3%BCy%C3%BCk_Millet_Meclisi"
+  },
+  {
+    "id": "t002",
+    "kategori": "Tarih",
+    "metin": "Cumhuriyet hangi tarihte ilan edildi?",
+    "secenekler": [
+      "23 Nisan 1920",
+      "30 Ağustos 1922",
+      "29 Ekim 1923",
+      "19 Mayıs 1919"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Cumhuriyetin_ilan%C4%B1"
+  },
+  {
+    "id": "t003",
+    "kategori": "Tarih",
+    "metin": "İstanbul hangi yıl fethedildi?",
+    "secenekler": [
+      "1453",
+      "1071",
+      "1299",
+      "1517"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/%C4%B0stanbul%27un_fethi"
+  },
+  {
+    "id": "t004",
+    "kategori": "Tarih",
+    "metin": "Malazgirt Meydan Muharebesi hangi yıl yapıldı?",
+    "secenekler": [
+      "1176",
+      "1299",
+      "1453",
+      "1071"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Malazgirt_Meydan_Muharebesi"
+  },
+  {
+    "id": "t005",
+    "kategori": "Tarih",
+    "metin": "Lale Devri hangi padişahın döneminde yaşandı?",
+    "secenekler": [
+      "II. Mahmud",
+      "III. Ahmed",
+      "I. Abdülhamid",
+      "III. Selim"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Lale_Devri"
+  },
+  {
+    "id": "t006",
+    "kategori": "Tarih",
+    "metin": "\"Nutuk\" adlı eserin yazarı kimdir?",
+    "secenekler": [
+      "İsmet İnönü",
+      "Ziya Gökalp",
+      "Mustafa Kemal Atatürk",
+      "Kâzım Karabekir"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Nutuk"
+  },
+  {
+    "id": "t007",
+    "kategori": "Tarih",
+    "metin": "Osmanlı Devleti hangi yıl kuruldu?",
+    "secenekler": [
+      "1071",
+      "1326",
+      "1453",
+      "1299"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Osmanl%C4%B1_%C4%B0mparatorlu%C4%9Fu"
+  },
+  {
+    "id": "t008",
+    "kategori": "Tarih",
+    "metin": "Mustafa Kemal Samsun'a hangi tarihte çıktı?",
+    "secenekler": [
+      "23 Nisan 1920",
+      "30 Ağustos 1922",
+      "19 Mayıs 1919",
+      "29 Ekim 1923"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Atat%C3%BCrk%27%C3%BCn_Samsun%27a_%C3%A7%C4%B1k%C4%B1%C5%9F%C4%B1"
+  },
+  {
+    "id": "t009",
+    "kategori": "Tarih",
+    "metin": "Büyük Taarruz'un zaferle sonuçlandığı Başkomutanlık Meydan Muharebesi hangi tarihtedir?",
+    "secenekler": [
+      "9 Eylül 1922",
+      "30 Ağustos 1922",
+      "19 Mayıs 1919",
+      "24 Temmuz 1923"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Ba%C5%9Fkomutanl%C4%B1k_Meydan_Muharebesi"
+  },
+  {
+    "id": "t010",
+    "kategori": "Tarih",
+    "metin": "Lozan Antlaşması hangi yıl imzalandı?",
+    "secenekler": [
+      "1923",
+      "1920",
+      "1921",
+      "1925"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Lozan_Antla%C5%9Fmas%C4%B1"
+  },
+  {
+    "id": "t011",
+    "kategori": "Tarih",
+    "metin": "Türkiye Cumhuriyeti'nin ilk cumhurbaşkanı kimdir?",
+    "secenekler": [
+      "İsmet İnönü",
+      "Celâl Bayar",
+      "Fevzi Çakmak",
+      "Mustafa Kemal Atatürk"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Mustafa_Kemal_Atat%C3%BCrk"
+  },
+  {
+    "id": "t012",
+    "kategori": "Tarih",
+    "metin": "Harf Devrimi ile Latin alfabesine geçiş hangi yıl oldu?",
+    "secenekler": [
+      "1923",
+      "1934",
+      "1928",
+      "1925"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Harf_Devrimi"
+  },
+  {
+    "id": "t013",
+    "kategori": "Tarih",
+    "metin": "Türk kadınlarına milletvekili seçme ve seçilme hakkı hangi yıl verildi?",
+    "secenekler": [
+      "1923",
+      "1934",
+      "1930",
+      "1946"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/T%C3%BCrkiye%27de_kad%C4%B1nlara_se%C3%A7me_ve_se%C3%A7ilme_hakk%C4%B1"
+  },
+  {
+    "id": "t014",
+    "kategori": "Tarih",
+    "metin": "İstanbul'u fetheden Osmanlı padişahı kimdir?",
+    "secenekler": [
+      "II. Mehmed",
+      "I. Selim",
+      "I. Süleyman",
+      "II. Bayezid"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/II._Mehmed"
+  },
+  {
+    "id": "t015",
+    "kategori": "Tarih",
+    "metin": "Kanuni lakabıyla bilinen padişah kimdir?",
+    "secenekler": [
+      "I. Selim",
+      "II. Mehmed",
+      "IV. Murad",
+      "I. Süleyman"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/I._S%C3%BCleyman"
+  },
+  {
+    "id": "t016",
+    "kategori": "Tarih",
+    "metin": "Çanakkale Kara Savaşları hangi yıl yapıldı?",
+    "secenekler": [
+      "1912",
+      "1918",
+      "1915",
+      "1922"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/%C3%87anakkale_Kara_Muharebeleri"
+  },
+  {
+    "id": "t017",
+    "kategori": "Tarih",
+    "metin": "Birinci Dünya Savaşı hangi yıl başladı?",
+    "secenekler": [
+      "1912",
+      "1914",
+      "1918",
+      "1939"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Birinci_D%C3%BCnya_Sava%C5%9F%C4%B1"
+  },
+  {
+    "id": "t018",
+    "kategori": "Tarih",
+    "metin": "İkinci Dünya Savaşı hangi yıl sona erdi?",
+    "secenekler": [
+      "1945",
+      "1939",
+      "1944",
+      "1950"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/%C4%B0kinci_D%C3%BCnya_Sava%C5%9F%C4%B1"
+  },
+  {
+    "id": "t019",
+    "kategori": "Tarih",
+    "metin": "Ay'a ayak basan ilk insan kimdir?",
+    "secenekler": [
+      "Yuri Gagarin",
+      "Buzz Aldrin",
+      "Michael Collins",
+      "Neil Armstrong"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Neil_Armstrong"
+  },
+  {
+    "id": "t020",
+    "kategori": "Tarih",
+    "metin": "Uzaya çıkan ilk insan kimdir?",
+    "secenekler": [
+      "Neil Armstrong",
+      "Valentina Tereşkova",
+      "Yuri Gagarin",
+      "Alan Shepard"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Yuri_Gagarin"
+  },
+  {
+    "id": "t021",
+    "kategori": "Tarih",
+    "metin": "Fransız İhtilali hangi yıl başladı?",
+    "secenekler": [
+      "1789",
+      "1776",
+      "1815",
+      "1848"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Frans%C4%B1z_Devrimi"
+  },
+  {
+    "id": "t022",
+    "kategori": "Tarih",
+    "metin": "Amerika kıtasına 1492'de ulaşan sefere komuta eden denizci kimdir?",
+    "secenekler": [
+      "Macellan",
+      "Kristof Kolomb",
+      "Vasco da Gama",
+      "Amerigo Vespucci"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Kristof_Kolomb"
+  },
+  {
+    "id": "t023",
+    "kategori": "Tarih",
+    "metin": "Berlin Duvarı hangi yıl yıkıldı?",
+    "secenekler": [
+      "1985",
+      "1991",
+      "1989",
+      "1961"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Berlin_Duvar%C4%B1"
+  },
+  {
+    "id": "t024",
+    "kategori": "Tarih",
+    "metin": "Batı Roma İmparatorluğu hangi yıl yıkıldı?",
+    "secenekler": [
+      "395",
+      "330",
+      "1204",
+      "476"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Bat%C4%B1_Roma_%C4%B0mparatorlu%C4%9Fu"
+  },
+  {
+    "id": "t025",
+    "kategori": "Tarih",
+    "metin": "375'te başlayan Kavimler Göçü'ne hangi Türk topluluğunun batıya ilerleyişi yol açtı?",
+    "secenekler": [
+      "Hunlar",
+      "Göktürkler",
+      "Uygurlar",
+      "Avarlar"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Kavimler_G%C3%B6%C3%A7%C3%BC"
+  },
+  {
+    "id": "t026",
+    "kategori": "Tarih",
+    "metin": "Orhun Yazıtları hangi Türk devletinden kalmıştır?",
+    "secenekler": [
+      "Uygurlar",
+      "Göktürkler",
+      "Karahanlılar",
+      "Hunlar"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Orhun_Yaz%C4%B1tlar%C4%B1"
+  },
+  {
+    "id": "t027",
+    "kategori": "Tarih",
+    "metin": "Erzurum Kongresi'nden sonra toplanan ve tüm yurdu temsil eden kongre hangisidir?",
+    "secenekler": [
+      "Balıkesir Kongresi",
+      "Alaşehir Kongresi",
+      "Sivas Kongresi",
+      "Pozantı Kongresi"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Sivas_Kongresi"
+  },
+  {
+    "id": "t028",
+    "kategori": "Tarih",
+    "metin": "Saltanat hangi yıl kaldırıldı?",
+    "secenekler": [
+      "1920",
+      "1923",
+      "1924",
+      "1922"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Saltanat%C4%B1n_kald%C4%B1r%C4%B1lmas%C4%B1"
+  },
+  {
+    "id": "t029",
+    "kategori": "Tarih",
+    "metin": "Halifelik hangi yıl kaldırıldı?",
+    "secenekler": [
+      "1924",
+      "1922",
+      "1926",
+      "1928"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Halifeli%C4%9Fin_kald%C4%B1r%C4%B1lmas%C4%B1"
+  },
+  {
+    "id": "t030",
+    "kategori": "Tarih",
+    "metin": "Soyadı Kanunu hangi yıl kabul edildi?",
+    "secenekler": [
+      "1926",
+      "1934",
+      "1930",
+      "1938"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Soyad%C4%B1_Kanunu"
+  },
+  {
+    "id": "t031",
+    "kategori": "Tarih",
+    "metin": "Sakarya Meydan Muharebesi'nden sonra TBMM'nin Mustafa Kemal'e verdiği unvan nedir?",
+    "secenekler": [
+      "Atatürk",
+      "Başöğretmen",
+      "Gazi",
+      "Ebedi Şef"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Sakarya_Meydan_Muharebesi"
+  },
+  {
+    "id": "t032",
+    "kategori": "Tarih",
+    "metin": "Osmanlı Devleti'nin I. Dünya Savaşı'ndan çekildiği ateşkes antlaşması hangisidir?",
+    "secenekler": [
+      "Mudanya",
+      "Sevr",
+      "Lozan",
+      "Mondros"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Mondros_Ate%C5%9Fkes_Antla%C5%9Fmas%C4%B1"
+  },
+  {
+    "id": "t033",
+    "kategori": "Tarih",
+    "metin": "Tanzimat Fermanı hangi padişahın döneminde ilan edildi?",
+    "secenekler": [
+      "Abdülmecid",
+      "II. Mahmud",
+      "Abdülaziz",
+      "II. Abdülhamid"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Tanzimat_Ferman%C4%B1"
+  },
+  {
+    "id": "t034",
+    "kategori": "Tarih",
+    "metin": "Yeniçeri Ocağı'nı 1826'da kaldıran padişah kimdir?",
+    "secenekler": [
+      "III. Selim",
+      "II. Mahmud",
+      "Abdülmecid",
+      "IV. Murad"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/II._Mahmud"
+  },
+  {
+    "id": "t035",
+    "kategori": "Tarih",
+    "metin": "Mısır seferiyle halifeliği Osmanlı'ya getiren padişah kimdir?",
+    "secenekler": [
+      "II. Bayezid",
+      "II. Murad",
+      "Yavuz Sultan Selim",
+      "I. Ahmed"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/I._Selim"
+  },
+  {
+    "id": "t036",
+    "kategori": "Tarih",
+    "metin": "1402 Ankara Savaşı'nda Yıldırım Bayezid'i yenen hükümdar kimdir?",
+    "secenekler": [
+      "Cengiz Han",
+      "Uzun Hasan",
+      "Hülagü",
+      "Timur"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Timur"
+  },
+  {
+    "id": "t037",
+    "kategori": "Tarih",
+    "metin": "1538 Preveze Deniz Savaşı'nda Osmanlı donanmasının komutanı kimdir?",
+    "secenekler": [
+      "Barbaros Hayreddin Paşa",
+      "Piri Reis",
+      "Turgut Reis",
+      "Kılıç Ali Paşa"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Barbaros_Hayreddin_Pa%C5%9Fa"
+  },
+  {
+    "id": "t038",
+    "kategori": "Tarih",
+    "metin": "Anadolu Selçuklu Devleti'nin kurucusu kimdir?",
+    "secenekler": [
+      "Alparslan",
+      "Kutalmışoğlu Süleyman Şah",
+      "Tuğrul Bey",
+      "Melikşah"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Anadolu_Sel%C3%A7uklu_Devleti"
+  },
+  {
+    "id": "t039",
+    "kategori": "Tarih",
+    "metin": "Mustafa Kemal Atatürk hangi şehirde doğdu?",
+    "secenekler": [
+      "Manastır",
+      "İstanbul",
+      "Selanik",
+      "Edirne"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Selanik"
+  },
+  {
+    "id": "t040",
+    "kategori": "Tarih",
+    "metin": "Mustafa Kemal Atatürk hangi tarihte hayatını kaybetti?",
+    "secenekler": [
+      "10 Kasım 1937",
+      "29 Ekim 1938",
+      "19 Mayıs 1938",
+      "10 Kasım 1938"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Mustafa_Kemal_Atat%C3%BCrk"
+  },
+  {
+    "id": "t041",
+    "kategori": "Tarih",
+    "metin": "Türkiye Cumhuriyeti'nin ikinci cumhurbaşkanı kimdir?",
+    "secenekler": [
+      "İsmet İnönü",
+      "Celal Bayar",
+      "Fevzi Çakmak",
+      "Cemal Gürsel"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/%C4%B0smet_%C4%B0n%C3%B6n%C3%BC"
+  },
+  {
+    "id": "t042",
+    "kategori": "Tarih",
+    "metin": "Rönesans hangi ülkede başladı?",
+    "secenekler": [
+      "Fransa",
+      "İtalya",
+      "Hollanda",
+      "İspanya"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/R%C3%B6nesans"
+  },
+  {
+    "id": "t043",
+    "kategori": "Tarih",
+    "metin": "Avrupa'da hareketli harfli matbaayı geliştiren kişi kimdir?",
+    "secenekler": [
+      "Martin Luther",
+      "Galileo Galilei",
+      "Johannes Gutenberg",
+      "Erasmus"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Johannes_Gutenberg"
+  },
+  {
+    "id": "t044",
+    "kategori": "Tarih",
+    "metin": "1517'de 95 Tez'i yayımlayarak Reform hareketini başlatan kimdir?",
+    "secenekler": [
+      "Jean Calvin",
+      "Erasmus",
+      "Jan Hus",
+      "Martin Luther"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Martin_Luther"
+  },
+  {
+    "id": "t045",
+    "kategori": "Tarih",
+    "metin": "Amerika Birleşik Devletleri'nin ilk başkanı kimdir?",
+    "secenekler": [
+      "George Washington",
+      "Thomas Jefferson",
+      "Abraham Lincoln",
+      "John Adams"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/George_Washington"
+  },
+  {
+    "id": "t046",
+    "kategori": "Tarih",
+    "metin": "1815 Waterloo Savaşı'nda yenilen Fransız imparatoru kimdir?",
+    "secenekler": [
+      "XIV. Louis",
+      "Napolyon Bonapart",
+      "Şarlman",
+      "III. Napolyon"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Napolyon_Bonapart"
+  },
+  {
+    "id": "t047",
+    "kategori": "Tarih",
+    "metin": "Giza'daki Büyük Piramit hangi firavun için yapılmıştır?",
+    "secenekler": [
+      "Tutankamon",
+      "II. Ramses",
+      "Keops",
+      "Akhenaton"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Keops"
+  },
+  {
+    "id": "t048",
+    "kategori": "Tarih",
+    "metin": "Hammurabi Kanunları hangi uygarlığa aittir?",
+    "secenekler": [
+      "Sümer",
+      "Asur",
+      "Hitit",
+      "Babil"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Hammurabi_Kanunlar%C4%B1"
+  },
+  {
+    "id": "t049",
+    "kategori": "Tarih",
+    "metin": "Hitit Devleti'nin başkenti neresidir?",
+    "secenekler": [
+      "Hattuşa",
+      "Truva",
+      "Gordion",
+      "Sardes"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Hattu%C5%9Fa"
+  },
+  {
+    "id": "t050",
+    "kategori": "Tarih",
+    "metin": "Madeni parayı ilk kez kullanan Anadolu uygarlığı hangisidir?",
+    "secenekler": [
+      "Frigler",
+      "Lidyalılar",
+      "Urartular",
+      "İyonlar"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Lidya"
+  },
+  {
+    "id": "t051",
+    "kategori": "Tarih",
+    "metin": "Büyük İskender'in hocalığını yapan filozof kimdir?",
+    "secenekler": [
+      "Platon",
+      "Sokrates",
+      "Aristoteles",
+      "Diyojen"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Aristoteles"
+  },
+  {
+    "id": "t052",
+    "kategori": "Tarih",
+    "metin": "Moğol İmparatorluğu'nun kurucusu kimdir?",
+    "secenekler": [
+      "Kubilay Han",
+      "Hülagü",
+      "Batu Han",
+      "Cengiz Han"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Cengiz_Han"
+  },
+  {
+    "id": "t053",
+    "kategori": "Tarih",
+    "metin": "Kudüs'ü 1187'de Haçlılardan geri alan hükümdar kimdir?",
+    "secenekler": [
+      "Selahaddin Eyyubi",
+      "Nureddin Zengi",
+      "Baybars",
+      "I. Kılıç Arslan"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/Selahaddin_Eyyubi"
+  },
+  {
+    "id": "t054",
+    "kategori": "Tarih",
+    "metin": "Sanayi Devrimi hangi ülkede başladı?",
+    "secenekler": [
+      "Almanya",
+      "İngiltere",
+      "Fransa",
+      "ABD"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Sanayi_Devrimi"
+  },
+  {
+    "id": "t055",
+    "kategori": "Tarih",
+    "metin": "1917 Ekim Devrimi'nin lideri kimdir?",
+    "secenekler": [
+      "Josef Stalin",
+      "Lev Troçki",
+      "Vladimir Lenin",
+      "II. Nikolay"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Vladimir_Lenin"
+  },
+  {
+    "id": "t056",
+    "kategori": "Tarih",
+    "metin": "Türkiye'nin 1950'de asker gönderdiği savaş hangisidir?",
+    "secenekler": [
+      "Vietnam Savaşı",
+      "Körfez Savaşı",
+      "Cezayir Savaşı",
+      "Kore Savaşı"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/Kore_Sava%C5%9F%C4%B1"
+  },
+  {
+    "id": "t057",
+    "kategori": "Tarih",
+    "metin": "İstiklal Marşı TBMM'de hangi yıl kabul edildi?",
+    "secenekler": [
+      "1921",
+      "1920",
+      "1923",
+      "1919"
+    ],
+    "dogru": 0,
+    "kaynak": "https://tr.wikipedia.org/wiki/%C4%B0stiklal_Mar%C5%9F%C4%B1"
+  },
+  {
+    "id": "t058",
+    "kategori": "Tarih",
+    "metin": "Bursa'yı fethederek Osmanlı başkenti yapan hükümdar kimdir?",
+    "secenekler": [
+      "Osman Gazi",
+      "Orhan Gazi",
+      "I. Murad",
+      "Yıldırım Bayezid"
+    ],
+    "dogru": 1,
+    "kaynak": "https://tr.wikipedia.org/wiki/Orhan_Gazi"
+  },
+  {
+    "id": "t059",
+    "kategori": "Tarih",
+    "metin": "\"Milletin istiklalini yine milletin azim ve kararı kurtaracaktır\" hangi belgede yer alır?",
+    "secenekler": [
+      "Misak-ı Milli",
+      "Havza Genelgesi",
+      "Amasya Genelgesi",
+      "Sivas Kongresi kararları"
+    ],
+    "dogru": 2,
+    "kaynak": "https://tr.wikipedia.org/wiki/Amasya_Genelgesi"
+  },
+  {
+    "id": "t060",
+    "kategori": "Tarih",
+    "metin": "Osmanlı Devleti'nin son padişahı kimdir?",
+    "secenekler": [
+      "II. Abdülhamid",
+      "V. Mehmed Reşad",
+      "Abdülaziz",
+      "VI. Mehmed (Vahdettin)"
+    ],
+    "dogru": 3,
+    "kaynak": "https://tr.wikipedia.org/wiki/VI._Mehmed"
+  }
 ]

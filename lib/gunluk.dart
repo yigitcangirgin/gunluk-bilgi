@@ -1,7 +1,13 @@
 import 'dart:math';
 
-/// Günün sorusu sayısı. Herkes aynı gün aynı 10 soruyu görür.
+/// Günün sorusu sayısı.
 const soruSayisi = 10;
+
+/// Her soru için süre (saniye). Rakip oyunlarda 15-20 sn; kolay sorular için 15.
+const soruSuresi = 15;
+
+/// Son bu kadar saniyede sayaç kırmızıya döner ve atar.
+const kritikSure = 5;
 
 /// 1. gün. Gün numarası buradan sayılır ("Günlük Bilgi #12").
 final _baslangic = DateTime.utc(2026, 12, 15);
@@ -40,10 +46,11 @@ int gunNumarasi(DateTime simdi) {
   return gun.difference(_baslangic).inDays + 1;
 }
 
-/// Günün 10 sorusu. Banka sabit tohumla bir kez karıştırılır, her gün sıradaki
-/// 10'luk dilim alınır; banka bitince başa döner. Herkeste aynı sonucu verir.
-List<Soru> gununSorulari(List<Soru> banka, int gun) {
-  final karisik = [...banka]..shuffle(Random(2026));
+/// Günün 10 sorusu. Banka kişiye özel tohumla bir kez karıştırılır, her gün sıradaki
+/// 10'luk dilim alınır; banka bitince başa döner. [tohum] kişiye özeldir: herkes farklı
+/// sorular görür, ama aynı kişi gün boyu aynı 10 soruyu ve banka bitene kadar hiç tekrar görmez.
+List<Soru> gununSorulari(List<Soru> banka, int gun, {required int tohum}) {
+  final karisik = [...banka]..shuffle(Random(tohum));
   final n = karisik.length;
   final bas = ((gun - 1) * soruSayisi) % n;
   return [for (var i = 0; i < min(soruSayisi, n); i++) karisik[(bas + i) % n]];
@@ -75,10 +82,19 @@ List<(DateTime, String)> hatirlatmalar(DateTime simdi,
     if (i == 0 && (bugunOynadi || !z.isAfter(utc))) continue;
     final mesaj = sonuc.isEmpty && seri > 0
         ? 'Serin $seri gün, bozma! 🔥 Bugünün 10 sorusu hazır.'
-        : 'Bugünün 10 sorusu hazır. 60 saniyen var!';
+        : 'Bugünün 10 sorusu hazır. Her soruya $soruSuresi saniye!';
     sonuc.add((z, mesaj));
   }
   return sonuc;
+}
+
+/// Yeni sorulara kalan süre: Türkiye saatiyle bir sonraki gece yarısına.
+Duration yeniSorulara(DateTime simdi) {
+  final utc = simdi.toUtc();
+  final tr = utc.add(const Duration(hours: 3));
+  // TR 00:00 = önceki günün UTC 21:00'ı.
+  final yarin = DateTime.utc(tr.year, tr.month, tr.day + 1).subtract(const Duration(hours: 3));
+  return yarin.difference(utc);
 }
 
 /// WhatsApp'ta paylaşılacak sonuç kartı. Cevap vermeden doğru/yanlış dizisi.

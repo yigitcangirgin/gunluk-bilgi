@@ -40,9 +40,12 @@ void main() {
     await _fontYukle('MaterialIcons', ['C:/dev/flutter/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf']);
     tester.view.physicalSize = const Size(1080, 2400);
     tester.view.devicePixelRatio = 2.625;
+    debugDisableShadows = false; // test gölgeleri düz siyah çizer; gerçek görünüm için aç
+    addTearDown(() => debugDisableShadows = true);
     addTearDown(tester.view.reset);
 
-    final banka = (await rootBundle.loadString('assets/sorular.json'));
+    // 50 KB üstü dosyayı Flutter ayrı isolate'te okur; sahte saatte bitmez, gerçek saatte oku.
+    final banka = (await tester.runAsync(() => rootBundle.loadString('assets/sorular.json')))!;
     final soru = Soru.fromJson(
       (jsonDecode(banka) as List).cast<Map<String, dynamic>>().firstWhere((s) => s['id'] == 'c002'),
     );
@@ -51,18 +54,22 @@ void main() {
       key: anahtar,
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
+        theme: tema,
         home: OyunEkrani(sorular: List.filled(10, soru)),
       ),
     ));
-    await tester.pump(const Duration(seconds: 3)); // süre 57'ye insin
+    await tester.pump(); // görseller (ikon) yüklensin
+    await tester.pump(const Duration(seconds: 3)); // süre 12'ye insin
     await _cek(tester, anahtar, 'oyun_soru');
 
+    await tester.pump(const Duration(milliseconds: 7100)); // kalan 5 sn: kırmızı, atışın tepesi
+    await _cek(tester, anahtar, 'oyun_kritik');
+
     await tester.tap(find.text(soru.secenekler[soru.dogru]));
-    await tester.pump(const Duration(milliseconds: 100));
+    await tester.pump(const Duration(milliseconds: 250));
     await _cek(tester, anahtar, 'oyun_dogru');
 
     await tester.pump(const Duration(seconds: 1));
-    await tester.pumpWidget(const SizedBox()); // zamanlayıcıyı kapat
+    await tester.pumpWidget(const SizedBox()); // animasyonu kapat
   }, skip: !fontVar);
 }

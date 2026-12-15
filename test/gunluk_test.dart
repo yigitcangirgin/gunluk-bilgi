@@ -14,15 +14,23 @@ void main() {
     expect(gunNumarasi(DateTime.utc(2026, 12, 16, 12)), 2);
   });
 
-  test('aynı gün herkese aynı sorular, ardışık günler çakışmaz', () {
+  test('aynı kişiye gün boyu aynı sorular, ardışık günler çakışmaz', () {
     final banka = _banka(30);
-    final g1 = gununSorulari(banka, 1).map((s) => s.id).toList();
-    final g2 = gununSorulari(banka, 2).map((s) => s.id).toList();
-    expect(gununSorulari(banka, 1).map((s) => s.id), g1);
+    List<String> gun(int g, [int tohum = 7]) => gununSorulari(banka, g, tohum: tohum).map((s) => s.id).toList();
+    final g1 = gun(1);
+    final g2 = gun(2);
+    expect(gun(1), g1);
     expect(g1.length, 10);
     expect(g1.toSet().intersection(g2.toSet()), isEmpty);
     // 30 soruluk banka 3 günde biter, 4. gün başa döner
-    expect(gununSorulari(banka, 4).map((s) => s.id), g1);
+    expect(gun(4), g1);
+  });
+
+  test('farklı kişilere farklı sorular', () {
+    final banka = _banka(300);
+    final a = gununSorulari(banka, 1, tohum: 1).map((s) => s.id).toSet();
+    final b = gununSorulari(banka, 1, tohum: 2).map((s) => s.id).toSet();
+    expect(a, isNot(b));
   });
 
   test('seri: dün oynadıysa artar, gün kaçarsa sıfırlanır, aynı gün sabit', () {
@@ -57,6 +65,15 @@ void main() {
       expect(h.first.$1, DateTime.utc(2026, 12, 16, 7));
       expect(h.first.$2, isNot(contains('Serin')));
     });
+  });
+
+  test('yeni sorulara kalan süre: TR gece yarısına kadar', () {
+    // 23:59:30 TR = 20:59:30 UTC -> 30 sn kaldı.
+    expect(yeniSorulara(DateTime.utc(2026, 12, 20, 20, 59, 30)), const Duration(seconds: 30));
+    // 00:00 TR tam -> tam 24 saat.
+    expect(yeniSorulara(DateTime.utc(2026, 12, 20, 21)), const Duration(hours: 24));
+    // 01:00 UTC = 04:00 TR -> 20 saat.
+    expect(yeniSorulara(DateTime.utc(2026, 12, 31, 1)), const Duration(hours: 20));
   });
 
   test('sonuç kartı', () {
