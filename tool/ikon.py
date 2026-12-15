@@ -32,6 +32,21 @@ def ciz() -> Image.Image:
     return img
 
 
+def profil() -> Image.Image:
+    """Instagram profil fotoğrafı: daire kırpmada rozet kesilmesin diye her şey merkeze yakın."""
+    img = Image.new("RGB", (N, N))
+    d = ImageDraw.Draw(img)
+    ust, alt = (40, 53, 147), (92, 107, 192)
+    for y in range(N):  # simgeyle aynı zemin; ögeler küçültülüp merkeze toplandı
+        t = y / (N - 1)
+        d.line([(0, y), (N, y)], fill=tuple(round(a + (b - a) * t) for a, b in zip(ust, alt)))
+    d.text((N / 2 - 40, N / 2 + 30), "?", font=ImageFont.truetype(FONT, 600), fill="white", anchor="mm")
+    cx, cy, r = 650, 330, 115  # merkezden ~330 px: 512 px yarıçaplı dairenin içinde
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(255, 193, 7))
+    d.text((cx, cy + 5), "10", font=ImageFont.truetype(FONT, 130), fill=(40, 53, 147), anchor="mm")
+    return img
+
+
 def main() -> None:
     img = ciz()
     boyut = {"mdpi": 48, "hdpi": 72, "xhdpi": 96, "xxhdpi": 144, "xxxhdpi": 192}
@@ -50,6 +65,14 @@ def main() -> None:
     magaza = KOK / "store"
     magaza.mkdir(exist_ok=True)
     img.resize((512, 512), Image.LANCZOS).save(magaza / "ikon-512.png")
+    profil().resize((1080, 1080), Image.LANCZOS).save(magaza / "instagram-profil.png")
+    # Kontrol için daire maskeli önizleme (Instagram'ın göstereceği hali).
+    p = profil().resize((320, 320), Image.LANCZOS)
+    maske = Image.new("L", p.size, 0)
+    ImageDraw.Draw(maske).ellipse([0, 0, 319, 319], fill=255)
+    onizleme = Image.new("RGB", p.size, "white")
+    onizleme.paste(p, mask=maske)
+    onizleme.save(magaza / "instagram-profil-onizleme.png")
     print("simge yazıldı:", ", ".join(boyut), "+ store/ikon-512.png")
 
 

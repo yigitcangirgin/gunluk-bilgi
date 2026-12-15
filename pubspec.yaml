@@ -1,7 +1,7 @@
 name: gunluk_bilgi
 description: "Her gün 10 soruluk Türkçe bilgi yarışması."
 publish_to: 'none'
-version: 0.2.0+2
+version: 0.3.0+3
 
 environment:
   sdk: ^3.14.3

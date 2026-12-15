@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'gunluk.dart';
 import 'hatirlatma.dart';
+import 'paylasim_karti.dart';
 
 const _sureSn = 60;
 
@@ -67,6 +68,22 @@ class _AnaSayfaState extends State<AnaSayfa> {
     if (_kayit?.getInt('sonGun') != _bugun) return null;
     final s = _kayit?.getStringList('secimler');
     return s?.map((e) => e == '-1' ? null : int.parse(e)).toList();
+  }
+
+  Future<void> _paylas(String kartMetni) async {
+    final secimler = _bugununSecimleri;
+    // Eski sürümden kalan kayıtta seçimler yok; o zaman yalnızca metin paylaşılır.
+    if (secimler == null) return SharePlus.instance.share(ShareParams(text: kartMetni)).then((_) {});
+    final sorular = _bugununSorulari;
+    final png = await kartResmi(
+      gun: _bugun,
+      cevaplar: [for (var i = 0; i < sorular.length; i++) secimler[i] == sorular[i].dogru],
+      seri: _seri,
+    );
+    await SharePlus.instance.share(ShareParams(
+      text: kartMetni,
+      files: [XFile.fromData(png, mimeType: 'image/png', name: 'gunluk-bilgi-$_bugun.png')],
+    ));
   }
 
   void _cevaplariGoster(List<int?> secimler) => Navigator.of(context).push(
@@ -131,7 +148,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
                       Text(kart, style: t.titleMedium, textAlign: TextAlign.center),
                       const SizedBox(height: 16),
                       FilledButton.icon(
-                        onPressed: () => SharePlus.instance.share(ShareParams(text: kart)),
+                        onPressed: () => _paylas(kart),
                         icon: const Icon(Icons.share),
                         label: const Text('Paylaş'),
                       ),
@@ -216,7 +233,9 @@ class _OyunEkraniState extends State<OyunEkrani> {
           automaticallyImplyLeading: false,
           title: Text('${_cevaplar.length + 1} / ${widget.sorular.length}'),
           actions: [
-            Center(child: Text('⏱ $_kalan', style: t.titleMedium)),
+            const Icon(Icons.timer_outlined, size: 20),
+            const SizedBox(width: 4),
+            Center(child: Text('$_kalan', style: t.titleMedium)),
             IconButton(tooltip: 'Soruyu bildir', icon: const Icon(Icons.flag_outlined), onPressed: () => _bildir(soru)),
           ],
         ),
