@@ -292,7 +292,7 @@ class _AnaDugme extends StatelessWidget {
           foregroundColor: _koyu,
           minimumSize: const Size.fromHeight(60),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-          textStyle: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+          textStyle: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 20, fontWeight: FontWeight.w800),
         ),
         onPressed: onPressed,
         icon: Icon(ikon, size: 28),
