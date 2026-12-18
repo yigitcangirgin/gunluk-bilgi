@@ -57,12 +57,37 @@ List<Soru> gununSorulari(List<Soru> banka, int gun, {required int tohum}) {
   return [for (var i = 0; i < min(soruSayisi, n); i++) karisik[(bas + i) % n]];
 }
 
-/// Oyun bittiğinde yeni seri. Dün oynadıysa artar, bugün zaten oynadıysa
-/// aynı kalır, arada gün kaçtıysa 1'den başlar.
-int yeniSeri({required int? sonGun, required int seri, required int bugun}) {
-  if (sonGun == bugun) return seri;
-  if (sonGun == bugun - 1) return seri + 1;
-  return 1;
+/// Aynı anda en fazla bu kadar seri dondurma birikir.
+const enFazlaDondurma = 2;
+
+/// Serinin her bu kadar gününde bir dondurma kazanılır.
+const dondurmaAraligi = 7;
+
+/// Bu seri günlerine ulaşınca kutlama gösterilir.
+const seriKutlamalari = {7, 30, 50, 100, 200, 365};
+
+/// Bugün henüz oynamadan geçerli seri. Kaçırılan günler eldeki dondurmayla
+/// kapanabiliyorsa seri yaşıyor sayılır; dondurma ancak oynayınca harcanır.
+int canliSeri({required int? sonGun, required int seri, required int dondurma, required int bugun}) {
+  if (sonGun == null) return 0;
+  final kacan = bugun - sonGun - 1;
+  return kacan <= dondurma ? seri : 0;
+}
+
+/// Oyun bittiğinde seri ve dondurma. Kaçırılan günler dondurmayla kapanırsa
+/// seri artar ve o kadar dondurma harcanır; kapanmazsa seri 1'den başlar.
+/// Seri [dondurmaAraligi]'nin katına ulaşınca bir dondurma kazanılır.
+({int seri, int dondurma, int kullanilan, bool kazanildi}) seriGuncelle(
+    {required int? sonGun, required int seri, required int dondurma, required int bugun}) {
+  if (sonGun == bugun) return (seri: seri, dondurma: dondurma, kullanilan: 0, kazanildi: false);
+  final kacan = sonGun == null ? null : bugun - sonGun - 1;
+  final korundu = kacan != null && kacan <= dondurma;
+  final yeniSeri = korundu ? seri + 1 : 1;
+  final kullanilan = korundu ? kacan : 0;
+  var kalan = dondurma - kullanilan;
+  final kazanildi = yeniSeri % dondurmaAraligi == 0 && kalan < enFazlaDondurma;
+  if (kazanildi) kalan++;
+  return (seri: yeniSeri, dondurma: kalan, kullanilan: kullanilan, kazanildi: kazanildi);
 }
 
 /// Varsayılan hatırlatma saati, Türkiye saatiyle. Kullanıcı ayarlardan değiştirebilir.
@@ -170,9 +195,14 @@ class Istatistik {
   }
 }
 
+/// Paylaşılan metindeki mağaza bağlantısı. utm_source, Play Console'da
+/// paylaşımlardan gelen kurulumları ayrı gösterir.
+const magazaLinki =
+    'https://play.google.com/store/apps/details?id=com.mertgirgin.gunluk_bilgi&referrer=utm_source%3Dpaylasim';
+
 /// WhatsApp'ta paylaşılacak sonuç kartı. Cevap vermeden doğru/yanlış dizisi.
 String sonucKarti({required int gun, required List<bool> cevaplar, required int seri}) {
   final dogru = cevaplar.where((c) => c).length;
   final kutular = cevaplar.map((c) => c ? '🟩' : '🟥').join();
-  return 'Günlük Bilgi #$gun  $dogru/${cevaplar.length}\n$kutular\n🔥 $seri günlük seri';
+  return 'Günlük Bilgi #$gun  $dogru/${cevaplar.length}\n$kutular\n🔥 $seri günlük seri\nSen kaç yaparsın? $magazaLinki';
 }

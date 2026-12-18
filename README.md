@@ -9,7 +9,7 @@ Her gün 10 soruluk bir Türkçe bilgi yarışması. Her soruya 15 saniye var, s
 ![Flutter](https://img.shields.io/badge/Flutter-3.50-02569B?logo=flutter&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-3.14-0175C2?logo=dart&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-7.0%2B-3DDC84?logo=android&logoColor=white)
-![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-0.5.0-283593)
+![Sürüm](https://img.shields.io/badge/s%C3%BCr%C3%BCm-0.6.0-283593)
 
 ## Ekran görüntüleri
 
@@ -21,10 +21,10 @@ Her gün 10 soruluk bir Türkçe bilgi yarışması. Her soruya 15 saniye var, s
 
 ## Özellikler
 
-- **Günde 10 soru:** Bilim, tarih, coğrafya, matematik, edebiyat, sanat ve spordan 300 soruluk bir havuz.
+- **Günde 10 soru:** Bilim, tarih, coğrafya, matematik, edebiyat, sanat ve spordan 998 soruluk bir havuz.
 - **Soru başına 15 saniye:** Halka sayaç yeşilden sarıya döner. Son 5 saniyede kırmızıya geçer, her saniye atar, ekran kenarları kızarır ve telefon hafifçe titrer.
 - **Herkese farklı sorular:** Her kurulumun kendi soru sırası var. Aynı kişi gün boyu aynı 10 soruyu görür, havuz bitene kadar hiçbir soruyu tekrar görmez.
-- **Seri:** Arka arkaya oynanan günler sayılır. Bir gün kaçarsa seri sıfırlanır.
+- **Seri ve seri dondurma:** Arka arkaya oynanan günler sayılır. Her 7 günlük seride bir dondurma kazanılır (en fazla 2); kaçırılan günü kapatır. 7, 30, 100 gibi eşiklerde kutlama gösterilir.
 - **Resimli paylaşım kartı:** 1080×1920 boyutunda, Instagram hikâyesine ve WhatsApp'a uygun bir sonuç görseli.
 - **Cevaplar ve kaynaklar:** Oyun bitince her sorunun doğru cevabı ve Vikipedi kaynağı gösterilir.
 - **Günlük hatırlatma:** Saat 10:00'da bildirim gelir. O gün oynandıysa gelmez, seri varsa mesajda yazar.
@@ -62,7 +62,7 @@ lib/
   hatirlatma.dart        Bildirim izni ve zamanlama
   paylasim_karti.dart    1080×1920 sonuç kartı
 assets/
-  sorular.json           Soru havuzu (300 soru, her biri kaynak linkli)
+  sorular.json           Soru havuzu (998 soru, her biri kaynak linkli)
 test/
   gunluk_test.dart       Oyun mantığı testleri
   paylasim_karti_test.dart

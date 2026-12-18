@@ -95,7 +95,7 @@ void main() {
 
   testWidgets('ana sayfa: oynamadan önce', (tester) async {
     await _hazirla(tester);
-    SharedPreferences.setMockInitialValues({'tohum': _tohum, 'seri': 4, 'sonGun': bugun - 1});
+    SharedPreferences.setMockInitialValues({'tohum': _tohum, 'seri': 4, 'sonGun': bugun - 1, 'dondurma': 1});
     final anahtar = GlobalKey();
     await _anaSayfayiAc(tester, anahtar);
     expect(find.text('Başla'), findsOneWidget);
@@ -161,5 +161,27 @@ void main() {
     await _cek(tester, anahtar2, 'istatistik');
     expect(find.text('6'), findsWidgets); // oyun sayısı
     await tester.pumpWidget(const SizedBox());
+  }, skip: !fontVar);
+  testWidgets('seri kutlaması: dondurma serini korudu ve yenisi kazanıldı', (tester) async {
+    await _hazirla(tester);
+    final anahtar = GlobalKey();
+    await tester.pumpWidget(_uygulama(
+      anahtar,
+      Builder(
+        builder: (context) => Zemin(
+          child: Center(
+            child: TextButton(
+              onPressed: () => seriKutlamasi(context, seri: 7, dondurma: 1, kazanildi: true, kullanilan: 1),
+              child: const Text('aç'),
+            ),
+          ),
+        ),
+      ),
+    ));
+    await tester.tap(find.text('aç'));
+    await tester.pump(); // açılış animasyonu bu karede başlar
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('7 günlük seri!'), findsOneWidget);
+    await _cek(tester, anahtar, 'seri_kutlama');
   }, skip: !fontVar);
 }

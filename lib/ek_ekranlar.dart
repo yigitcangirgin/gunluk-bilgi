@@ -5,6 +5,7 @@ extension Ayarlar on SharedPreferences {
   bool get hatirlatmaAcik => getBool('hatirlatma') ?? true;
   int get hatirlatmaDakikasi => getInt('hatirlatmaDakikasi') ?? hatirlatmaSaati * 60;
   bool get titresim => getBool('titresim') ?? true;
+  int get dondurma => getInt('dondurma') ?? 0;
   Istatistik get istatistik => Istatistik.fromJson(getString('istatistik'));
 }
 
@@ -166,6 +167,8 @@ Future<void> nasilOynanir(BuildContext context) => showDialog<void>(
             satir(Icons.today_rounded, 'Her gün $soruSayisi yeni soru. Yeni sorular gece yarısı gelir.'),
             satir(Icons.timer_rounded, 'Her soruya $soruSuresi saniye. Süre dolarsa soru boş geçer.'),
             satir(Icons.local_fire_department_rounded, 'Her gün oyna, serin büyüsün. Bir gün kaçırırsan seri sıfırlanır.'),
+            satir(Icons.ac_unit_rounded,
+                'Her $dondurmaAraligi günlük seride bir seri dondurma kazanırsın (en fazla $enFazlaDondurma). Kaçırdığın günü kapatır.'),
             satir(Icons.share_rounded, 'Bitirince sonucunu paylaş, cevapları ve kaynaklarını gör.'),
           ]),
           actions: [FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Anladım'))],
@@ -307,3 +310,29 @@ class _Cubuk extends StatelessWidget {
         ]),
       );
 }
+
+/// Seri kilometre taşı, dondurma kazanımı ya da dondurmanın seriyi kurtarması.
+Future<void> seriKutlamasi(BuildContext context,
+        {required int seri, required int dondurma, required bool kazanildi, required int kullanilan}) =>
+    showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        icon: const Icon(Icons.local_fire_department_rounded, color: _amber, size: 56),
+        title: Text('$seri günlük seri!', textAlign: TextAlign.center),
+        content: Column(mainAxisSize: MainAxisSize.min, children: [
+          if (kullanilan > 0)
+            Text(
+              kullanilan == 1
+                  ? 'Bir günü kaçırdın ama seri dondurman serini korudu.'
+                  : '$kullanilan günü kaçırdın ama seri dondurmaların serini korudu.',
+              textAlign: TextAlign.center,
+            ),
+          if (kazanildi) ...[
+            if (kullanilan > 0) const SizedBox(height: 8),
+            Text('Bir seri dondurma kazandın. Elinde $dondurma/$enFazlaDondurma var.', textAlign: TextAlign.center),
+          ],
+          if (kullanilan == 0 && !kazanildi) const Text('Harika gidiyorsun, yarın da gel!', textAlign: TextAlign.center),
+        ]),
+        actions: [FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Devam'))],
+      ),
+    );

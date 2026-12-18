@@ -142,12 +142,12 @@ class _AnaSayfaState extends State<AnaSayfa> {
         MaterialPageRoute(builder: (_) => SonucEkrani(sorular: _bugununSorulari, secimler: secimler)),
       );
 
-  int get _seri {
-    final son = _kayit?.getInt('sonGun');
-    final seri = _kayit?.getInt('seri') ?? 0;
-    // Dün ya da bugün oynamadıysa seri bozulmuştur.
-    return (son == _bugun || son == _bugun - 1) ? seri : 0;
-  }
+  int get _seri => canliSeri(
+        sonGun: _kayit?.getInt('sonGun'),
+        seri: _kayit?.getInt('seri') ?? 0,
+        dondurma: _kayit?.dondurma ?? 0,
+        bugun: _bugun,
+      );
 
   String? get _bugunkuKart => _kayit?.getInt('sonGun') == _bugun ? _kayit?.getString('kart') : null;
 
@@ -159,10 +159,12 @@ class _AnaSayfaState extends State<AnaSayfa> {
     if (secimler == null) return;
     final k = _kayit!;
     final ilkOyun = k.getInt('sonGun') == null;
-    final seri = yeniSeri(sonGun: k.getInt('sonGun'), seri: k.getInt('seri') ?? 0, bugun: _bugun);
+    final s = seriGuncelle(sonGun: k.getInt('sonGun'), seri: k.getInt('seri') ?? 0, dondurma: k.dondurma, bugun: _bugun);
+    final seri = s.seri;
     final cevaplar = [for (var i = 0; i < sorular.length; i++) secimler[i] == sorular[i].dogru];
     final kart = sonucKarti(gun: _bugun, cevaplar: cevaplar, seri: seri);
     await k.setInt('seri', seri);
+    await k.setInt('dondurma', s.dondurma);
     await k.setInt('sonGun', _bugun);
     await k.setString('kart', kart);
     await k.setStringList('secimler', [for (final s in secimler) '${s ?? -1}']);
@@ -171,6 +173,9 @@ class _AnaSayfaState extends State<AnaSayfa> {
     // İzin, oyunu bitirmiş birine sorulur: "yarın hatırlatalım mı" o an anlamlı.
     if (ilkOyun) await izinIste().catchError((Object e) => debugPrint('izin: $e'));
     _hatirlat();
+    if (mounted && (seriKutlamalari.contains(seri) || s.kazanildi || s.kullanilan > 0)) {
+      await seriKutlamasi(context, seri: seri, dondurma: s.dondurma, kazanildi: s.kazanildi, kullanilan: s.kullanilan);
+    }
     if (mounted) _cevaplariGoster(secimler);
   }
 
@@ -240,7 +245,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
                       const SizedBox(height: 8),
                       Center(child: _Etiket(metin: 'Gün #$_bugun')),
                       const SizedBox(height: 24),
-                      _SeriKarti(seri: _seri),
+                      _SeriKarti(seri: _seri, dondurma: _kayit!.dondurma),
                       const Spacer(),
                       if (kart == null) ...[
                         Text('Bugünün $soruSayisi sorusu hazır',
@@ -304,8 +309,9 @@ class _Etiket extends StatelessWidget {
 }
 
 class _SeriKarti extends StatelessWidget {
-  const _SeriKarti({required this.seri});
+  const _SeriKarti({required this.seri, required this.dondurma});
   final int seri;
+  final int dondurma;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -324,6 +330,14 @@ class _SeriKarti extends StatelessWidget {
                   style: const TextStyle(color: _beyaz, fontSize: 20, fontWeight: FontWeight.w800)),
               Text(seri > 0 ? 'Her gün oyna, seriyi bozma' : 'Bugün oyna, serini başlat',
                   style: const TextStyle(color: Colors.white70, fontSize: 14)),
+            ]),
+          ),
+          // Seri dondurmaları: dolu olanlar beyaz, boş yuvalar soluk.
+          Tooltip(
+            message: 'Seri dondurma: $dondurma/$enFazlaDondurma',
+            child: Row(children: [
+              for (var i = 0; i < enFazlaDondurma; i++)
+                Icon(Icons.ac_unit_rounded, size: 22, color: i < dondurma ? Colors.lightBlue.shade100 : Colors.white24),
             ]),
           ),
         ]),

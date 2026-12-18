@@ -34,10 +34,31 @@ void main() {
   });
 
   test('seri: dün oynadıysa artar, gün kaçarsa sıfırlanır, aynı gün sabit', () {
-    expect(yeniSeri(sonGun: null, seri: 0, bugun: 5), 1);
-    expect(yeniSeri(sonGun: 4, seri: 3, bugun: 5), 4);
-    expect(yeniSeri(sonGun: 5, seri: 4, bugun: 5), 4);
-    expect(yeniSeri(sonGun: 2, seri: 9, bugun: 5), 1);
+    int s(int? son, int seri, int bugun) => seriGuncelle(sonGun: son, seri: seri, dondurma: 0, bugun: bugun).seri;
+    expect(s(null, 0, 5), 1);
+    expect(s(4, 3, 5), 4);
+    expect(s(5, 4, 5), 4);
+    expect(s(2, 9, 5), 1);
+  });
+
+  test('seri dondurma: kaçan gün dondurmayla kapanır, 7. günde kazanılır, en fazla 2', () {
+    // 1 gün kaçtı, 1 dondurma var: seri sürer, dondurma harcanır.
+    var r = seriGuncelle(sonGun: 3, seri: 4, dondurma: 1, bugun: 5);
+    expect((r.seri, r.dondurma, r.kullanilan), (5, 0, 1));
+    // 2 gün kaçtı, 1 dondurma yetmez.
+    r = seriGuncelle(sonGun: 2, seri: 4, dondurma: 1, bugun: 5);
+    expect((r.seri, r.dondurma, r.kullanilan), (1, 1, 0));
+    // 7. gün: dondurma kazanılır.
+    r = seriGuncelle(sonGun: 4, seri: 6, dondurma: 0, bugun: 5);
+    expect((r.seri, r.dondurma, r.kazanildi), (7, 1, true));
+    // Elde 2 varken 14. gün: kazanılmaz.
+    r = seriGuncelle(sonGun: 4, seri: 13, dondurma: 2, bugun: 5);
+    expect((r.seri, r.dondurma, r.kazanildi), (14, 2, false));
+    // Oynamadan önce: kaçan gün dondurmayla kapanıyorsa seri canlı görünür.
+    expect(canliSeri(sonGun: 3, seri: 4, dondurma: 1, bugun: 5), 4);
+    expect(canliSeri(sonGun: 3, seri: 4, dondurma: 0, bugun: 5), 0);
+    expect(canliSeri(sonGun: 4, seri: 4, dondurma: 0, bugun: 5), 4);
+    expect(canliSeri(sonGun: null, seri: 0, dondurma: 0, bugun: 5), 0);
   });
 
   group('hatırlatmalar', () {
@@ -86,7 +107,7 @@ void main() {
   test('sonuç kartı', () {
     expect(
       sonucKarti(gun: 7, cevaplar: [true, false, true], seri: 2),
-      'Günlük Bilgi #7  2/3\n🟩🟥🟩\n🔥 2 günlük seri',
+      'Günlük Bilgi #7  2/3\n🟩🟥🟩\n🔥 2 günlük seri\nSen kaç yaparsın? $magazaLinki',
     );
   });
 
