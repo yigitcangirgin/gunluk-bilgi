@@ -134,4 +134,44 @@ void main() {
     expect(Istatistik.fromJson('bozuk').oyun, 0);
     expect(Istatistik.fromJson(null).oyun, 0);
   });
+
+  group('aralıklı tekrar', () {
+    final banka = [
+      for (var i = 1; i <= 6; i++)
+        Soru(id: 's$i', metin: 'q$i', secenekler: const ['a', 'b', 'c', 'd'], dogru: 0, kategori: 'k', kaynak: 'x'),
+    ];
+
+    test('yanlış ve süresi dolan soru ertesi gün 0. kutuda gelir', () {
+      final d = tekrarKaydet({}, sorular: banka.sublist(0, 3), secimler: [0, 1, null], bugun: 10);
+      expect(d, {'s2': (kutu: 0, gun: 11), 's3': (kutu: 0, gun: 11)});
+    });
+
+    test('doğru cevap kutuyu ilerletir, son kutudan sonra soru silinir', () {
+      var d = <String, ({int kutu, int gun})>{'s1': (kutu: 0, gun: 11)};
+      d = tekrarKaydet(d, sorular: [banka[0]], secimler: [0], bugun: 11);
+      expect(d['s1'], (kutu: 1, gun: 14));
+      d = tekrarKaydet({'s1': (kutu: 3, gun: 30)}, sorular: [banka[0]], secimler: [0], bugun: 30);
+      expect(d.containsKey('s1'), isFalse);
+    });
+
+    test('tekrarda yanlış yapılan soru 0. kutuya döner', () {
+      final d = tekrarKaydet({'s1': (kutu: 2, gun: 20)}, sorular: [banka[0]], secimler: [3], bugun: 20);
+      expect(d['s1'], (kutu: 0, gun: 21));
+    });
+
+    test('zamanı gelenler gün ve kimliğe göre sıralı, en fazla 5, bankada olmayan atlanır', () {
+      final d = {
+        for (var i = 1; i <= 6; i++) 's$i': (kutu: 0, gun: i == 6 ? 99 : 5 - (i % 2)),
+        'silinmis': (kutu: 0, gun: 1),
+      };
+      expect(tekrarSorulari(banka, d, 5).map((s) => s.id), ['s1', 's3', 's5', 's2', 's4']);
+    });
+
+    test('JSON gidiş-dönüş; bozuk kayıt boş sayılır', () {
+      final d = {'s1': (kutu: 2, gun: 14)};
+      expect(tekrarFromJson(tekrarJson(d)), d);
+      expect(tekrarFromJson('{bozuk'), isEmpty);
+      expect(tekrarFromJson(null), isEmpty);
+    });
+  });
 }

@@ -195,6 +195,62 @@ class Istatistik {
   }
 }
 
+/// Yanlış cevapların aralıklı tekrarı (Anki'deki Leitner kutuları). Kutu i'deki
+/// soru [tekrarAraliklari][i] gün sonra geri gelir; son kutuyu da bilen soru öğrenilmiş sayılır.
+const tekrarAraliklari = [1, 3, 7, 21];
+
+/// Bir tekrar turunda en fazla bu kadar soru.
+const enFazlaTekrar = 5;
+
+/// Soru kimliği -> (kutu, geleceği gün numarası).
+typedef TekrarDurumu = Map<String, ({int kutu, int gun})>;
+
+/// Bir turun (günlük oyun ya da tekrar) cevaplarını tekrar durumuna işler. Yanlış ya da
+/// süresi dolan soru yarın 0. kutuda gelir; tekrardaki doğru cevap kutuyu ilerletir.
+TekrarDurumu tekrarKaydet(TekrarDurumu durum,
+    {required List<Soru> sorular, required List<int?> secimler, required int bugun}) {
+  final yeni = {...durum};
+  for (var i = 0; i < sorular.length; i++) {
+    final id = sorular[i].id;
+    if (secimler[i] != sorular[i].dogru) {
+      yeni[id] = (kutu: 0, gun: bugun + tekrarAraliklari[0]);
+    } else if (yeni[id] case final eski?) {
+      final kutu = eski.kutu + 1;
+      if (kutu >= tekrarAraliklari.length) {
+        yeni.remove(id);
+      } else {
+        yeni[id] = (kutu: kutu, gun: bugun + tekrarAraliklari[kutu]);
+      }
+    }
+  }
+  return yeni;
+}
+
+/// Bugün zamanı gelen tekrar soruları: önce en eskiler, en fazla [enFazlaTekrar].
+/// Bankadan çıkarılmış sorular atlanır.
+List<Soru> tekrarSorulari(List<Soru> banka, TekrarDurumu durum, int bugun) {
+  final idIle = {for (final s in banka) s.id: s};
+  final gelenler = durum.entries.where((e) => e.value.gun <= bugun && idIle.containsKey(e.key)).toList()
+    ..sort((a, b) => a.value.gun != b.value.gun ? a.value.gun.compareTo(b.value.gun) : a.key.compareTo(b.key));
+  return [for (final e in gelenler.take(enFazlaTekrar)) idIle[e.key]!];
+}
+
+String tekrarJson(TekrarDurumu durum) =>
+    jsonEncode({for (final e in durum.entries) e.key: [e.value.kutu, e.value.gun]});
+
+/// Bozuk kayıt tekrar durumunu boşaltır; oyunu durdurmaz.
+TekrarDurumu tekrarFromJson(String? s) {
+  if (s == null) return {};
+  try {
+    return {
+      for (final e in (jsonDecode(s) as Map<String, dynamic>).entries)
+        e.key: (kutu: (e.value as List)[0] as int, gun: (e.value as List)[1] as int),
+    };
+  } on Object {
+    return {};
+  }
+}
+
 /// Paylaşılan metindeki mağaza bağlantısı. utm_source, Play Console'da
 /// paylaşımlardan gelen kurulumları ayrı gösterir.
 const magazaLinki =
