@@ -171,9 +171,11 @@ class _AnaSayfaState extends State<AnaSayfa> {
     final seri = s.seri;
     final cevaplar = [for (var i = 0; i < sorular.length; i++) secimler[i] == sorular[i].dogru];
     final kart = sonucKarti(gun: _bugun, cevaplar: cevaplar, seri: seri);
+    // Güç eski kayıtlardan hesaplanır: 'guc' yoksa eski seriden türetilir, o yüzden seri yazılmadan önce.
+    final guc = gucGuncelle(guc: k.guc, sonGun: k.getInt('sonGun'), bugun: _bugun);
     await k.setInt('seri', seri);
     await k.setInt('dondurma', s.dondurma);
-    await k.setDouble('guc', gucGuncelle(guc: k.guc, sonGun: k.getInt('sonGun'), bugun: _bugun));
+    await k.setDouble('guc', guc);
     await k.setInt('sonGun', _bugun);
     await k.setString('kart', kart);
     await k.setStringList('secimler', [for (final s in secimler) '${s ?? -1}']);

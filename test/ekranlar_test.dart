@@ -198,6 +198,24 @@ void main() {
     await tester.pumpWidget(const SizedBox());
   });
 
+  testWidgets('eski kullanıcının ilk oyunu: alışkanlık gücü eski seriden hesaplanır', (tester) async {
+    await _hazirla(tester); // sonuç ekranı açılır; test fontuyla başlık taşar
+    // Yeni sürüm: 'guc' yok. 40 günlük seri, 3 gün kaçtı, dondurma yok: oynayınca seri 1'e döner.
+    SharedPreferences.setMockInitialValues({'tohum': _tohum, 'seri': 40, 'sonGun': bugun - 4, 'dondurma': 0, 'tanitim': true});
+    await _anaSayfayiAc(tester, GlobalKey());
+    await tester.tap(find.text('Başla'));
+    await tester.pump(); // oyun ekranı açılır, sayaç ilk karede başlar
+    // Hiç cevap verilmez: her soruda süre dolar. Sayaç karelerle aktığı için saniye saniye ilerlenir.
+    for (var i = 0; i < soruSayisi * (soruSuresi + 3); i++) {
+      await tester.pump(const Duration(seconds: 1));
+    }
+    final k = await SharedPreferences.getInstance();
+    expect(k.getInt('seri'), 1);
+    final beklenen = gucGuncelle(guc: baslangicGucu(40), sonGun: bugun - 4, bugun: bugun);
+    expect(k.getDouble('guc'), closeTo(beklenen, 1e-9));
+    await tester.pumpWidget(const SizedBox());
+  }, skip: !fontVar);
+
   group('tekrar düğmesi', () {
     // Font gerekmez: yalnızca telefon boyutu, yazılar test fontuyla çizilir.
     Future<void> oynanmisGun(WidgetTester tester, {int? tekrarGun}) async {
