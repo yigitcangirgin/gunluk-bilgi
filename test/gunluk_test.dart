@@ -135,6 +135,29 @@ void main() {
     expect(Istatistik.fromJson(null).oyun, 0);
   });
 
+  group('alışkanlık gücü', () {
+    test('ilk oyun ~%5, 13 gün üst üste tam %50', () {
+      expect(gucGuncelle(guc: 0, sonGun: null, bugun: 1), closeTo(0.0519, 1e-4));
+      var g = 0.0;
+      for (var gun = 1; gun <= 13; gun++) {
+        g = gucGuncelle(guc: g, sonGun: gun == 1 ? null : gun - 1, bugun: gun);
+      }
+      expect(g, closeTo(0.5, 1e-9));
+    });
+
+    test('13 gün kaçırınca yarıya iner, seri gibi sıfırlanmaz', () {
+      expect(canliGuc(guc: 0.5, sonGun: 10, bugun: 24), closeTo(0.25, 1e-9));
+      expect(canliGuc(guc: 0.5, sonGun: 10, bugun: 11), 0.5); // dün oynadı: azalmaz
+      expect(canliGuc(guc: 0.5, sonGun: null, bugun: 11), 0);
+    });
+
+    test('aynı gün ikinci kez değişmez; eski kullanıcının başlangıcı seriden gelir', () {
+      expect(gucGuncelle(guc: 0.3, sonGun: 5, bugun: 5), 0.3);
+      expect(baslangicGucu(13), closeTo(0.5, 1e-9));
+      expect(baslangicGucu(0), 0);
+    });
+  });
+
   group('aralıklı tekrar', () {
     final banka = [
       for (var i = 1; i <= 6; i++)

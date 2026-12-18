@@ -7,6 +7,7 @@ extension Ayarlar on SharedPreferences {
   bool get titresim => getBool('titresim') ?? true;
   int get dondurma => getInt('dondurma') ?? 0;
   Istatistik get istatistik => Istatistik.fromJson(getString('istatistik'));
+  double get guc => getDouble('guc') ?? baslangicGucu(getInt('seri') ?? 0);
   TekrarDurumu get tekrar => tekrarFromJson(getString('tekrar'));
 }
 
@@ -178,9 +179,11 @@ Future<void> nasilOynanir(BuildContext context) => showDialog<void>(
     );
 
 class IstatistikEkrani extends StatelessWidget {
-  const IstatistikEkrani({super.key, required this.istatistik, required this.seri, this.bugunkuPuan});
+  const IstatistikEkrani(
+      {super.key, required this.istatistik, required this.seri, required this.gucYuzde, this.bugunkuPuan});
   final Istatistik istatistik;
   final int seri;
+  final int gucYuzde;
   final int? bugunkuPuan; // dağılımda bugünün çubuğu vurgulanır
 
   @override
@@ -209,6 +212,27 @@ class IstatistikEkrani extends StatelessWidget {
             _Sayi(deger: '%${ist.basariYuzde}', etiket: 'Doğru'),
             _Sayi(deger: '$seri', etiket: 'Seri'),
             _Sayi(deger: '${max(ist.enUzunSeri, seri)}', etiket: 'En uzun seri'),
+          ]),
+        ),
+      ),
+      _Kart(
+        baslik: 'Alışkanlık gücü',
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              Expanded(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(6),
+                  child: LinearProgressIndicator(value: gucYuzde / 100, minHeight: 10),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Text('%$gucYuzde', style: t.titleMedium?.copyWith(fontWeight: FontWeight.w800)),
+            ]),
+            const SizedBox(height: 8),
+            Text('Her oynadığın gün artar, kaçırdığın gün yavaşça azalır. Seri bozulsa da sıfırlanmaz.',
+                style: t.bodySmall),
           ]),
         ),
       ),

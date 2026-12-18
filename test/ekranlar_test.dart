@@ -156,10 +156,12 @@ void main() {
     ist = ist.ekle(sorular: sorular, secimler: _secimler(sorular), seri: 3);
     // Yeni anahtar: aynı MaterialApp yerinde kalırsa açık Ayarlar sayfası üstte kalır.
     final anahtar2 = GlobalKey();
-    await tester.pumpWidget(_uygulama(anahtar2, IstatistikEkrani(istatistik: ist, seri: 3, bugunkuPuan: 7)));
+    await tester.pumpWidget(_uygulama(anahtar2, IstatistikEkrani(istatistik: ist, seri: 3, gucYuzde: 64, bugunkuPuan: 7)));
     await tester.pump();
     await _cek(tester, anahtar2, 'istatistik');
     expect(find.text('6'), findsWidgets); // oyun sayısı
+    expect(find.text('Alışkanlık gücü'), findsOneWidget);
+    expect(find.text('%64'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   }, skip: !fontVar);
   testWidgets('seri kutlaması: dondurma serini korudu ve yenisi kazanıldı', (tester) async {
@@ -184,6 +186,17 @@ void main() {
     expect(find.text('7 günlük seri!'), findsOneWidget);
     await _cek(tester, anahtar, 'seri_kutlama');
   }, skip: !fontVar);
+
+  testWidgets('seri bozulunca ana sayfa alışkanlık gücünü gösterir', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400);
+    tester.view.devicePixelRatio = 2.625;
+    addTearDown(tester.view.reset);
+    // 4 gün kaçtı, dondurma yok: seri 0; güç 0,6 · çarpan⁴ ≈ %48.
+    SharedPreferences.setMockInitialValues({'tohum': _tohum, 'seri': 20, 'sonGun': bugun - 5, 'dondurma': 0, 'guc': 0.6});
+    await _anaSayfayiAc(tester, GlobalKey());
+    expect(find.text('Alışkanlığın %48 güçlü, kaldığın yerden devam'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
 
   group('tekrar düğmesi', () {
     // Font gerekmez: yalnızca telefon boyutu, yazılar test fontuyla çizilir.

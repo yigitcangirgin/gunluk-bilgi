@@ -149,6 +149,10 @@ class _AnaSayfaState extends State<AnaSayfa> {
         bugun: _bugun,
       );
 
+  /// Gösterilecek alışkanlık gücü, yüzde.
+  int get _gucYuzde =>
+      (canliGuc(guc: _kayit?.guc ?? 0, sonGun: _kayit?.getInt('sonGun'), bugun: _bugun) * 100).round();
+
   String? get _bugunkuKart => _kayit?.getInt('sonGun') == _bugun ? _kayit?.getString('kart') : null;
 
   Future<void> _basla() async {
@@ -165,6 +169,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
     final kart = sonucKarti(gun: _bugun, cevaplar: cevaplar, seri: seri);
     await k.setInt('seri', seri);
     await k.setInt('dondurma', s.dondurma);
+    await k.setDouble('guc', gucGuncelle(guc: k.guc, sonGun: k.getInt('sonGun'), bugun: _bugun));
     await k.setInt('sonGun', _bugun);
     await k.setString('kart', kart);
     await k.setStringList('secimler', [for (final s in secimler) '${s ?? -1}']);
@@ -214,6 +219,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
       builder: (_) => IstatistikEkrani(
         istatistik: _kayit!.istatistik,
         seri: _seri,
+        gucYuzde: _gucYuzde,
         bugunkuPuan: secimler == null ? null : [for (var i = 0; i < sorular.length; i++) secimler[i] == sorular[i].dogru].where((d) => d).length,
       ),
     ));
@@ -268,7 +274,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
                       const SizedBox(height: 8),
                       Center(child: _Etiket(metin: 'Gün #$_bugun')),
                       const SizedBox(height: 24),
-                      _SeriKarti(seri: _seri, dondurma: _kayit!.dondurma),
+                      _SeriKarti(seri: _seri, dondurma: _kayit!.dondurma, gucYuzde: _gucYuzde),
                       const Spacer(),
                       if (kart == null) ...[
                         Text('Bugünün $soruSayisi sorusu hazır',
@@ -331,9 +337,10 @@ class _Etiket extends StatelessWidget {
 }
 
 class _SeriKarti extends StatelessWidget {
-  const _SeriKarti({required this.seri, required this.dondurma});
+  const _SeriKarti({required this.seri, required this.dondurma, required this.gucYuzde});
   final int seri;
   final int dondurma;
+  final int gucYuzde;
 
   @override
   Widget build(BuildContext context) => Container(
@@ -350,7 +357,12 @@ class _SeriKarti extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('$seri günlük seri',
                   style: const TextStyle(color: _beyaz, fontSize: 20, fontWeight: FontWeight.w800)),
-              Text(seri > 0 ? 'Her gün oyna, seriyi bozma' : 'Bugün oyna, serini başlat',
+              Text(
+                  seri > 0
+                      ? 'Her gün oyna, seriyi bozma'
+                      : gucYuzde >= 10
+                          ? 'Alışkanlığın %$gucYuzde güçlü, kaldığın yerden devam'
+                          : 'Bugün oyna, serini başlat',
                   style: const TextStyle(color: Colors.white70, fontSize: 14)),
             ]),
           ),

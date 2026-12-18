@@ -195,6 +195,27 @@ class Istatistik {
   }
 }
 
+/// Alışkanlık gücü (Loop Habit Tracker'ın skoru): oynanan gün artırır, kaçırılan gün
+/// yavaşça azaltır, seri gibi sıfırlanmaz. Günlük alışkanlıkta yarılanma süresi 13 gün.
+final gucCarpani = pow(0.5, 1 / 13).toDouble();
+
+/// Oyun bitince yeni güç. Kaçırılan günler önce azaltır, bugünkü oyun ekler.
+double gucGuncelle({required double guc, required int? sonGun, required int bugun}) {
+  if (sonGun == bugun) return guc;
+  final kacan = sonGun == null ? 0 : max(0, bugun - sonGun - 1);
+  final kalan = guc * pow(gucCarpani, kacan);
+  return kalan * gucCarpani + (1 - gucCarpani);
+}
+
+/// Gösterilecek güç: bugün henüz bitmediği için yalnızca tam kaçırılmış günler azaltır.
+double canliGuc({required double guc, required int? sonGun, required int bugun}) {
+  if (sonGun == null) return 0;
+  return guc * pow(gucCarpani, max(0, bugun - sonGun - 1));
+}
+
+/// Yeni sürüme geçen kullanıcının gücü: [seri] gün üst üste oynamış gibi.
+double baslangicGucu(int seri) => 1 - pow(gucCarpani, seri).toDouble();
+
 /// Yanlış cevapların aralıklı tekrarı (Anki'deki Leitner kutuları). Kutu i'deki
 /// soru [tekrarAraliklari][i] gün sonra geri gelir; son kutuyu da bilen soru öğrenilmiş sayılır.
 const tekrarAraliklari = [1, 3, 7, 21];
