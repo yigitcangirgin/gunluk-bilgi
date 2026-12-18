@@ -184,4 +184,38 @@ void main() {
     expect(find.text('7 günlük seri!'), findsOneWidget);
     await _cek(tester, anahtar, 'seri_kutlama');
   }, skip: !fontVar);
+
+  group('tekrar düğmesi', () {
+    // Font gerekmez: yalnızca telefon boyutu, yazılar test fontuyla çizilir.
+    Future<void> oynanmisGun(WidgetTester tester, {int? tekrarGun}) async {
+      tester.view.physicalSize = const Size(1080, 2400);
+      tester.view.devicePixelRatio = 2.625;
+      addTearDown(tester.view.reset);
+      final banka = await _banka(tester);
+      final sorular = gununSorulari(banka, bugun, tohum: _tohum);
+      final secimler = _secimler(sorular);
+      SharedPreferences.setMockInitialValues({
+        'tohum': _tohum,
+        'seri': 5,
+        'sonGun': bugun,
+        'kart': 'kart',
+        'secimler': [for (final s in secimler) '$s'],
+        'tekrar': tekrarJson({banka[0].id: (kutu: 0, gun: bugun), banka[1].id: (kutu: 1, gun: bugun - 2)}),
+        'tekrarGun': ?tekrarGun,
+      });
+      await _anaSayfayiAc(tester, GlobalKey());
+    }
+
+    testWidgets('zamanı gelen yanlışlar sayıyla görünür', (tester) async {
+      await oynanmisGun(tester);
+      expect(find.text('Yanlışlarını tekrar et (2)'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    });
+
+    testWidgets('bugün tekrar yapıldıysa görünmez', (tester) async {
+      await oynanmisGun(tester, tekrarGun: bugun);
+      expect(find.textContaining('Yanlışlarını tekrar et'), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    });
+  });
 }

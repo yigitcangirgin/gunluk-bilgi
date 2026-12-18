@@ -7,6 +7,7 @@ extension Ayarlar on SharedPreferences {
   bool get titresim => getBool('titresim') ?? true;
   int get dondurma => getInt('dondurma') ?? 0;
   Istatistik get istatistik => Istatistik.fromJson(getString('istatistik'));
+  TekrarDurumu get tekrar => tekrarFromJson(getString('tekrar'));
 }
 
 /// Ayarlar ve istatistik ekranlarının ortak iskeleti: zemin, geri tuşu, başlık.

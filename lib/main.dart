@@ -169,6 +169,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
     await k.setString('kart', kart);
     await k.setStringList('secimler', [for (final s in secimler) '${s ?? -1}']);
     await k.setString('istatistik', k.istatistik.ekle(sorular: sorular, secimler: secimler, seri: seri).toJson());
+    await k.setString('tekrar', tekrarJson(tekrarKaydet(k.tekrar, sorular: sorular, secimler: secimler, bugun: _bugun)));
     setState(() {});
     // İzin, oyunu bitirmiş birine sorulur: "yarın hatırlatalım mı" o an anlamlı.
     if (ilkOyun) await izinIste().catchError((Object e) => debugPrint('izin: $e'));
@@ -177,6 +178,28 @@ class _AnaSayfaState extends State<AnaSayfa> {
       await seriKutlamasi(context, seri: seri, dondurma: s.dondurma, kazanildi: s.kazanildi, kullanilan: s.kullanilan);
     }
     if (mounted) _cevaplariGoster(secimler);
+  }
+
+  /// Bugün zamanı gelen yanlışlar; bugün tekrar turu oynandıysa boş.
+  List<Soru> get _bugununTekrarlari =>
+      _kayit!.getInt('tekrarGun') == _bugun ? const [] : tekrarSorulari(_banka!, _kayit!.tekrar, _bugun);
+
+  /// Yanlışların tekrar turu. Seriyi, istatistiği ve paylaşım kartını değiştirmez.
+  Future<void> _tekrarEt() async {
+    final tekrarlar = _bugununTekrarlari;
+    final secimler = await Navigator.of(context).push<List<int?>>(
+      MaterialPageRoute(builder: (_) => OyunEkrani(sorular: tekrarlar, titresim: _kayit!.titresim)),
+    );
+    if (secimler == null) return;
+    final k = _kayit!;
+    await k.setString('tekrar', tekrarJson(tekrarKaydet(k.tekrar, sorular: tekrarlar, secimler: secimler, bugun: _bugun)));
+    await k.setInt('tekrarGun', _bugun);
+    setState(() {});
+    if (mounted) {
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => SonucEkrani(sorular: tekrarlar, secimler: secimler)),
+      );
+    }
   }
 
   Future<void> _ayarlar() async {
@@ -262,15 +285,14 @@ class _AnaSayfaState extends State<AnaSayfa> {
                         _AnaDugme(metin: 'Sonucunu paylaş', ikon: Icons.share_rounded, onPressed: () => _paylas(kart)),
                         if (secimler != null) ...[
                           const SizedBox(height: 10),
-                          OutlinedButton(
-                            style: OutlinedButton.styleFrom(
-                              foregroundColor: _beyaz,
-                              side: const BorderSide(color: Colors.white54),
-                              minimumSize: const Size.fromHeight(52),
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                            ),
-                            onPressed: () => _cevaplariGoster(secimler),
-                            child: const Text('Cevapları gör', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+                          _IkincilDugme(metin: 'Cevapları gör', onPressed: () => _cevaplariGoster(secimler)),
+                        ],
+                        if (_bugununTekrarlari case final t when t.isNotEmpty) ...[
+                          const SizedBox(height: 10),
+                          _IkincilDugme(
+                            metin: 'Yanlışlarını tekrar et (${t.length})',
+                            ikon: Icons.replay_rounded,
+                            onPressed: _tekrarEt,
                           ),
                         ],
                         const SizedBox(height: 16),
@@ -366,6 +388,28 @@ class _AnaDugme extends StatelessWidget {
 }
 
 /// Ana sayfadaki bugünkü sonuç: puan ve 10 renkli kare.
+/// Ana düğmenin altındaki çerçeveli beyaz düğme.
+class _IkincilDugme extends StatelessWidget {
+  const _IkincilDugme({required this.metin, required this.onPressed, this.ikon});
+  final String metin;
+  final IconData? ikon;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = OutlinedButton.styleFrom(
+      foregroundColor: _beyaz,
+      side: const BorderSide(color: Colors.white54),
+      minimumSize: const Size.fromHeight(52),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+    );
+    final yazi = Text(metin, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600));
+    return ikon == null
+        ? OutlinedButton(style: style, onPressed: onPressed, child: yazi)
+        : OutlinedButton.icon(style: style, onPressed: onPressed, icon: Icon(ikon), label: yazi);
+  }
+}
+
 class _Sonuc extends StatelessWidget {
   const _Sonuc({required this.sorular, required this.secimler});
   final List<Soru> sorular;
