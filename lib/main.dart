@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/services.dart';
+import 'package:home_widget/home_widget.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -94,6 +95,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
       _kayit = kayit;
     });
     _hatirlat();
+    _widgetiYenile();
     // Kurallar ilk açılışta bir kez gösterilir; önceki sürümde oynamış olana gösterilmez.
     if (kayit.getBool('tanitim') != true && kayit.getInt('sonGun') == null && mounted) {
       await kayit.setBool('tanitim', true);
@@ -112,6 +114,8 @@ class _AnaSayfaState extends State<AnaSayfa> {
       dakika: k.hatirlatmaDakikasi % 60,
     ).catchError((Object e) => debugPrint('hatırlatma kurulamadı: $e'));
   }
+
+  void _widgetiYenile() => widgetiYenile(_kayit!).catchError((Object e) => debugPrint('widget yenilenemedi: $e'));
 
   List<Soru> get _bugununSorulari => gununSorulari(_banka!, _bugun, tohum: _kayit!.getInt('tohum')!);
 
@@ -179,6 +183,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
     // İzin, oyunu bitirmiş birine sorulur: "yarın hatırlatalım mı" o an anlamlı.
     if (ilkOyun) await izinIste().catchError((Object e) => debugPrint('izin: $e'));
     _hatirlat();
+    _widgetiYenile();
     if (mounted && (seriKutlamalari.contains(seri) || s.kazanildi || s.kullanilan > 0)) {
       await seriKutlamasi(context, seri: seri, dondurma: s.dondurma, kazanildi: s.kazanildi, kullanilan: s.kullanilan);
     }
@@ -313,6 +318,18 @@ class _AnaSayfaState extends State<AnaSayfa> {
       ),
     );
   }
+}
+
+const _widgetSinifi = 'com.mertgirgin.gunluk_bilgi.BugunWidget';
+
+/// Ana ekran widget'ına son oyunu yazar. Widget bugünün durumunu bu değerlerden kendisi
+/// hesaplar (ağ yok); gece yarıları yeniden çizilsin diye güncelleme zamanları da kurulur.
+Future<void> widgetiYenile(SharedPreferences k) async {
+  await HomeWidget.saveWidgetData<int>('sonGun', k.getInt('sonGun') ?? -1);
+  await HomeWidget.saveWidgetData<int>('seri', k.getInt('seri') ?? 0);
+  await HomeWidget.saveWidgetData<int>('dondurma', k.dondurma);
+  await HomeWidget.updateWidget(qualifiedAndroidName: _widgetSinifi);
+  await HomeWidget.scheduleWidgetUpdates(geceYarilari(DateTime.now()), qualifiedAndroidName: _widgetSinifi);
 }
 
 String _sureYazisi(Duration d) {

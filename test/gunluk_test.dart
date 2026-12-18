@@ -135,6 +135,13 @@ void main() {
     expect(Istatistik.fromJson(null).oyun, 0);
   });
 
+  test('widget güncelleme zamanları: sonraki 7 Türkiye gece yarısı (UTC 21:00)', () {
+    final z = geceYarilari(DateTime.utc(2026, 12, 18, 22, 30)); // TR 19 Aralık 01:30
+    expect(z.length, 7);
+    expect(z.first, DateTime.utc(2026, 12, 19, 21));
+    expect(z.last, DateTime.utc(2026, 12, 25, 21));
+  });
+
   group('alışkanlık gücü', () {
     test('ilk oyun ~%5, 13 gün üst üste tam %50', () {
       expect(gucGuncelle(guc: 0, sonGun: null, bugun: 1), closeTo(0.0519, 1e-4));

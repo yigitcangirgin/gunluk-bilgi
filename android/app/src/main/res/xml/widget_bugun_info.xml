@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Gece yarısı yenilemesi uygulamanın kurduğu zamanlanmış güncellemelerle olur;
+     30 dk'lık periyot yalnızca bir yedek. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:description="@string/widget_aciklama"
+    android:initialLayout="@layout/widget_bugun"
+    android:minWidth="250dp"
+    android:minHeight="110dp"
+    android:resizeMode="horizontal"
+    android:updatePeriodMillis="1800000"
+    android:widgetCategory="home_screen" />

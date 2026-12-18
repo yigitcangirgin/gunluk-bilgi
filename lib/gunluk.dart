@@ -127,6 +127,12 @@ Duration yeniSorulara(DateTime simdi) {
   return yarin.difference(utc);
 }
 
+/// Sonraki [gunSayisi] Türkiye gece yarısı (UTC). Ana ekran widget'ı bu anlarda yenilenir.
+List<DateTime> geceYarilari(DateTime simdi, {int gunSayisi = 7}) {
+  final ilk = simdi.toUtc().add(yeniSorulara(simdi));
+  return [for (var i = 0; i < gunSayisi; i++) ilk.add(Duration(days: i))];
+}
+
 /// Tüm oyunların özeti. Cihazda JSON olarak tutulur, her oyun sonunda güncellenir.
 class Istatistik {
   const Istatistik({
