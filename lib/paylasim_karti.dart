@@ -1,6 +1,8 @@
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'gunluk.dart' show uygulamaAdi;
+
 /// Instagram hikâyesi boyutu.
 const kartGenislik = 1080.0;
 const kartYukseklik = 1920.0;
@@ -27,7 +29,7 @@ Future<Uint8List> kartResmi({required int gun, required List<bool> cevaplar, req
     ui.Paint()..shader = ui.Gradient.linear(ui.Offset.zero, const ui.Offset(0, h), [_ust, _alt]),
   );
 
-  _yazi(c, 'Günlük Bilgi', 300, 96, _beyaz);
+  _yazi(c, uygulamaAdi, 300, 96, _beyaz);
   _yazi(c, '#$gun', 430, 72, _kehribar);
 
   final dogru = cevaplar.where((d) => d).length;

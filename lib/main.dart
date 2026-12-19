@@ -151,6 +151,9 @@ class _AnaSayfaState extends State<AnaSayfa> {
     ));
   }
 
+  void _yuklenemedi() => ScaffoldMessenger.of(context)
+      .showSnackBar(const SnackBar(content: Text('Bugünün soruları yüklenemedi. Uygulamayı güncellemeyi dene.')));
+
   Future<void> _cevaplariGoster(List<int?> secimler) => Navigator.of(context).push(
         MaterialPageRoute(builder: (_) => SonucEkrani(sorular: _bugununSorulari, secimler: secimler)),
       );
@@ -170,6 +173,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
 
   Future<void> _basla() async {
     final sorular = _bugununSorulari;
+    if (sorular.isEmpty) return _yuklenemedi(); // boş günde "tam puan" sayılmasın, oyun ekranı çökmesin
     final secimler = await Navigator.of(context).push<List<int?>>(
       MaterialPageRoute(builder: (_) => OyunEkrani(sorular: sorular, titresim: _kayit!.titresim, sesler: _sesler)),
     );
@@ -208,10 +212,13 @@ class _AnaSayfaState extends State<AnaSayfa> {
           dondurma: s.dondurma,
           kazanildi: s.kazanildi,
           kullanilan: s.kullanilan,
-          paylas: () => SharePlus.instance.share(ShareParams(text: seriPaylasimMetni(seri))),
+          paylas: () => guvenliPaylas(context, () => SharePlus.instance.share(ShareParams(text: seriPaylasimMetni(seri)))),
           sesler: _sesler);
     }
-    if (mounted && cevaplar.every((c) => c)) await tamPuanKutlamasi(context, paylas: () => _paylas(kart), sesler: _sesler);
+    if (mounted && cevaplar.every((c) => c)) {
+      await tamPuanKutlamasi(context,
+          soruSayisi: sorular.length, paylas: () => guvenliPaylas(context, () => _paylas(kart)), sesler: _sesler);
+    }
     if (mounted) await _cevaplariGoster(secimler);
     await _puanlamaIste(oyun: istatistik.oyun, puan: cevaplar.where((c) => c).length);
   }
@@ -236,6 +243,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
   /// Yanlışların tekrar turu. Seriyi, istatistiği ve paylaşım kartını değiştirmez.
   Future<void> _tekrarEt() async {
     final tekrarlar = _bugununTekrarlari;
+    if (tekrarlar.isEmpty) return _yuklenemedi();
     final secimler = await Navigator.of(context).push<List<int?>>(
       MaterialPageRoute(builder: (_) => OyunEkrani(sorular: tekrarlar, titresim: _kayit!.titresim, sesler: _sesler)),
     );
@@ -332,7 +340,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
                       ] else ...[
                         if (secimler != null) SonucOzeti(sorular: _bugununSorulari, secimler: secimler, acilis: _acilis, sesler: _sesler),
                         const SizedBox(height: 20),
-                        _AnaDugme(metin: 'Sonucunu paylaş', ikon: Icons.share_rounded, onPressed: () => _paylas(kart)),
+                        _AnaDugme(metin: 'Sonucunu paylaş', ikon: Icons.share_rounded, onPressed: () => guvenliPaylas(context, () => _paylas(kart))),
                         if (secimler != null) ...[
                           const SizedBox(height: 10),
                           _IkincilDugme(metin: 'Cevapları gör', onPressed: () => _cevaplariGoster(secimler)),
@@ -594,7 +602,8 @@ const _kategoriIkonu = {
 };
 
 class OyunEkrani extends StatefulWidget {
-  const OyunEkrani({super.key, required this.sorular, this.titresim = true, this.sesler});
+  const OyunEkrani({super.key, required this.sorular, this.titresim = true, this.sesler})
+      : assert(sorular.length > 0, 'oyun en az bir soruyla açılır');
   final List<Soru> sorular;
   final bool titresim;
   final Sesler? sesler; // null: sessiz (testler)

@@ -36,6 +36,12 @@ def bugun_gun() -> int:
 
 def main() -> int:
     banka = [s["id"] for s in json.loads(BANKA.read_text(encoding="utf-8"))]
+    # Takvim soruları kimlikle seçer: aynı kimlik iki soruda olursa biri hiç çıkmaz.
+    # Silinen bir sorunun kimliği de başka soruya verilmemeli: eski günler değişir.
+    yinelenen = sorted({i for i in banka if banka.count(i) > 1})
+    if yinelenen:
+        print("Bankada birden fazla kez geçen kimlikler: " + ", ".join(yinelenen))
+        return 1
     takvim = json.loads(TAKVIM.read_text(encoding="utf-8")) if TAKVIM.exists() else []
 
     if "--kontrol" in sys.argv:

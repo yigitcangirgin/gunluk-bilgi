@@ -10,6 +10,12 @@ List<Soru> _banka(int n) => [
     ];
 
 void main() {
+  test('soru bankasında her kimlik bir kez geçer (takvim kimlikle seçer)', () {
+    final ids = [for (final s in jsonDecode(File('assets/sorular.json').readAsStringSync()) as List) s['id'] as String];
+    final tekrar = [for (final id in ids.toSet()) if (ids.where((x) => x == id).length > 1) id];
+    expect(tekrar, isEmpty);
+  });
+
   test('gün numarası Türkiye gece yarısında değişir', () {
     // 14 Aralık 20:59 UTC = 23:59 TR -> hâlâ 0. gün; 21:00 UTC = 00:00 TR -> 1. gün
     expect(gunNumarasi(DateTime.utc(2026, 12, 14, 20, 59)), 0);

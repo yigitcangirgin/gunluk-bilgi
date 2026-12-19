@@ -395,8 +395,10 @@ Future<void> seriKutlamasi(BuildContext context,
     );
 }
 
-/// 10/10 yapılan gün. Paylaş, günün skorunu (meydan okumayı) paylaşır.
-Future<void> tamPuanKutlamasi(BuildContext context, {required VoidCallback paylas, Sesler? sesler}) {
+/// Tam puan yapılan gün (çoğunlukla 10/10; bankadan çıkarılan soru günü kısaltabilir).
+/// Paylaş, günün skorunu (meydan okumayı) paylaşır.
+Future<void> tamPuanKutlamasi(BuildContext context,
+    {required int soruSayisi, required VoidCallback paylas, Sesler? sesler}) {
   sesler?.cal(Ses.kutlama);
   return showDialog<void>(
     context: context,
@@ -404,7 +406,7 @@ Future<void> tamPuanKutlamasi(BuildContext context, {required VoidCallback payla
       const Positioned.fill(child: IgnorePointer(child: Konfeti())),
       AlertDialog(
         icon: const Icon(Icons.emoji_events_rounded, color: _amber, size: 56),
-        title: const Text('10/10! Kusursuz gün', textAlign: TextAlign.center),
+        title: Text('$soruSayisi/$soruSayisi! Kusursuz gün', textAlign: TextAlign.center),
         content: const Text('Bugünün bütün sorularını bildin. Arkadaşların kaç yapacak?', textAlign: TextAlign.center),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context), child: const Text('Devam')),
@@ -419,6 +421,18 @@ Future<void> tamPuanKutlamasi(BuildContext context, {required VoidCallback payla
       ),
     ]),
   );
+}
+
+/// Paylaşım penceresini açar; açılamazsa (eklenti yok, görsel üretilemedi) oyunu
+/// durdurmaz, kısa bir uyarı gösterir.
+Future<void> guvenliPaylas(BuildContext context, Future<void> Function() paylas) async {
+  final mesajci = ScaffoldMessenger.maybeOf(context);
+  try {
+    await paylas();
+  } on Object catch (e) {
+    debugPrint('paylaşım: $e');
+    mesajci?.showSnackBar(const SnackBar(content: Text('Paylaşılamadı, tekrar dene.')));
+  }
 }
 
 /// Kilometre taşı alevi: küçükten yaylanarak büyür, bir an sallanıp durur.

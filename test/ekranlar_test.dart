@@ -278,12 +278,35 @@ void main() {
 
   testWidgets('10/10 kutlaması paylaşım geri çağrısını bir kez çalıştırır', (tester) async {
     var paylasildi = 0;
-    await pencereAc(tester, (c) => tamPuanKutlamasi(c, paylas: () => paylasildi++));
+    await pencereAc(tester, (c) => tamPuanKutlamasi(c, soruSayisi: 10, paylas: () => paylasildi++));
     expect(find.text('10/10! Kusursuz gün'), findsOneWidget);
     await tester.tap(find.text('Paylaş'));
     await tester.pumpAndSettle();
     expect(paylasildi, 1);
     expect(find.text('10/10! Kusursuz gün'), findsNothing);
+  });
+
+  testWidgets('9 soruluk bir günde tam puan 9/9 diye kutlanır', (tester) async {
+    await pencereAc(tester, (c) => tamPuanKutlamasi(c, soruSayisi: 9, paylas: () {}));
+    expect(find.text('9/9! Kusursuz gün'), findsOneWidget);
+    expect(find.text('10/10! Kusursuz gün'), findsNothing);
+  });
+
+  testWidgets('paylaşım başarısız olursa çökmez, kısa bir uyarı gösterir', (tester) async {
+    await tester.pumpWidget(MaterialApp(
+      home: Scaffold(
+        body: Builder(
+          builder: (context) => TextButton(
+            onPressed: () => guvenliPaylas(context, () async => throw Exception('paylaşım yok')),
+            child: const Text('paylaş'),
+          ),
+        ),
+      ),
+    ));
+    await tester.tap(find.text('paylaş'));
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+    expect(find.text('Paylaşılamadı, tekrar dene.'), findsOneWidget);
   });
 
   testWidgets('kilometre taşında alev büyür ve kutlama sesi çalar; yalnız dondurmada sessiz', (tester) async {
@@ -306,7 +329,7 @@ void main() {
   testWidgets('10/10 kutlamasında konfeti yağar ve kutlama sesi çalar', (tester) async {
     final calinan = <Ses>[];
     final sesler = Sesler(acik: () => true, sessizMod: () async => false, calici: (s) async => calinan.add(s));
-    await pencereAc(tester, (c) => tamPuanKutlamasi(c, paylas: () {}, sesler: sesler));
+    await pencereAc(tester, (c) => tamPuanKutlamasi(c, soruSayisi: 10, paylas: () {}, sesler: sesler));
     expect(find.byType(Konfeti), findsOneWidget);
     expect(calinan, [Ses.kutlama]);
   });
