@@ -338,7 +338,11 @@ class _Cubuk extends StatelessWidget {
 
 /// Seri kilometre taşı, dondurma kazanımı ya da dondurmanın seriyi kurtarması.
 Future<void> seriKutlamasi(BuildContext context,
-        {required int seri, required int dondurma, required bool kazanildi, required int kullanilan}) =>
+        {required int seri,
+        required int dondurma,
+        required bool kazanildi,
+        required int kullanilan,
+        required VoidCallback paylas}) =>
     showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
@@ -358,6 +362,37 @@ Future<void> seriKutlamasi(BuildContext context,
           ],
           if (kullanilan == 0 && !kazanildi) const Text('Harika gidiyorsun, yarın da gel!', textAlign: TextAlign.center),
         ]),
-        actions: [FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Devam'))],
+        actions: [
+          // Paylaşım çağrısı yalnızca kilometre taşlarında; dondurma bildirimi tek başına çağırmaz.
+          if (seriKutlamalari.contains(seri))
+            TextButton(
+              onPressed: () {
+                Navigator.pop(context);
+                paylas();
+              },
+              child: const Text('Paylaş'),
+            ),
+          FilledButton(onPressed: () => Navigator.pop(context), child: const Text('Devam')),
+        ],
+      ),
+    );
+
+/// 10/10 yapılan gün. Paylaş, günün skorunu (meydan okumayı) paylaşır.
+Future<void> tamPuanKutlamasi(BuildContext context, {required VoidCallback paylas}) => showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        icon: const Icon(Icons.emoji_events_rounded, color: _amber, size: 56),
+        title: const Text('10/10! Kusursuz gün', textAlign: TextAlign.center),
+        content: const Text('Bugünün bütün sorularını bildin. Arkadaşların kaç yapacak?', textAlign: TextAlign.center),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: const Text('Devam')),
+          FilledButton(
+            onPressed: () {
+              Navigator.pop(context);
+              paylas();
+            },
+            child: const Text('Paylaş'),
+          ),
+        ],
       ),
     );

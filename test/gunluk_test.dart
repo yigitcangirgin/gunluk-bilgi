@@ -208,4 +208,8 @@ void main() {
       expect(tekrarFromJson(null), isEmpty);
     });
   });
+
+  test('seri paylaşım metni seriyi ve mağaza linkini içerir', () {
+    expect(seriPaylasimMetni(30), "Günlük Bilgi'de 30 günlük seri! 🔥\nSen de her gün 10 soruyla dene: $magazaLinki");
+  });
 }

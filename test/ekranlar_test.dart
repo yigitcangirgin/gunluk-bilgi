@@ -176,7 +176,7 @@ void main() {
         builder: (context) => Zemin(
           child: Center(
             child: TextButton(
-              onPressed: () => seriKutlamasi(context, seri: 7, dondurma: 1, kazanildi: true, kullanilan: 1),
+              onPressed: () => seriKutlamasi(context, seri: 7, dondurma: 1, kazanildi: true, kullanilan: 1, paylas: () {}),
               child: const Text('aç'),
             ),
           ),
@@ -250,5 +250,35 @@ void main() {
       expect(find.textContaining('Yanlışlarını tekrar et'), findsNothing);
       await tester.pumpWidget(const SizedBox());
     });
+  });
+
+  Future<void> pencereAc(WidgetTester tester, Future<void> Function(BuildContext) ac) async {
+    await tester.pumpWidget(MaterialApp(
+      home: Builder(builder: (context) => TextButton(onPressed: () => ac(context), child: const Text('aç'))),
+    ));
+    await tester.tap(find.text('aç'));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('seri kilometre taşında Paylaş var, yalnız dondurma kazanınca yok', (tester) async {
+    var paylasildi = 0;
+    await pencereAc(tester, (c) => seriKutlamasi(c, seri: 7, dondurma: 1, kazanildi: true, kullanilan: 0, paylas: () => paylasildi++));
+    expect(find.text('Paylaş'), findsOneWidget);
+    await tester.tap(find.text('Paylaş'));
+    await tester.pumpAndSettle();
+    expect(paylasildi, 1);
+
+    await pencereAc(tester, (c) => seriKutlamasi(c, seri: 8, dondurma: 1, kazanildi: true, kullanilan: 0, paylas: () {}));
+    expect(find.text('Paylaş'), findsNothing);
+  });
+
+  testWidgets('10/10 kutlaması paylaşım geri çağrısını bir kez çalıştırır', (tester) async {
+    var paylasildi = 0;
+    await pencereAc(tester, (c) => tamPuanKutlamasi(c, paylas: () => paylasildi++));
+    expect(find.text('10/10! Kusursuz gün'), findsOneWidget);
+    await tester.tap(find.text('Paylaş'));
+    await tester.pumpAndSettle();
+    expect(paylasildi, 1);
+    expect(find.text('10/10! Kusursuz gün'), findsNothing);
   });
 }

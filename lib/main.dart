@@ -189,8 +189,14 @@ class _AnaSayfaState extends State<AnaSayfa> {
     _hatirlat();
     _widgetiYenile();
     if (mounted && (seriKutlamalari.contains(seri) || s.kazanildi || s.kullanilan > 0)) {
-      await seriKutlamasi(context, seri: seri, dondurma: s.dondurma, kazanildi: s.kazanildi, kullanilan: s.kullanilan);
+      await seriKutlamasi(context,
+          seri: seri,
+          dondurma: s.dondurma,
+          kazanildi: s.kazanildi,
+          kullanilan: s.kullanilan,
+          paylas: () => SharePlus.instance.share(ShareParams(text: seriPaylasimMetni(seri))));
     }
+    if (mounted && cevaplar.every((c) => c)) await tamPuanKutlamasi(context, paylas: () => _paylas(kart));
     if (mounted) _cevaplariGoster(secimler);
   }
 
@@ -277,7 +283,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
                         ),
                       ),
                       const SizedBox(height: 20),
-                      Text('Günlük Bilgi',
+                      Text(uygulamaAdi,
                           textAlign: TextAlign.center,
                           style: t.displaySmall?.copyWith(color: _beyaz, fontWeight: FontWeight.w800)),
                       const SizedBox(height: 8),

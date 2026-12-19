@@ -282,6 +282,9 @@ TekrarDurumu tekrarFromJson(String? s) {
   }
 }
 
+/// Uygulamanın görünen adı; ekranda ve paylaşım metinlerinde tek kaynak.
+const uygulamaAdi = 'Günlük Bilgi';
+
 /// Paylaşılan metindeki mağaza bağlantısı. utm_source, Play Console'da
 /// paylaşımlardan gelen kurulumları ayrı gösterir.
 const magazaLinki =
@@ -291,5 +294,8 @@ const magazaLinki =
 String sonucKarti({required int gun, required List<bool> cevaplar, required int seri}) {
   final dogru = cevaplar.where((c) => c).length;
   final kutular = cevaplar.map((c) => c ? '🟩' : '🟥').join();
-  return 'Günlük Bilgi #$gun  $dogru/${cevaplar.length}\n$kutular\n🔥 $seri günlük seri\nSen kaç yaparsın? $magazaLinki';
+  return '$uygulamaAdi #$gun  $dogru/${cevaplar.length}\n$kutular\n🔥 $seri günlük seri\nSen kaç yaparsın? $magazaLinki';
 }
+
+/// Seri kilometre taşında paylaşılacak metin. Bir günün skoruna bağlı değil, düz mağaza linki taşır.
+String seriPaylasimMetni(int seri) => "$uygulamaAdi'de $seri günlük seri! 🔥\nSen de her gün 10 soruyla dene: $magazaLinki";
