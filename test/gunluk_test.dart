@@ -1,3 +1,6 @@
+import 'dart:convert';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gunluk_bilgi/gunluk.dart';
 
@@ -218,5 +221,20 @@ void main() {
     expect(puanlamaZamani(oyun: 3, puan: 6, soruldu: false), isFalse);
     expect(puanlamaZamani(oyun: 3, puan: 7, soruldu: false), isTrue);
     expect(puanlamaZamani(oyun: 5, puan: 9, soruldu: true), isFalse);
+  });
+
+  test('takvim bugünden en az 120 gün ileriyi kapsar (başa sarma yayımlanmış günleri kaydırır)', () {
+    final takvim = jsonDecode(File('assets/takvim.json').readAsStringSync()) as List;
+    expect(takvim.length, greaterThanOrEqualTo((gunNumarasi(DateTime.now()) + 120) * soruSayisi));
+  });
+
+  test('bugünün seçimleri yalnızca aynı soru setine aitse geçerli', () {
+    final sorular = _banka(3);
+    expect(gecerliSecimler(secimler: ['0', '-1', '1'], kayitliIdler: ['s0', 's1', 's2'], sorular: sorular), [0, null, 1]);
+    // eski sürümden kalan kayıt: soru kimlikleri yok
+    expect(gecerliSecimler(secimler: ['0', '-1', '1'], kayitliIdler: null, sorular: sorular), isNull);
+    // başka sette oynanmış (güncelleme ya da çıkarılan soru)
+    expect(gecerliSecimler(secimler: ['0', '-1', '1'], kayitliIdler: ['s0', 's9', 's2'], sorular: sorular), isNull);
+    expect(gecerliSecimler(secimler: null, kayitliIdler: ['s0', 's1', 's2'], sorular: sorular), isNull);
   });
 }

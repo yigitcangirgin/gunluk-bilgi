@@ -125,8 +125,11 @@ class _AnaSayfaState extends State<AnaSayfa> {
   /// Bugün verilen cevaplar; -1 süre dolduğu için boş kalan soru.
   List<int?>? get _bugununSecimleri {
     if (_kayit?.getInt('sonGun') != _bugun) return null;
-    final s = _kayit?.getStringList('secimler');
-    return s?.map((e) => e == '-1' ? null : int.parse(e)).toList();
+    return gecerliSecimler(
+      secimler: _kayit?.getStringList('secimler'),
+      kayitliIdler: _kayit?.getStringList('bugunSorular'),
+      sorular: _bugununSorulari,
+    );
   }
 
   Future<void> _paylas(String kartMetni) async {
@@ -182,6 +185,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
     await k.setInt('sonGun', _bugun);
     await k.setString('kart', kart);
     await k.setStringList('secimler', [for (final s in secimler) '${s ?? -1}']);
+    await k.setStringList('bugunSorular', [for (final s in sorular) s.id]);
     final istatistik = k.istatistik.ekle(sorular: sorular, secimler: secimler, seri: seri);
     await k.setString('istatistik', istatistik.toJson());
     await k.setString('tekrar', tekrarJson(tekrarKaydet(k.tekrar, sorular: sorular, secimler: secimler, bugun: _bugun)));

@@ -61,6 +61,19 @@ List<Soru> gununSorulari(List<Soru> banka, int gun, {required List<String> takvi
   ];
 }
 
+/// Kayıtlı bugünkü seçimler, yalnızca o seçimlerin yapıldığı soru seti bugünkü setle
+/// aynıysa (kimlik kimlik) geçerlidir. Eski sürümden kalan ya da başka sette oynanmış
+/// kayıtta null döner; ekran o zaman yalnızca kayıtlı paylaşım metnini kullanır.
+List<int?>? gecerliSecimler(
+    {required List<String>? secimler, required List<String>? kayitliIdler, required List<Soru> sorular}) {
+  if (secimler == null || kayitliIdler == null || secimler.length != sorular.length) return null;
+  if (kayitliIdler.length != sorular.length) return null;
+  for (var i = 0; i < sorular.length; i++) {
+    if (kayitliIdler[i] != sorular[i].id) return null;
+  }
+  return [for (final s in secimler) s == '-1' ? null : int.tryParse(s)];
+}
+
 /// Aynı anda en fazla bu kadar seri dondurma birikir.
 const enFazlaDondurma = 2;
 

@@ -117,6 +117,7 @@ void main() {
       'sonGun': bugun,
       'kart': sonucKarti(gun: bugun, cevaplar: cevaplar, seri: 5),
       'secimler': [for (final s in secimler) '$s'],
+      'bugunSorular': [for (final s in sorular) s.id],
     });
     final anahtar = GlobalKey();
     await _anaSayfayiAc(tester, anahtar);
@@ -233,6 +234,7 @@ void main() {
         'sonGun': bugun,
         'kart': 'kart',
         'secimler': [for (final s in secimler) '$s'],
+        'bugunSorular': [for (final s in sorular) s.id],
         'tekrar': tekrarJson({banka[0].id: (kutu: 0, gun: bugun), banka[1].id: (kutu: 1, gun: bugun - 2)}),
         'tekrarGun': ?tekrarGun,
       });
