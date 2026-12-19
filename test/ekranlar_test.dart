@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:gunluk_bilgi/gunluk.dart';
 import 'package:gunluk_bilgi/main.dart';
+import 'package:gunluk_bilgi/ses.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -282,5 +283,30 @@ void main() {
     await tester.pumpAndSettle();
     expect(paylasildi, 1);
     expect(find.text('10/10! Kusursuz gün'), findsNothing);
+  });
+
+  testWidgets('yanlış şık sarsılır ve sesi çalar, doğru şık doğru sesini çalar', (tester) async {
+    tester.view.physicalSize = const Size(1080, 2400); // telefon boyutu
+    tester.view.devicePixelRatio = 2.625;
+    addTearDown(tester.view.reset);
+    final calinan = <Ses>[];
+    final sesler = Sesler(acik: () => true, sessizMod: () async => false, calici: (s) async => calinan.add(s));
+    const soru = Soru(id: 'x', metin: 'Soru?', secenekler: ['Bir', 'İki', 'Üç', 'Dört'], dogru: 0, kategori: 'Bilim', kaynak: '');
+    await tester.pumpWidget(MaterialApp(home: OyunEkrani(sorular: const [soru, soru], titresim: false, sesler: sesler)));
+    // İki şık da seçilince aynı oranda büyür; sarsıntı ikisinin hizasını bozar.
+    double kayma() => tester.getTopLeft(find.text('İki')).dx - tester.getTopLeft(find.text('Bir')).dx;
+    await tester.tap(find.text('İki'));
+    await tester.pump(const Duration(milliseconds: 200));
+    await tester.pump(const Duration(milliseconds: 60));
+    expect(kayma().abs(), greaterThan(1)); // sarsılıyor
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(kayma(), closeTo(0, 0.01)); // yerine döndü
+    expect(calinan, [Ses.yanlis]);
+
+    await tester.pump(const Duration(seconds: 1)); // sonraki soru
+    await tester.tap(find.text('Bir'));
+    await tester.pump();
+    expect(calinan, [Ses.yanlis, Ses.dogru]);
+    await tester.pump(const Duration(seconds: 1));
   });
 }

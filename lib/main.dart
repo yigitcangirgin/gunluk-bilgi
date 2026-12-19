@@ -13,6 +13,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'gunluk.dart';
 import 'hatirlatma.dart';
 import 'paylasim_karti.dart';
+import 'ses.dart';
 
 part 'ek_ekranlar.dart';
 
@@ -71,6 +72,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
   SharedPreferences? _kayit;
   final _bugun = gunNumarasi(DateTime.now());
   Timer? _geriSayim; // oynandıysa "yeni sorulara" sayacını her saniye yeniler
+  late final _sesler = Sesler(acik: () => _kayit?.ses ?? true);
 
   @override
   void initState() {
@@ -168,7 +170,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
   Future<void> _basla() async {
     final sorular = _bugununSorulari;
     final secimler = await Navigator.of(context).push<List<int?>>(
-      MaterialPageRoute(builder: (_) => OyunEkrani(sorular: sorular, titresim: _kayit!.titresim)),
+      MaterialPageRoute(builder: (_) => OyunEkrani(sorular: sorular, titresim: _kayit!.titresim, sesler: _sesler)),
     );
     if (secimler == null) return;
     final k = _kayit!;
@@ -228,7 +230,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
   Future<void> _tekrarEt() async {
     final tekrarlar = _bugununTekrarlari;
     final secimler = await Navigator.of(context).push<List<int?>>(
-      MaterialPageRoute(builder: (_) => OyunEkrani(sorular: tekrarlar, titresim: _kayit!.titresim)),
+      MaterialPageRoute(builder: (_) => OyunEkrani(sorular: tekrarlar, titresim: _kayit!.titresim, sesler: _sesler)),
     );
     if (secimler == null) return;
     final k = _kayit!;
@@ -509,9 +511,10 @@ const _kategoriIkonu = {
 };
 
 class OyunEkrani extends StatefulWidget {
-  const OyunEkrani({super.key, required this.sorular, this.titresim = true});
+  const OyunEkrani({super.key, required this.sorular, this.titresim = true, this.sesler});
   final List<Soru> sorular;
   final bool titresim;
+  final Sesler? sesler; // null: sessiz (testler)
 
   @override
   State<OyunEkrani> createState() => _OyunEkraniState();
@@ -553,6 +556,7 @@ class _OyunEkraniState extends State<OyunEkrani> with SingleTickerProviderStateM
     if (_kritik && _kalan < _sonTik) {
       _sonTik = _kalan;
       if (widget.titresim) HapticFeedback.selectionClick();
+      widget.sesler?.cal(Ses.tik);
     }
   }
 
@@ -565,6 +569,7 @@ class _OyunEkraniState extends State<OyunEkrani> with SingleTickerProviderStateM
       _secilen = secim;
     });
     final soru = widget.sorular[_cevaplar.length];
+    widget.sesler?.cal(secim == soru.dogru ? Ses.dogru : Ses.yanlis);
     if (widget.titresim) {
       if (secim == soru.dogru) {
         HapticFeedback.lightImpact();
@@ -767,7 +772,7 @@ class _Secenek extends StatelessWidget {
       _Durum.soluk => (Colors.white.withValues(alpha: 0.55), _koyu.withValues(alpha: 0.6), _koyu.withValues(alpha: 0.08)),
       _Durum.bekliyor => (_beyaz, _koyu, _koyu.withValues(alpha: 0.1)),
     };
-    return AnimatedScale(
+    final kutu = AnimatedScale(
       scale: durum == _Durum.dogru || durum == _Durum.yanlis ? 1.03 : 1,
       duration: const Duration(milliseconds: 180),
       child: Material(
@@ -799,6 +804,17 @@ class _Secenek extends StatelessWidget {
           ),
         ),
       ),
+    );
+    // Yanlış seçilen şık bir kez "hayır" der gibi sarsılır; animasyonları kapatan kullanıcıda sabit kalır.
+    if (durum != _Durum.yanlis || MediaQuery.disableAnimationsOf(context)) return kutu;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 420),
+      builder: (context, t, child) => Transform.translate(
+        offset: Offset(10 * sin(t * pi * 6) * (1 - t), 0),
+        child: child,
+      ),
+      child: kutu,
     );
   }
 }

@@ -5,6 +5,7 @@ extension Ayarlar on SharedPreferences {
   bool get hatirlatmaAcik => getBool('hatirlatma') ?? true;
   int get hatirlatmaDakikasi => getInt('hatirlatmaDakikasi') ?? hatirlatmaSaati * 60;
   bool get titresim => getBool('titresim') ?? true;
+  bool get ses => getBool('ses') ?? true;
   int get dondurma => getInt('dondurma') ?? 0;
   Istatistik get istatistik => Istatistik.fromJson(getString('istatistik'));
   double get guc => getDouble('guc') ?? baslangicGucu(getInt('seri') ?? 0);
@@ -109,6 +110,16 @@ class _AyarlarEkraniState extends State<AyarlarEkrani> {
             title: const Text('Hatırlatma saati'),
             trailing: Text(saat, style: Theme.of(context).textTheme.titleMedium),
             onTap: _saatSec,
+          ),
+          SwitchListTile(
+            secondary: const Icon(Icons.volume_up_rounded),
+            title: const Text('Ses'),
+            subtitle: const Text('Ses efektleri; telefon sessizdeyken çalmaz'),
+            value: _k.ses,
+            onChanged: (v) async {
+              await _k.setBool('ses', v);
+              setState(() {});
+            },
           ),
           SwitchListTile(
             secondary: const Icon(Icons.vibration_rounded),
