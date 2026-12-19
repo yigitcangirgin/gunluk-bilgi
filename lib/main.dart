@@ -208,9 +208,10 @@ class _AnaSayfaState extends State<AnaSayfa> {
           dondurma: s.dondurma,
           kazanildi: s.kazanildi,
           kullanilan: s.kullanilan,
-          paylas: () => SharePlus.instance.share(ShareParams(text: seriPaylasimMetni(seri))));
+          paylas: () => SharePlus.instance.share(ShareParams(text: seriPaylasimMetni(seri))),
+          sesler: _sesler);
     }
-    if (mounted && cevaplar.every((c) => c)) await tamPuanKutlamasi(context, paylas: () => _paylas(kart));
+    if (mounted && cevaplar.every((c) => c)) await tamPuanKutlamasi(context, paylas: () => _paylas(kart), sesler: _sesler);
     if (mounted) await _cevaplariGoster(secimler);
     await _puanlamaIste(oyun: istatistik.oyun, puan: cevaplar.where((c) => c).length);
   }

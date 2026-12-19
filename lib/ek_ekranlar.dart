@@ -353,11 +353,17 @@ Future<void> seriKutlamasi(BuildContext context,
         required int dondurma,
         required bool kazanildi,
         required int kullanilan,
-        required VoidCallback paylas}) =>
-    showDialog<void>(
-      context: context,
-      builder: (context) => AlertDialog(
-        icon: const Icon(Icons.local_fire_department_rounded, color: _amber, size: 56),
+        required VoidCallback paylas,
+        Sesler? sesler}) {
+  final kilometreTasi = seriKutlamalari.contains(seri);
+  // Büyük kutlama yalnızca kilometre taşlarına saklanır; her gün olursa sıradanlaşır.
+  if (kilometreTasi) sesler?.cal(Ses.kutlama);
+  return showDialog<void>(
+    context: context,
+    builder: (context) => AlertDialog(
+      icon: kilometreTasi
+          ? const BuyuyenAlev()
+          : const Icon(Icons.local_fire_department_rounded, color: _amber, size: 56),
         title: Text('$seri günlük seri!', textAlign: TextAlign.center),
         content: Column(mainAxisSize: MainAxisSize.min, children: [
           if (kullanilan > 0)
@@ -375,7 +381,7 @@ Future<void> seriKutlamasi(BuildContext context,
         ]),
         actions: [
           // Paylaşım çağrısı yalnızca kilometre taşlarında; dondurma bildirimi tek başına çağırmaz.
-          if (seriKutlamalari.contains(seri))
+          if (kilometreTasi)
             TextButton(
               onPressed: () {
                 Navigator.pop(context);
@@ -387,11 +393,16 @@ Future<void> seriKutlamasi(BuildContext context,
         ],
       ),
     );
+}
 
 /// 10/10 yapılan gün. Paylaş, günün skorunu (meydan okumayı) paylaşır.
-Future<void> tamPuanKutlamasi(BuildContext context, {required VoidCallback paylas}) => showDialog<void>(
-      context: context,
-      builder: (context) => AlertDialog(
+Future<void> tamPuanKutlamasi(BuildContext context, {required VoidCallback paylas, Sesler? sesler}) {
+  sesler?.cal(Ses.kutlama);
+  return showDialog<void>(
+    context: context,
+    builder: (context) => Stack(fit: StackFit.expand, children: [
+      const Positioned.fill(child: IgnorePointer(child: Konfeti())),
+      AlertDialog(
         icon: const Icon(Icons.emoji_events_rounded, color: _amber, size: 56),
         title: const Text('10/10! Kusursuz gün', textAlign: TextAlign.center),
         content: const Text('Bugünün bütün sorularını bildin. Arkadaşların kaç yapacak?', textAlign: TextAlign.center),
@@ -406,4 +417,108 @@ Future<void> tamPuanKutlamasi(BuildContext context, {required VoidCallback payla
           ),
         ],
       ),
+    ]),
+  );
+}
+
+/// Kilometre taşı alevi: küçükten yaylanarak büyür, bir an sallanıp durur.
+/// Sonsuz döngü yok; animasyonları kapatan kullanıcıda sabit simgedir.
+class BuyuyenAlev extends StatelessWidget {
+  const BuyuyenAlev({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    const alev = Icon(Icons.local_fire_department_rounded, color: _amber, size: 72);
+    if (MediaQuery.disableAnimationsOf(context)) return alev;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 1100),
+      builder: (context, t, child) => Transform.rotate(
+        angle: 0.12 * sin(t * pi * 5) * (1 - t),
+        child: Transform.scale(scale: 0.25 + 0.75 * Curves.elasticOut.transform(t), child: child),
+      ),
+      child: alev,
     );
+  }
+}
+
+/// 10/10 kutlamasında ekranın üstünden bir kez yağan konfeti.
+class Konfeti extends StatefulWidget {
+  const Konfeti({super.key});
+
+  @override
+  State<Konfeti> createState() => _KonfetiState();
+}
+
+class _KonfetiState extends State<Konfeti> with SingleTickerProviderStateMixin {
+  late final AnimationController _a = AnimationController(vsync: this, duration: const Duration(milliseconds: 2600));
+  final _parcalar = _KonfetiParcasi.uret(70);
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!MediaQuery.disableAnimationsOf(context) && !_a.isAnimating && _a.value == 0) _a.forward();
+  }
+
+  @override
+  void dispose() {
+    _a.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (MediaQuery.disableAnimationsOf(context)) return const SizedBox.shrink();
+    return CustomPaint(painter: _KonfetiBoyaci(_a, _parcalar));
+  }
+}
+
+class _KonfetiParcasi {
+  _KonfetiParcasi(this.x, this.gecikme, this.hiz, this.salinim, this.donus, this.renk);
+  final double x, gecikme, hiz, salinim, donus; // x: 0..1 genişlik; hiz: ekran/süre
+  final Color renk;
+
+  static const _renkler = [_amber, _yesil, Color(0xFF42A5F5), Color(0xFFEC407A), _beyaz];
+
+  static List<_KonfetiParcasi> uret(int n) {
+    final r = Random(7);
+    return [
+      for (var i = 0; i < n; i++)
+        _KonfetiParcasi(
+          r.nextDouble(),
+          r.nextDouble() * 0.35,
+          0.9 + r.nextDouble() * 0.7,
+          r.nextDouble() * 2 * pi,
+          (r.nextDouble() - 0.5) * 14,
+          _renkler[i % _renkler.length],
+        ),
+    ];
+  }
+}
+
+class _KonfetiBoyaci extends CustomPainter {
+  _KonfetiBoyaci(this.a, this.parcalar) : super(repaint: a);
+  final Animation<double> a;
+  final List<_KonfetiParcasi> parcalar;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final boya = Paint();
+    for (final p in parcalar) {
+      final t = ((a.value - p.gecikme) / (1 - p.gecikme)).clamp(0.0, 1.0);
+      if (t == 0 || t == 1) continue;
+      final y = -20 + (size.height + 40) * t * t * p.hiz; // yerçekimiyle hızlanır
+      final x = p.x * size.width + 18 * sin(p.salinim + t * 9);
+      boya.color = p.renk.withValues(alpha: t > 0.8 ? (1 - t) * 5 : 1);
+      canvas
+        ..save()
+        ..translate(x, y)
+        ..rotate(p.donus * t)
+        ..drawRect(const Rect.fromLTWH(-4, -2.5, 8, 5), boya)
+        ..restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(_KonfetiBoyaci eski) => false;
+}

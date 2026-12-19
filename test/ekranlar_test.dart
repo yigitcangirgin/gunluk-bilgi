@@ -286,6 +286,31 @@ void main() {
     expect(find.text('10/10! Kusursuz gün'), findsNothing);
   });
 
+  testWidgets('kilometre taşında alev büyür ve kutlama sesi çalar; yalnız dondurmada sessiz', (tester) async {
+    final calinan = <Ses>[];
+    final sesler = Sesler(acik: () => true, sessizMod: () async => false, calici: (s) async => calinan.add(s));
+    await pencereAc(tester,
+        (c) => seriKutlamasi(c, seri: 30, dondurma: 1, kazanildi: false, kullanilan: 0, paylas: () {}, sesler: sesler));
+    expect(find.byType(BuyuyenAlev), findsOneWidget);
+    expect(calinan, [Ses.kutlama]);
+    await tester.tap(find.text('Devam'));
+    await tester.pumpAndSettle();
+
+    calinan.clear();
+    await pencereAc(tester,
+        (c) => seriKutlamasi(c, seri: 8, dondurma: 1, kazanildi: true, kullanilan: 0, paylas: () {}, sesler: sesler));
+    expect(find.byType(BuyuyenAlev), findsNothing);
+    expect(calinan, isEmpty);
+  });
+
+  testWidgets('10/10 kutlamasında konfeti yağar ve kutlama sesi çalar', (tester) async {
+    final calinan = <Ses>[];
+    final sesler = Sesler(acik: () => true, sessizMod: () async => false, calici: (s) async => calinan.add(s));
+    await pencereAc(tester, (c) => tamPuanKutlamasi(c, paylas: () {}, sesler: sesler));
+    expect(find.byType(Konfeti), findsOneWidget);
+    expect(calinan, [Ses.kutlama]);
+  });
+
   testWidgets('yanlış şık sarsılır ve sesi çalar, doğru şık doğru sesini çalar', (tester) async {
     tester.view.physicalSize = const Size(1080, 2400); // telefon boyutu
     tester.view.devicePixelRatio = 2.625;
