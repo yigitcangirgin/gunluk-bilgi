@@ -73,6 +73,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
   final _bugun = gunNumarasi(DateTime.now());
   Timer? _geriSayim; // oynandıysa "yeni sorulara" sayacını her saniye yeniler
   late final _sesler = Sesler(acik: () => _kayit?.ses ?? true);
+  bool _acilis = false; // oyun yeni bitti: sonuç kareleri açılarak gösterilir
 
   @override
   void initState() {
@@ -191,7 +192,12 @@ class _AnaSayfaState extends State<AnaSayfa> {
     final istatistik = k.istatistik.ekle(sorular: sorular, secimler: secimler, seri: seri);
     await k.setString('istatistik', istatistik.toJson());
     await k.setString('tekrar', tekrarJson(tekrarKaydet(k.tekrar, sorular: sorular, secimler: secimler, bugun: _bugun)));
-    setState(() {});
+    setState(() => _acilis = true);
+    // Kutlamalar ve cevaplar, sonuç kareleri açıldıktan sonra gelir.
+    if (mounted && !MediaQuery.disableAnimationsOf(context)) {
+      await Future<void>.delayed(SonucOzeti.acilisSuresi(sorular.length) + const Duration(milliseconds: 400));
+    }
+    _acilis = false; // sonraki çizimler sonucu sabit gösterir (açılış tekrarlanmaz)
     // İzin, oyunu bitirmiş birine sorulur: "yarın hatırlatalım mı" o an anlamlı.
     if (ilkOyun) await izinIste().catchError((Object e) => debugPrint('izin: $e'));
     _hatirlat();
@@ -323,7 +329,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
                         const SizedBox(height: 20),
                         _AnaDugme(metin: 'Başla', ikon: Icons.play_arrow_rounded, onPressed: _basla),
                       ] else ...[
-                        if (secimler != null) _Sonuc(sorular: _bugununSorulari, secimler: secimler),
+                        if (secimler != null) SonucOzeti(sorular: _bugununSorulari, secimler: secimler, acilis: _acilis, sesler: _sesler),
                         const SizedBox(height: 20),
                         _AnaDugme(metin: 'Sonucunu paylaş', ikon: Icons.share_rounded, onPressed: () => _paylas(kart)),
                         if (secimler != null) ...[
@@ -448,7 +454,6 @@ class _AnaDugme extends StatelessWidget {
       );
 }
 
-/// Ana sayfadaki bugünkü sonuç: puan ve 10 renkli kare.
 /// Ana düğmenin altındaki çerçeveli beyaz düğme.
 class _IkincilDugme extends StatelessWidget {
   const _IkincilDugme({required this.metin, required this.onPressed, this.ikon});
@@ -471,32 +476,109 @@ class _IkincilDugme extends StatelessWidget {
   }
 }
 
-class _Sonuc extends StatelessWidget {
-  const _Sonuc({required this.sorular, required this.secimler});
+/// Ana sayfadaki bugünkü sonuç: puan ve renkli kareler. [acilis] doğruysa (oyun yeni
+/// bittiyse) kareler sırayla dönerek açılır, puan sayar ve her kare kısa bir ses çalar.
+class SonucOzeti extends StatefulWidget {
+  const SonucOzeti({super.key, required this.sorular, required this.secimler, this.acilis = false, this.sesler});
   final List<Soru> sorular;
   final List<int?> secimler;
+  final bool acilis;
+  final Sesler? sesler;
+
+  static const _aralik = Duration(milliseconds: 130); // kareler arası
+  static const _donus = Duration(milliseconds: 260); // bir karenin dönüşü
+
+  /// [n] karenin tamamen açılma süresi; ana sayfa kutlamaları bundan sonra gösterir.
+  static Duration acilisSuresi(int n) => _aralik * (n - 1) + _donus;
+
+  @override
+  State<SonucOzeti> createState() => _SonucOzetiState();
+}
+
+class _SonucOzetiState extends State<SonucOzeti> with SingleTickerProviderStateMixin {
+  late final AnimationController _a = AnimationController(
+    vsync: this,
+    duration: SonucOzeti.acilisSuresi(widget.sorular.length),
+    value: widget.acilis ? 0 : 1,
+  )..addListener(_sesCal);
+  int _calinan = 0; // sesi çalınmış kare sayısı
+
+  List<bool> get _dogru => [for (var i = 0; i < widget.sorular.length; i++) widget.secimler[i] == widget.sorular[i].dogru];
+
+  /// i. karenin dönüş ilerlemesi (0..1).
+  double _donus(int i) {
+    final gecen = _a.value * _a.duration!.inMicroseconds - SonucOzeti._aralik.inMicroseconds * i;
+    return (gecen / SonucOzeti._donus.inMicroseconds).clamp(0, 1).toDouble();
+  }
+
+  void _sesCal() {
+    // Kare yarı yolda (kenarı görünürken) rengini alır; ses de o an çalar.
+    while (_calinan < widget.sorular.length && _donus(_calinan) >= 0.5) {
+      widget.sesler?.cal(_dogru[_calinan] ? Ses.kutuDogru : Ses.kutuYanlis);
+      _calinan++;
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.acilis) {
+      _calinan = 0;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        if (MediaQuery.disableAnimationsOf(context)) {
+          _a.value = 1;
+          _calinan = widget.sorular.length;
+        } else {
+          _a.forward();
+        }
+      });
+    } else {
+      _calinan = widget.sorular.length;
+    }
+  }
+
+  @override
+  void dispose() {
+    _a.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final dogru = [for (var i = 0; i < sorular.length; i++) secimler[i] == sorular[i].dogru];
-    return Column(children: [
-      Text('${dogru.where((d) => d).length}/${sorular.length}',
-          style: const TextStyle(color: _beyaz, fontSize: 56, fontWeight: FontWeight.w900)),
-      const SizedBox(height: 8),
-      Wrap(
-        alignment: WrapAlignment.center,
-        spacing: 8,
-        runSpacing: 8,
-        children: [
-          for (final d in dogru)
-            Container(
-              width: 26,
-              height: 26,
-              decoration: BoxDecoration(color: d ? _yesil : _kirmizi, borderRadius: BorderRadius.circular(6)),
-            ),
-        ],
-      ),
-    ]);
+    final dogru = _dogru;
+    return AnimatedBuilder(
+      animation: _a,
+      builder: (context, _) {
+        final acilan = [for (var i = 0; i < dogru.length; i++) _donus(i) >= 0.5];
+        final puan = [for (var i = 0; i < dogru.length; i++) acilan[i] && dogru[i]].where((d) => d).length;
+        return Column(children: [
+          Text('$puan/${dogru.length}', style: const TextStyle(color: _beyaz, fontSize: 56, fontWeight: FontWeight.w900)),
+          const SizedBox(height: 8),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (var i = 0; i < dogru.length; i++)
+                Transform(
+                  alignment: Alignment.center,
+                  // 0→0,5: yüzü dönerek kaybolur; 0,5→1: renkli yüzü geri döner.
+                  transform: Matrix4.identity()..rotateX(pi * (_donus(i) < 0.5 ? _donus(i) : 1 - _donus(i))),
+                  child: Container(
+                    width: 26,
+                    height: 26,
+                    decoration: BoxDecoration(
+                      color: !acilan[i] ? Colors.white24 : (dogru[i] ? _yesil : _kirmizi),
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ]);
+      },
+    );
   }
 }
 

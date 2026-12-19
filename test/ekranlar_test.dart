@@ -218,6 +218,7 @@ void main() {
     expect(k.getInt('seri'), 1);
     final beklenen = gucGuncelle(guc: baslangicGucu(40), sonGun: bugun - 4, bugun: bugun);
     expect(k.getDouble('guc'), closeTo(beklenen, 1e-9));
+    await tester.pump(const Duration(seconds: 2)); // sonuç kareleri açılırken bekleyen süre
     await tester.pumpWidget(const SizedBox());
   }, skip: !fontVar);
 
@@ -308,5 +309,38 @@ void main() {
     await tester.pump();
     expect(calinan, [Ses.yanlis, Ses.dogru]);
     await tester.pump(const Duration(seconds: 1));
+  });
+
+  group('sonucun açılışı', () {
+    final sorular = [
+      for (var i = 0; i < 10; i++)
+        Soru(id: 'q$i', metin: 'q', secenekler: const ['a', 'b'], dogru: 0, kategori: 'k', kaynak: ''),
+    ];
+    final secimler = [for (var i = 0; i < 10; i++) i % 3 == 2 ? 1 : 0]; // 7/10
+
+    testWidgets('kutular sırayla açılır, puan sayar, her kutu sesini çalar', (tester) async {
+      final calinan = <Ses>[];
+      final sesler = Sesler(acik: () => true, sessizMod: () async => false, calici: (s) async => calinan.add(s));
+      await tester.pumpWidget(MaterialApp(
+        home: Scaffold(body: SonucOzeti(sorular: sorular, secimler: secimler, acilis: true, sesler: sesler)),
+      ));
+      expect(find.text('0/10'), findsOneWidget);
+      await tester.pump(SonucOzeti.acilisSuresi(10) ~/ 2);
+      expect(find.text('7/10'), findsNothing);
+      await tester.pump(SonucOzeti.acilisSuresi(10));
+      expect(find.text('7/10'), findsOneWidget);
+      expect(calinan, [for (var i = 0; i < 10; i++) i % 3 == 2 ? Ses.kutuYanlis : Ses.kutuDogru]);
+    });
+
+    testWidgets('açılış yoksa sonuç hemen ve sessiz görünür', (tester) async {
+      final calinan = <Ses>[];
+      final sesler = Sesler(acik: () => true, sessizMod: () async => false, calici: (s) async => calinan.add(s));
+      await tester.pumpWidget(MaterialApp(
+        home: Scaffold(body: SonucOzeti(sorular: sorular, secimler: secimler, sesler: sesler)),
+      ));
+      expect(find.text('7/10'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 3));
+      expect(calinan, isEmpty);
+    });
   });
 }
