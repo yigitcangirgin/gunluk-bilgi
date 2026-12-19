@@ -13,7 +13,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _fontlar = 'C:/Windows/Fonts';
-const _tohum = 7;
 
 Future<void> _fontYukle(String aile, List<String> dosyalar) async {
   final l = FontLoader(aile);
@@ -33,6 +32,11 @@ Future<void> _hazirla(WidgetTester tester) async {
   addTearDown(() => debugDisableShadows = true);
   addTearDown(tester.view.reset);
 }
+
+// Diskten okunur: rootBundle önbelleği önceki testin sahte saatinde kalan yüklemeyi
+// döndürüp testi kilitleyebiliyor.
+Future<List<String>> _takvim(WidgetTester tester) async =>
+    List<String>.from(jsonDecode(File('assets/takvim.json').readAsStringSync()) as List);
 
 // 50 KB üstü dosyayı Flutter ayrı isolate'te okur; sahte saatte bitmez, gerçek saatte oku.
 Future<List<Soru>> _banka(WidgetTester tester) async {
@@ -95,7 +99,7 @@ void main() {
 
   testWidgets('ana sayfa: oynamadan önce', (tester) async {
     await _hazirla(tester);
-    SharedPreferences.setMockInitialValues({'tohum': _tohum, 'seri': 4, 'sonGun': bugun - 1, 'dondurma': 1});
+    SharedPreferences.setMockInitialValues({'seri': 4, 'sonGun': bugun - 1, 'dondurma': 1});
     final anahtar = GlobalKey();
     await _anaSayfayiAc(tester, anahtar);
     expect(find.text('Başla'), findsOneWidget);
@@ -105,11 +109,10 @@ void main() {
 
   testWidgets('ana sayfa: oynadıktan sonra ve cevaplar', (tester) async {
     await _hazirla(tester);
-    final sorular = gununSorulari(await _banka(tester), bugun, tohum: _tohum);
+    final sorular = gununSorulari(await _banka(tester), bugun, takvim: await _takvim(tester));
     final secimler = _secimler(sorular);
     final cevaplar = [for (var i = 0; i < sorular.length; i++) secimler[i] == sorular[i].dogru];
     SharedPreferences.setMockInitialValues({
-      'tohum': _tohum,
       'seri': 5,
       'sonGun': bugun,
       'kart': sonucKarti(gun: bugun, cevaplar: cevaplar, seri: 5),
@@ -127,7 +130,7 @@ void main() {
   }, skip: !fontVar);
   testWidgets('ayarlar, istatistikler ve ilk açılış tanıtımı', (tester) async {
     await _hazirla(tester);
-    SharedPreferences.setMockInitialValues({'tohum': _tohum});
+    SharedPreferences.setMockInitialValues({});
     final anahtar = GlobalKey();
     await _anaSayfayiAc(tester, anahtar);
     await tester.pump(const Duration(milliseconds: 400)); // pencere açılış animasyonu
@@ -147,10 +150,10 @@ void main() {
     expect(kayit!.titresim, isFalse);
 
     final banka = await _banka(tester);
-    final sorular = gununSorulari(banka, bugun, tohum: _tohum);
+    final sorular = gununSorulari(banka, bugun, takvim: await _takvim(tester));
     var ist = const Istatistik();
     for (final (i, seri) in [(0, 1), (1, 2), (2, 3), (3, 1), (4, 2)]) {
-      final s = gununSorulari(banka, bugun - 10 + i, tohum: _tohum);
+      final s = gununSorulari(banka, bugun - 10 + i, takvim: await _takvim(tester));
       ist = ist.ekle(sorular: s, secimler: [for (var j = 0; j < s.length; j++) j < 5 + i ? s[j].dogru : null], seri: seri);
     }
     ist = ist.ekle(sorular: sorular, secimler: _secimler(sorular), seri: 3);
@@ -161,7 +164,7 @@ void main() {
     await _cek(tester, anahtar2, 'istatistik');
     expect(find.text('6'), findsWidgets); // oyun sayısı
     expect(find.text('Alışkanlık gücü'), findsOneWidget);
-    expect(find.text('%64'), findsOneWidget);
+    expect(find.text('%64'), findsWidgets); // bir kategorinin yüzdesi de tesadüfen %64 olabilir
     await tester.pumpWidget(const SizedBox());
   }, skip: !fontVar);
   testWidgets('seri kutlaması: dondurma serini korudu ve yenisi kazanıldı', (tester) async {
@@ -192,7 +195,7 @@ void main() {
     tester.view.devicePixelRatio = 2.625;
     addTearDown(tester.view.reset);
     // 4 gün kaçtı, dondurma yok: seri 0; güç 0,6 · çarpan⁴ ≈ %48.
-    SharedPreferences.setMockInitialValues({'tohum': _tohum, 'seri': 20, 'sonGun': bugun - 5, 'dondurma': 0, 'guc': 0.6});
+    SharedPreferences.setMockInitialValues({'seri': 20, 'sonGun': bugun - 5, 'dondurma': 0, 'guc': 0.6});
     await _anaSayfayiAc(tester, GlobalKey());
     expect(find.text('Alışkanlığın %48 güçlü, kaldığın yerden devam'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
@@ -201,7 +204,7 @@ void main() {
   testWidgets('eski kullanıcının ilk oyunu: alışkanlık gücü eski seriden hesaplanır', (tester) async {
     await _hazirla(tester); // sonuç ekranı açılır; test fontuyla başlık taşar
     // Yeni sürüm: 'guc' yok. 40 günlük seri, 3 gün kaçtı, dondurma yok: oynayınca seri 1'e döner.
-    SharedPreferences.setMockInitialValues({'tohum': _tohum, 'seri': 40, 'sonGun': bugun - 4, 'dondurma': 0, 'tanitim': true});
+    SharedPreferences.setMockInitialValues({'seri': 40, 'sonGun': bugun - 4, 'dondurma': 0, 'tanitim': true});
     await _anaSayfayiAc(tester, GlobalKey());
     await tester.tap(find.text('Başla'));
     await tester.pump(); // oyun ekranı açılır, sayaç ilk karede başlar
@@ -223,10 +226,9 @@ void main() {
       tester.view.devicePixelRatio = 2.625;
       addTearDown(tester.view.reset);
       final banka = await _banka(tester);
-      final sorular = gununSorulari(banka, bugun, tohum: _tohum);
+      final sorular = gununSorulari(banka, bugun, takvim: await _takvim(tester));
       final secimler = _secimler(sorular);
       SharedPreferences.setMockInitialValues({
-        'tohum': _tohum,
         'seri': 5,
         'sonGun': bugun,
         'kart': 'kart',

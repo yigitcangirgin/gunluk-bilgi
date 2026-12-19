@@ -66,6 +66,7 @@ class AnaSayfa extends StatefulWidget {
 
 class _AnaSayfaState extends State<AnaSayfa> {
   List<Soru>? _banka;
+  List<String> _takvim = const [];
   SharedPreferences? _kayit;
   final _bugun = gunNumarasi(DateTime.now());
   Timer? _geriSayim; // oynandıysa "yeni sorulara" sayacını her saniye yeniler
@@ -87,11 +88,12 @@ class _AnaSayfaState extends State<AnaSayfa> {
 
   Future<void> _yukle() async {
     final json = jsonDecode(await rootBundle.loadString('assets/sorular.json')) as List;
+    // Küçük dosya; önbelleksiz okunur (testlerde önbellekteki yükleme önceki testin saatinde kalıyor).
+    final takvim = jsonDecode(await rootBundle.loadString('assets/takvim.json', cache: false)) as List;
     final kayit = await SharedPreferences.getInstance();
-    // Kişiye özel karma tohumu: ilk açılışta bir kez üretilir, sonra hep aynı kalır.
-    if (kayit.getInt('tohum') == null) await kayit.setInt('tohum', Random.secure().nextInt(1 << 31));
     setState(() {
       _banka = json.map((e) => Soru.fromJson(e as Map<String, dynamic>)).toList();
+      _takvim = List<String>.from(takvim);
       _kayit = kayit;
     });
     _hatirlat();
@@ -117,7 +119,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
 
   void _widgetiYenile() => widgetiYenile(_kayit!).catchError((Object e) => debugPrint('widget yenilenemedi: $e'));
 
-  List<Soru> get _bugununSorulari => gununSorulari(_banka!, _bugun, tohum: _kayit!.getInt('tohum')!);
+  List<Soru> get _bugununSorulari => gununSorulari(_banka!, _bugun, takvim: _takvim);
 
   /// Bugün verilen cevaplar; -1 süre dolduğu için boş kalan soru.
   List<int?>? get _bugununSecimleri {

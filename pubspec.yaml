@@ -26,4 +26,5 @@ flutter:
   uses-material-design: true
   assets:
     - assets/sorular.json
+    - assets/takvim.json
     - assets/ikon.png

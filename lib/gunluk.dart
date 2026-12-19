@@ -47,14 +47,18 @@ int gunNumarasi(DateTime simdi) {
   return gun.difference(_baslangic).inDays + 1;
 }
 
-/// Günün 10 sorusu. Banka kişiye özel tohumla bir kez karıştırılır, her gün sıradaki
-/// 10'luk dilim alınır; banka bitince başa döner. [tohum] kişiye özeldir: herkes farklı
-/// sorular görür, ama aynı kişi gün boyu aynı 10 soruyu ve banka bitene kadar hiç tekrar görmez.
-List<Soru> gununSorulari(List<Soru> banka, int gun, {required int tohum}) {
-  final karisik = [...banka]..shuffle(Random(tohum));
-  final n = karisik.length;
+/// Günün 10 sorusu, herkes için aynı. [takvim] soru kimliklerinin kalıcı sırasıdır
+/// (`assets/takvim.json`, `tool/takvim.py` yalnızca sona ekler): g. gün takvimin
+/// g. 10'luk dilimini alır, takvim bitince başa döner. Bankadan çıkarılmış kimlikler
+/// atlanır; böylece soru eklemek ya da çıkarmak diğer günlerin setini kaydırmaz.
+List<Soru> gununSorulari(List<Soru> banka, int gun, {required List<String> takvim}) {
+  if (takvim.isEmpty) return const [];
+  final idIle = {for (final s in banka) s.id: s};
+  final n = takvim.length;
   final bas = ((gun - 1) * soruSayisi) % n;
-  return [for (var i = 0; i < min(soruSayisi, n); i++) karisik[(bas + i) % n]];
+  return [
+    for (var i = 0; i < min(soruSayisi, n); i++) ?idIle[takvim[(bas + i) % n]],
+  ];
 }
 
 /// Aynı anda en fazla bu kadar seri dondurma birikir.
