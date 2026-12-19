@@ -282,6 +282,11 @@ TekrarDurumu tekrarFromJson(String? s) {
   }
 }
 
+/// Play puanlama isteği zamanı: en az 3 oyun oynanmış, bugün en az 7/10 yapılmış ve
+/// daha önce hiç sorulmamış. Ödülsüz ve koşulsuz; sonuç ne olursa olsun bir daha sorulmaz.
+bool puanlamaZamani({required int oyun, required int puan, required bool soruldu}) =>
+    !soruldu && oyun >= 3 && puan >= 7;
+
 /// Uygulamanın görünen adı; ekranda ve paylaşım metinlerinde tek kaynak.
 const uygulamaAdi = 'Günlük Bilgi';
 

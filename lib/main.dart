@@ -4,6 +4,7 @@ import 'dart:math';
 
 import 'package:flutter/services.dart';
 import 'package:home_widget/home_widget.dart';
+import 'package:in_app_review/in_app_review.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -144,7 +145,7 @@ class _AnaSayfaState extends State<AnaSayfa> {
     ));
   }
 
-  void _cevaplariGoster(List<int?> secimler) => Navigator.of(context).push(
+  Future<void> _cevaplariGoster(List<int?> secimler) => Navigator.of(context).push(
         MaterialPageRoute(builder: (_) => SonucEkrani(sorular: _bugununSorulari, secimler: secimler)),
       );
 
@@ -181,7 +182,8 @@ class _AnaSayfaState extends State<AnaSayfa> {
     await k.setInt('sonGun', _bugun);
     await k.setString('kart', kart);
     await k.setStringList('secimler', [for (final s in secimler) '${s ?? -1}']);
-    await k.setString('istatistik', k.istatistik.ekle(sorular: sorular, secimler: secimler, seri: seri).toJson());
+    final istatistik = k.istatistik.ekle(sorular: sorular, secimler: secimler, seri: seri);
+    await k.setString('istatistik', istatistik.toJson());
     await k.setString('tekrar', tekrarJson(tekrarKaydet(k.tekrar, sorular: sorular, secimler: secimler, bugun: _bugun)));
     setState(() {});
     // İzin, oyunu bitirmiş birine sorulur: "yarın hatırlatalım mı" o an anlamlı.
@@ -197,7 +199,21 @@ class _AnaSayfaState extends State<AnaSayfa> {
           paylas: () => SharePlus.instance.share(ShareParams(text: seriPaylasimMetni(seri))));
     }
     if (mounted && cevaplar.every((c) => c)) await tamPuanKutlamasi(context, paylas: () => _paylas(kart));
-    if (mounted) _cevaplariGoster(secimler);
+    if (mounted) await _cevaplariGoster(secimler);
+    await _puanlamaIste(oyun: istatistik.oyun, puan: cevaplar.where((c) => c).length);
+  }
+
+  /// Play puanlama penceresi, uygun bir günde ömür boyu bir kez. Hata oyunu etkilemez.
+  Future<void> _puanlamaIste({required int oyun, required int puan}) async {
+    final k = _kayit!;
+    if (!puanlamaZamani(oyun: oyun, puan: puan, soruldu: k.getBool('puanlamaSoruldu') ?? false)) return;
+    await k.setBool('puanlamaSoruldu', true);
+    try {
+      final inceleme = InAppReview.instance;
+      if (await inceleme.isAvailable()) await inceleme.requestReview();
+    } on Object catch (e) {
+      debugPrint('puanlama istenemedi: $e');
+    }
   }
 
   /// Bugün zamanı gelen yanlışlar; bugün tekrar turu oynandıysa boş.

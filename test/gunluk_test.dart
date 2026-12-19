@@ -212,4 +212,11 @@ void main() {
   test('seri paylaşım metni seriyi ve mağaza linkini içerir', () {
     expect(seriPaylasimMetni(30), "Günlük Bilgi'de 30 günlük seri! 🔥\nSen de her gün 10 soruyla dene: $magazaLinki");
   });
+
+  test('puanlama isteği: 3. oyundan sonra iyi bir günde, ömür boyu bir kez', () {
+    expect(puanlamaZamani(oyun: 2, puan: 10, soruldu: false), isFalse);
+    expect(puanlamaZamani(oyun: 3, puan: 6, soruldu: false), isFalse);
+    expect(puanlamaZamani(oyun: 3, puan: 7, soruldu: false), isTrue);
+    expect(puanlamaZamani(oyun: 5, puan: 9, soruldu: true), isFalse);
+  });
 }
